@@ -1,0 +1,641 @@
+id,variable,first_pass,blind_second,agree
+FCGED-0001,instrument_class,dpa_npa,dpa_npa,yes
+FCGED-0003,instrument_class,criminal_plea_or_conviction,criminal_plea_or_conviction,yes
+FCGED-0006,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0016,instrument_class,criminal_plea_or_conviction,criminal_plea_or_conviction,yes
+FCGED-0018,instrument_class,criminal_plea_or_conviction,criminal_plea_or_conviction,yes
+FCGED-0020,instrument_class,criminal_plea_or_conviction,criminal_plea_or_conviction,yes
+FCGED-0024,instrument_class,criminal_plea_or_conviction,criminal_plea_or_conviction,yes
+FCGED-0030,instrument_class,composition,composition,yes
+FCGED-0035,instrument_class,composition,composition,yes
+FCGED-0039,instrument_class,designation,designation,yes
+FCGED-0043,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0046,instrument_class,composition,composition,yes
+FCGED-0050,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0053,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0062,instrument_class,composition,composition,yes
+FCGED-0063,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0066,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0068,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0069,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0070,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0076,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0079,instrument_class,composition,composition,yes
+FCGED-0080,instrument_class,composition,composition,yes
+FCGED-0082,instrument_class,composition,composition,yes
+FCGED-0083,instrument_class,composition,composition,yes
+FCGED-0084,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0087,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0090,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0094,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0100,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0102,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0104,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0117,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0120,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0128,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0130,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0133,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0140,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0149,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0150,instrument_class,admin_penalty,admin_penalty,yes
+FCGED-0001,underlying_conduct_status,offence_admitted_or_proven,offence_admitted_or_proven,yes
+FCGED-0003,underlying_conduct_status,offence_admitted_or_proven,offence_admitted_or_proven,yes
+FCGED-0006,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0016,underlying_conduct_status,offence_admitted_or_proven,offence_admitted_or_proven,yes
+FCGED-0018,underlying_conduct_status,offence_admitted_or_proven,offence_admitted_or_proven,yes
+FCGED-0020,underlying_conduct_status,offence_admitted_or_proven,offence_admitted_or_proven,yes
+FCGED-0024,underlying_conduct_status,offence_admitted_or_proven,offence_admitted_or_proven,yes
+FCGED-0030,underlying_conduct_status,control_failure_linked_scheme,control_failure_linked_scheme,yes
+FCGED-0035,underlying_conduct_status,control_failure_linked_scheme,control_failure_linked_scheme,yes
+FCGED-0039,underlying_conduct_status,designation_finding,designation_finding,yes
+FCGED-0043,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0046,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0050,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0053,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0062,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0063,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0066,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0068,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0069,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0070,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0076,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0079,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0080,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0082,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0083,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0084,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0087,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0090,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0094,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0100,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0102,underlying_conduct_status,control_failure_linked_scheme,control_failure_linked_scheme,yes
+FCGED-0104,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0117,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0120,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0128,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0130,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0133,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0140,underlying_conduct_status,control_failure_linked_scheme,control_failure_linked_scheme,yes
+FCGED-0149,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0150,underlying_conduct_status,control_failure_only,control_failure_only,yes
+FCGED-0001,crime_typology_primary,tax_evasion_or_tax_fraud,tax_evasion_or_tax_fraud,yes
+FCGED-0003,crime_typology_primary,tax_evasion_or_tax_fraud,tax_evasion_or_tax_fraud,yes
+FCGED-0006,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0016,crime_typology_primary,corruption_bribery_embezzlement,corruption_bribery_embezzlement,yes
+FCGED-0018,crime_typology_primary,fraud_scam,fraud_scam,yes
+FCGED-0020,crime_typology_primary,fraud_scam,fraud_scam,yes
+FCGED-0024,crime_typology_primary,money_laundering,money_laundering,yes
+FCGED-0030,crime_typology_primary,money_laundering,money_laundering,yes
+FCGED-0035,crime_typology_primary,money_laundering,money_laundering,yes
+FCGED-0039,crime_typology_primary,fraud_scam,fraud_scam,yes
+FCGED-0043,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0046,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0050,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0053,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0062,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0063,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0066,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0068,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0069,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0070,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0076,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0079,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0080,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0082,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0083,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0084,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0087,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0090,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0094,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0100,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0102,crime_typology_primary,money_laundering,money_laundering,yes
+FCGED-0104,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0117,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0120,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0128,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0130,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0133,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0140,crime_typology_primary,tax_evasion_or_tax_fraud,tax_evasion_or_tax_fraud,yes
+FCGED-0149,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0150,crime_typology_primary,none_documented,none_documented,yes
+FCGED-0001,geo_mechanism_primary,tax_secrecy_offshore,tax_secrecy_offshore,yes
+FCGED-0003,geo_mechanism_primary,tax_secrecy_offshore,tax_secrecy_offshore,yes
+FCGED-0006,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0016,geo_mechanism_primary,kleptocracy_grand_corruption,kleptocracy_grand_corruption,yes
+FCGED-0018,geo_mechanism_primary,kleptocracy_grand_corruption,kleptocracy_grand_corruption,yes
+FCGED-0020,geo_mechanism_primary,cross_border_unspecified,cross_border_unspecified,yes
+FCGED-0024,geo_mechanism_primary,transnational_organised_crime,transnational_organised_crime,yes
+FCGED-0030,geo_mechanism_primary,none_documented,transnational_organised_crime,no
+FCGED-0035,geo_mechanism_primary,none_documented,transnational_organised_crime,no
+FCGED-0039,geo_mechanism_primary,transnational_organised_crime,transnational_organised_crime,yes
+FCGED-0043,geo_mechanism_primary,cross_border_unspecified,none_documented,no
+FCGED-0046,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0050,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0053,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0062,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0063,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0066,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0068,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0069,geo_mechanism_primary,sanctions_evasion,sanctions_evasion,yes
+FCGED-0070,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0076,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0079,geo_mechanism_primary,cross_border_unspecified,none_documented,no
+FCGED-0080,geo_mechanism_primary,cross_border_unspecified,none_documented,no
+FCGED-0082,geo_mechanism_primary,cross_border_unspecified,none_documented,no
+FCGED-0083,geo_mechanism_primary,cross_border_unspecified,none_documented,no
+FCGED-0084,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0087,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0090,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0094,geo_mechanism_primary,cross_border_unspecified,cross_border_unspecified,yes
+FCGED-0100,geo_mechanism_primary,cross_border_unspecified,cross_border_unspecified,yes
+FCGED-0102,geo_mechanism_primary,kleptocracy_grand_corruption,kleptocracy_grand_corruption,yes
+FCGED-0104,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0117,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0120,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0128,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0130,geo_mechanism_primary,cross_border_unspecified,cross_border_unspecified,yes
+FCGED-0133,geo_mechanism_primary,cross_border_unspecified,cross_border_unspecified,yes
+FCGED-0140,geo_mechanism_primary,tax_secrecy_offshore,tax_secrecy_offshore,yes
+FCGED-0149,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0150,geo_mechanism_primary,none_documented,none_documented,yes
+FCGED-0001,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0003,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0006,geo_channel_documented (yes/no),no,no,yes
+FCGED-0016,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0018,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0020,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0024,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0030,geo_channel_documented (yes/no),no,yes,no
+FCGED-0035,geo_channel_documented (yes/no),no,yes,no
+FCGED-0039,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0043,geo_channel_documented (yes/no),yes,no,no
+FCGED-0046,geo_channel_documented (yes/no),no,no,yes
+FCGED-0050,geo_channel_documented (yes/no),no,no,yes
+FCGED-0053,geo_channel_documented (yes/no),no,no,yes
+FCGED-0062,geo_channel_documented (yes/no),no,no,yes
+FCGED-0063,geo_channel_documented (yes/no),no,no,yes
+FCGED-0066,geo_channel_documented (yes/no),no,no,yes
+FCGED-0068,geo_channel_documented (yes/no),no,no,yes
+FCGED-0069,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0070,geo_channel_documented (yes/no),no,no,yes
+FCGED-0076,geo_channel_documented (yes/no),no,no,yes
+FCGED-0079,geo_channel_documented (yes/no),yes,no,no
+FCGED-0080,geo_channel_documented (yes/no),yes,no,no
+FCGED-0082,geo_channel_documented (yes/no),yes,no,no
+FCGED-0083,geo_channel_documented (yes/no),yes,no,no
+FCGED-0084,geo_channel_documented (yes/no),no,no,yes
+FCGED-0087,geo_channel_documented (yes/no),no,no,yes
+FCGED-0090,geo_channel_documented (yes/no),no,no,yes
+FCGED-0094,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0100,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0102,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0104,geo_channel_documented (yes/no),no,no,yes
+FCGED-0117,geo_channel_documented (yes/no),no,no,yes
+FCGED-0120,geo_channel_documented (yes/no),no,no,yes
+FCGED-0128,geo_channel_documented (yes/no),no,no,yes
+FCGED-0130,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0133,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0140,geo_channel_documented (yes/no),yes,yes,yes
+FCGED-0149,geo_channel_documented (yes/no),no,no,yes
+FCGED-0150,geo_channel_documented (yes/no),no,no,yes
+FCGED-0001,booking_jurisdiction (set),CHE,CHE,yes
+FCGED-0003,booking_jurisdiction (set),CHE,CHE,yes
+FCGED-0006,booking_jurisdiction (set),SGP,SGP,yes
+FCGED-0016,booking_jurisdiction (set),MYS;USA,MYS;USA,yes
+FCGED-0018,booking_jurisdiction (set),ND,GBR,no
+FCGED-0020,booking_jurisdiction (set),DNK;EST,EST,no
+FCGED-0024,booking_jurisdiction (set),USA,USA,yes
+FCGED-0030,booking_jurisdiction (set),SGP,SGP,yes
+FCGED-0035,booking_jurisdiction (set),SGP,SGP,yes
+FCGED-0039,booking_jurisdiction (set),GBR;HKG;KHM;PLW;SGP;THA;VGB,GBR;HKG;KHM;PLW;SGP;THA;VGB,yes
+FCGED-0043,booking_jurisdiction (set),EST;LTU;LVA;SWE,EST;LTU;LVA;SWE,yes
+FCGED-0046,booking_jurisdiction (set),SGP,SGP,yes
+FCGED-0050,booking_jurisdiction (set),HKG,HKG,yes
+FCGED-0053,booking_jurisdiction (set),HKG,HKG,yes
+FCGED-0062,booking_jurisdiction (set),SGP,SGP,yes
+FCGED-0063,booking_jurisdiction (set),DEU,DEU,yes
+FCGED-0066,booking_jurisdiction (set),ARE,ARE,yes
+FCGED-0068,booking_jurisdiction (set),HKG,HKG,yes
+FCGED-0069,booking_jurisdiction (set),GBR,GBR,yes
+FCGED-0070,booking_jurisdiction (set),HKG,HKG,yes
+FCGED-0076,booking_jurisdiction (set),ARE,ARE,yes
+FCGED-0079,booking_jurisdiction (set),SGP,SGP,yes
+FCGED-0080,booking_jurisdiction (set),SGP,SGP,yes
+FCGED-0082,booking_jurisdiction (set),SGP,SGP,yes
+FCGED-0083,booking_jurisdiction (set),SGP,SGP,yes
+FCGED-0084,booking_jurisdiction (set),ARE,ARE,yes
+FCGED-0087,booking_jurisdiction (set),ARE,ARE,yes
+FCGED-0090,booking_jurisdiction (set),DEU,DEU,yes
+FCGED-0094,booking_jurisdiction (set),GBR,GBR,yes
+FCGED-0100,booking_jurisdiction (set),HKG,HKG,yes
+FCGED-0102,booking_jurisdiction (set),SGP,SGP,yes
+FCGED-0104,booking_jurisdiction (set),HKG,HKG,yes
+FCGED-0117,booking_jurisdiction (set),HKG,HKG,yes
+FCGED-0120,booking_jurisdiction (set),GBR,GBR,yes
+FCGED-0128,booking_jurisdiction (set),GBR,GBR,yes
+FCGED-0130,booking_jurisdiction (set),GBR,GBR,yes
+FCGED-0133,booking_jurisdiction (set),GBR,GBR,yes
+FCGED-0140,booking_jurisdiction (set),GBR,GBR,yes
+FCGED-0149,booking_jurisdiction (set),HKG,HKG,yes
+FCGED-0150,booking_jurisdiction (set),HKG,HKG,yes
+FCGED-0001,counterpart_jurisdictions (set),CHE,none,no
+FCGED-0003,counterpart_jurisdictions (set),none,none,yes
+FCGED-0006,counterpart_jurisdictions (set),none,none,yes
+FCGED-0016,counterpart_jurisdictions (set),ARE;MYS,ARE;MYS,yes
+FCGED-0018,counterpart_jurisdictions (set),MOZ,MOZ,yes
+FCGED-0020,counterpart_jurisdictions (set),RUS,RUS,yes
+FCGED-0024,counterpart_jurisdictions (set),COL,COL,yes
+FCGED-0030,counterpart_jurisdictions (set),none,none,yes
+FCGED-0035,counterpart_jurisdictions (set),none,none,yes
+FCGED-0039,counterpart_jurisdictions (set),HKG,none,no
+FCGED-0043,counterpart_jurisdictions (set),BLR;CYP;RUS;TUR,none,no
+FCGED-0046,counterpart_jurisdictions (set),none,none,yes
+FCGED-0050,counterpart_jurisdictions (set),none,none,yes
+FCGED-0053,counterpart_jurisdictions (set),none,none,yes
+FCGED-0062,counterpart_jurisdictions (set),none,none,yes
+FCGED-0063,counterpart_jurisdictions (set),none,none,yes
+FCGED-0066,counterpart_jurisdictions (set),none,none,yes
+FCGED-0068,counterpart_jurisdictions (set),none,none,yes
+FCGED-0069,counterpart_jurisdictions (set),none,none,yes
+FCGED-0070,counterpart_jurisdictions (set),none,none,yes
+FCGED-0076,counterpart_jurisdictions (set),none,none,yes
+FCGED-0079,counterpart_jurisdictions (set),none,none,yes
+FCGED-0080,counterpart_jurisdictions (set),none,none,yes
+FCGED-0082,counterpart_jurisdictions (set),none,none,yes
+FCGED-0083,counterpart_jurisdictions (set),none,none,yes
+FCGED-0084,counterpart_jurisdictions (set),none,none,yes
+FCGED-0087,counterpart_jurisdictions (set),none,none,yes
+FCGED-0090,counterpart_jurisdictions (set),none,none,yes
+FCGED-0094,counterpart_jurisdictions (set),none,none,yes
+FCGED-0100,counterpart_jurisdictions (set),none,none,yes
+FCGED-0102,counterpart_jurisdictions (set),none,none,yes
+FCGED-0104,counterpart_jurisdictions (set),none,none,yes
+FCGED-0117,counterpart_jurisdictions (set),none,none,yes
+FCGED-0120,counterpart_jurisdictions (set),none,none,yes
+FCGED-0128,counterpart_jurisdictions (set),none,none,yes
+FCGED-0130,counterpart_jurisdictions (set),IRQ;QAT,IRQ;QAT,yes
+FCGED-0133,counterpart_jurisdictions (set),CHE;RUS;VGB,RUS;VGB,no
+FCGED-0140,counterpart_jurisdictions (set),ARE;BEL;CYM;DNK;MYS;USA;VGB,ARE;BEL;CYM;DNK;MYS;USA;VGB,yes
+FCGED-0149,counterpart_jurisdictions (set),none,none,yes
+FCGED-0150,counterpart_jurisdictions (set),none,none,yes
+FCGED-0001,conduct_end (year),ND,ND,yes
+FCGED-0003,conduct_end (year),2009,2009,yes
+FCGED-0006,conduct_end (year),ND,ND,yes
+FCGED-0016,conduct_end (year),2014,2014,yes
+FCGED-0018,conduct_end (year),2017,2017,yes
+FCGED-0020,conduct_end (year),2016,2016,yes
+FCGED-0024,conduct_end (year),2024,2023,no
+FCGED-0030,conduct_end (year),ND,ND,yes
+FCGED-0035,conduct_end (year),ND,ND,yes
+FCGED-0039,conduct_end (year),ND,ND,yes
+FCGED-0043,conduct_end (year),2019,ND,no
+FCGED-0046,conduct_end (year),2018,2018,yes
+FCGED-0050,conduct_end (year),2016,2016,yes
+FCGED-0053,conduct_end (year),2017,2017,yes
+FCGED-0062,conduct_end (year),2018,2018,yes
+FCGED-0063,conduct_end (year),2022,2022,yes
+FCGED-0066,conduct_end (year),ND,ND,yes
+FCGED-0068,conduct_end (year),2018,2018,yes
+FCGED-0069,conduct_end (year),2023,2023,yes
+FCGED-0070,conduct_end (year),2018,2018,yes
+FCGED-0076,conduct_end (year),ND,ND,yes
+FCGED-0079,conduct_end (year),2023,2023,yes
+FCGED-0080,conduct_end (year),2023,2023,yes
+FCGED-0082,conduct_end (year),2023,2023,yes
+FCGED-0083,conduct_end (year),2022,2022,yes
+FCGED-0084,conduct_end (year),ND,ND,yes
+FCGED-0087,conduct_end (year),ND,ND,yes
+FCGED-0090,conduct_end (year),2022,2022,yes
+FCGED-0094,conduct_end (year),2014,2014,yes
+FCGED-0100,conduct_end (year),2015,2015,yes
+FCGED-0102,conduct_end (year),ND,ND,yes
+FCGED-0104,conduct_end (year),2017,2017,yes
+FCGED-0117,conduct_end (year),2018,2018,yes
+FCGED-0120,conduct_end (year),2018,2018,yes
+FCGED-0128,conduct_end (year),2017,2017,yes
+FCGED-0130,conduct_end (year),2017,2017,yes
+FCGED-0133,conduct_end (year),2016,2016,yes
+FCGED-0140,conduct_end (year),2015,2015,yes
+FCGED-0149,conduct_end (year),2024,2024,yes
+FCGED-0150,conduct_end (year),2024,2024,yes
+FCGED-0001,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0003,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0006,mechanism_evidence,NA,NA,yes
+FCGED-0016,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0018,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0020,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0024,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0030,mechanism_evidence,NA,B_linked_official,no
+FCGED-0035,mechanism_evidence,NA,B_linked_official,no
+FCGED-0039,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0043,mechanism_evidence,A_stated,NA,no
+FCGED-0046,mechanism_evidence,NA,NA,yes
+FCGED-0050,mechanism_evidence,NA,NA,yes
+FCGED-0053,mechanism_evidence,NA,NA,yes
+FCGED-0062,mechanism_evidence,NA,NA,yes
+FCGED-0063,mechanism_evidence,NA,NA,yes
+FCGED-0066,mechanism_evidence,NA,NA,yes
+FCGED-0068,mechanism_evidence,NA,NA,yes
+FCGED-0069,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0070,mechanism_evidence,NA,NA,yes
+FCGED-0076,mechanism_evidence,NA,NA,yes
+FCGED-0079,mechanism_evidence,A_stated,NA,no
+FCGED-0080,mechanism_evidence,A_stated,NA,no
+FCGED-0082,mechanism_evidence,A_stated,NA,no
+FCGED-0083,mechanism_evidence,A_stated,NA,no
+FCGED-0084,mechanism_evidence,NA,NA,yes
+FCGED-0087,mechanism_evidence,NA,NA,yes
+FCGED-0090,mechanism_evidence,NA,NA,yes
+FCGED-0094,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0100,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0102,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0104,mechanism_evidence,NA,NA,yes
+FCGED-0117,mechanism_evidence,NA,NA,yes
+FCGED-0120,mechanism_evidence,NA,NA,yes
+FCGED-0128,mechanism_evidence,NA,NA,yes
+FCGED-0130,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0133,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0140,mechanism_evidence,A_stated,A_stated,yes
+FCGED-0149,mechanism_evidence,NA,NA,yes
+FCGED-0150,mechanism_evidence,NA,NA,yes
+FCGED-0001,control_failure_areas (exact set),NA,NA,yes
+FCGED-0003,control_failure_areas (exact set),NA,NA,yes
+FCGED-0006,control_failure_areas (exact set),edd_high_risk;governance_risk_assessment;other;transaction_monitoring,edd_high_risk;governance_risk_assessment;transaction_monitoring,no
+FCGED-0016,control_failure_areas (exact set),other,NA,no
+FCGED-0018,control_failure_areas (exact set),NA,NA,yes
+FCGED-0020,control_failure_areas (exact set),governance_risk_assessment;transaction_monitoring,NA,no
+FCGED-0024,control_failure_areas (exact set),governance_risk_assessment;other;suspicious_reporting;transaction_monitoring,governance_risk_assessment;other;transaction_monitoring,no
+FCGED-0030,control_failure_areas (exact set),sow_sof;transaction_monitoring,sow_sof;transaction_monitoring,yes
+FCGED-0035,control_failure_areas (exact set),edd_high_risk;governance_risk_assessment;sow_sof,governance_risk_assessment;sow_sof,no
+FCGED-0039,control_failure_areas (exact set),NA,NA,yes
+FCGED-0043,control_failure_areas (exact set),cdd;edd_high_risk;governance_risk_assessment;ongoing_monitoring;other,governance_risk_assessment,no
+FCGED-0046,control_failure_areas (exact set),edd_high_risk;ongoing_monitoring;sow_sof;transaction_monitoring,edd_high_risk;sow_sof;transaction_monitoring,no
+FCGED-0050,control_failure_areas (exact set),cdd;governance_risk_assessment;pep,cdd;other,no
+FCGED-0053,control_failure_areas (exact set),governance_risk_assessment;ongoing_monitoring,ongoing_monitoring,no
+FCGED-0062,control_failure_areas (exact set),cdd;edd_high_risk;governance_risk_assessment;sow_sof;suspicious_reporting;transaction_monitoring,cdd;edd_high_risk;governance_risk_assessment;sow_sof;suspicious_reporting;transaction_monitoring,yes
+FCGED-0063,control_failure_areas (exact set),suspicious_reporting,suspicious_reporting,yes
+FCGED-0066,control_failure_areas (exact set),governance_risk_assessment,governance_risk_assessment,yes
+FCGED-0068,control_failure_areas (exact set),cdd;governance_risk_assessment;transaction_monitoring,other;transaction_monitoring,no
+FCGED-0069,control_failure_areas (exact set),cdd;governance_risk_assessment;other;sanctions_screening,governance_risk_assessment;other;sanctions_screening,no
+FCGED-0070,control_failure_areas (exact set),record_keeping;transaction_monitoring,record_keeping;transaction_monitoring,yes
+FCGED-0076,control_failure_areas (exact set),ND,ND,yes
+FCGED-0079,control_failure_areas (exact set),cdd;wire_transfer,cdd;wire_transfer,yes
+FCGED-0080,control_failure_areas (exact set),cdd;wire_transfer,cdd;wire_transfer,yes
+FCGED-0082,control_failure_areas (exact set),cdd;wire_transfer,cdd;wire_transfer,yes
+FCGED-0083,control_failure_areas (exact set),cdd,cdd,yes
+FCGED-0084,control_failure_areas (exact set),ND,ND,yes
+FCGED-0087,control_failure_areas (exact set),ND,ND,yes
+FCGED-0090,control_failure_areas (exact set),governance_risk_assessment;suspicious_reporting,governance_risk_assessment;suspicious_reporting,yes
+FCGED-0094,control_failure_areas (exact set),cdd;edd_high_risk;governance_risk_assessment;ongoing_monitoring;pep;record_keeping;sow_sof,cdd;edd_high_risk;governance_risk_assessment;ongoing_monitoring;pep;record_keeping;sow_sof,yes
+FCGED-0100,control_failure_areas (exact set),cdd;edd_high_risk;governance_risk_assessment;pep,cdd;edd_high_risk;pep,no
+FCGED-0102,control_failure_areas (exact set),cdd;transaction_monitoring,cdd;transaction_monitoring,yes
+FCGED-0104,control_failure_areas (exact set),cdd;governance_risk_assessment;ongoing_monitoring;transaction_monitoring,cdd;ongoing_monitoring;transaction_monitoring,no
+FCGED-0117,control_failure_areas (exact set),edd_high_risk;governance_risk_assessment;ongoing_monitoring;pep;record_keeping;sow_sof;wire_transfer,edd_high_risk;ongoing_monitoring;pep;record_keeping;sow_sof;wire_transfer,no
+FCGED-0120,control_failure_areas (exact set),transaction_monitoring,correspondent_banking;governance_risk_assessment;transaction_monitoring,no
+FCGED-0128,control_failure_areas (exact set),cdd;edd_high_risk;governance_risk_assessment;ongoing_monitoring;other;transaction_monitoring,cdd;governance_risk_assessment;ongoing_monitoring;suspicious_reporting;transaction_monitoring,no
+FCGED-0130,control_failure_areas (exact set),cdd;edd_high_risk;governance_risk_assessment;ongoing_monitoring;other;pep;sow_sof;transaction_monitoring,edd_high_risk;governance_risk_assessment;ongoing_monitoring;other;sow_sof,no
+FCGED-0133,control_failure_areas (exact set),cdd;edd_high_risk;governance_risk_assessment;ongoing_monitoring;other;pep;record_keeping;sow_sof,cdd;edd_high_risk;governance_risk_assessment;ongoing_monitoring;pep;record_keeping;sow_sof;transaction_monitoring,no
+FCGED-0140,control_failure_areas (exact set),cdd;edd_high_risk;governance_risk_assessment;transaction_monitoring,cdd;edd_high_risk;governance_risk_assessment;sow_sof;suspicious_reporting;transaction_monitoring,no
+FCGED-0149,control_failure_areas (exact set),governance_risk_assessment;ongoing_monitoring;transaction_monitoring,ongoing_monitoring;transaction_monitoring,no
+FCGED-0150,control_failure_areas (exact set),governance_risk_assessment;ongoing_monitoring;transaction_monitoring,ongoing_monitoring;transaction_monitoring,no
+FCGED-0001,area: governance_risk_assessment,no,no,yes
+FCGED-0003,area: governance_risk_assessment,no,no,yes
+FCGED-0006,area: governance_risk_assessment,yes,yes,yes
+FCGED-0016,area: governance_risk_assessment,no,no,yes
+FCGED-0018,area: governance_risk_assessment,no,no,yes
+FCGED-0020,area: governance_risk_assessment,yes,no,no
+FCGED-0024,area: governance_risk_assessment,yes,yes,yes
+FCGED-0030,area: governance_risk_assessment,no,no,yes
+FCGED-0035,area: governance_risk_assessment,yes,yes,yes
+FCGED-0039,area: governance_risk_assessment,no,no,yes
+FCGED-0043,area: governance_risk_assessment,yes,yes,yes
+FCGED-0046,area: governance_risk_assessment,no,no,yes
+FCGED-0050,area: governance_risk_assessment,yes,no,no
+FCGED-0053,area: governance_risk_assessment,yes,no,no
+FCGED-0062,area: governance_risk_assessment,yes,yes,yes
+FCGED-0063,area: governance_risk_assessment,no,no,yes
+FCGED-0066,area: governance_risk_assessment,yes,yes,yes
+FCGED-0068,area: governance_risk_assessment,yes,no,no
+FCGED-0069,area: governance_risk_assessment,yes,yes,yes
+FCGED-0070,area: governance_risk_assessment,no,no,yes
+FCGED-0076,area: governance_risk_assessment,no,no,yes
+FCGED-0079,area: governance_risk_assessment,no,no,yes
+FCGED-0080,area: governance_risk_assessment,no,no,yes
+FCGED-0082,area: governance_risk_assessment,no,no,yes
+FCGED-0083,area: governance_risk_assessment,no,no,yes
+FCGED-0084,area: governance_risk_assessment,no,no,yes
+FCGED-0087,area: governance_risk_assessment,no,no,yes
+FCGED-0090,area: governance_risk_assessment,yes,yes,yes
+FCGED-0094,area: governance_risk_assessment,yes,yes,yes
+FCGED-0100,area: governance_risk_assessment,yes,no,no
+FCGED-0102,area: governance_risk_assessment,no,no,yes
+FCGED-0104,area: governance_risk_assessment,yes,no,no
+FCGED-0117,area: governance_risk_assessment,yes,no,no
+FCGED-0120,area: governance_risk_assessment,no,yes,no
+FCGED-0128,area: governance_risk_assessment,yes,yes,yes
+FCGED-0130,area: governance_risk_assessment,yes,yes,yes
+FCGED-0133,area: governance_risk_assessment,yes,yes,yes
+FCGED-0140,area: governance_risk_assessment,yes,yes,yes
+FCGED-0149,area: governance_risk_assessment,yes,no,no
+FCGED-0150,area: governance_risk_assessment,yes,no,no
+FCGED-0001,area: transaction_monitoring,no,no,yes
+FCGED-0003,area: transaction_monitoring,no,no,yes
+FCGED-0006,area: transaction_monitoring,yes,yes,yes
+FCGED-0016,area: transaction_monitoring,no,no,yes
+FCGED-0018,area: transaction_monitoring,no,no,yes
+FCGED-0020,area: transaction_monitoring,yes,no,no
+FCGED-0024,area: transaction_monitoring,yes,yes,yes
+FCGED-0030,area: transaction_monitoring,yes,yes,yes
+FCGED-0035,area: transaction_monitoring,no,no,yes
+FCGED-0039,area: transaction_monitoring,no,no,yes
+FCGED-0043,area: transaction_monitoring,no,no,yes
+FCGED-0046,area: transaction_monitoring,yes,yes,yes
+FCGED-0050,area: transaction_monitoring,no,no,yes
+FCGED-0053,area: transaction_monitoring,no,no,yes
+FCGED-0062,area: transaction_monitoring,yes,yes,yes
+FCGED-0063,area: transaction_monitoring,no,no,yes
+FCGED-0066,area: transaction_monitoring,no,no,yes
+FCGED-0068,area: transaction_monitoring,yes,yes,yes
+FCGED-0069,area: transaction_monitoring,no,no,yes
+FCGED-0070,area: transaction_monitoring,yes,yes,yes
+FCGED-0076,area: transaction_monitoring,no,no,yes
+FCGED-0079,area: transaction_monitoring,no,no,yes
+FCGED-0080,area: transaction_monitoring,no,no,yes
+FCGED-0082,area: transaction_monitoring,no,no,yes
+FCGED-0083,area: transaction_monitoring,no,no,yes
+FCGED-0084,area: transaction_monitoring,no,no,yes
+FCGED-0087,area: transaction_monitoring,no,no,yes
+FCGED-0090,area: transaction_monitoring,no,no,yes
+FCGED-0094,area: transaction_monitoring,no,no,yes
+FCGED-0100,area: transaction_monitoring,no,no,yes
+FCGED-0102,area: transaction_monitoring,yes,yes,yes
+FCGED-0104,area: transaction_monitoring,yes,yes,yes
+FCGED-0117,area: transaction_monitoring,no,no,yes
+FCGED-0120,area: transaction_monitoring,yes,yes,yes
+FCGED-0128,area: transaction_monitoring,yes,yes,yes
+FCGED-0130,area: transaction_monitoring,yes,no,no
+FCGED-0133,area: transaction_monitoring,no,yes,no
+FCGED-0140,area: transaction_monitoring,yes,yes,yes
+FCGED-0149,area: transaction_monitoring,yes,yes,yes
+FCGED-0150,area: transaction_monitoring,yes,yes,yes
+FCGED-0001,area: cdd,no,no,yes
+FCGED-0003,area: cdd,no,no,yes
+FCGED-0006,area: cdd,no,no,yes
+FCGED-0016,area: cdd,no,no,yes
+FCGED-0018,area: cdd,no,no,yes
+FCGED-0020,area: cdd,no,no,yes
+FCGED-0024,area: cdd,no,no,yes
+FCGED-0030,area: cdd,no,no,yes
+FCGED-0035,area: cdd,no,no,yes
+FCGED-0039,area: cdd,no,no,yes
+FCGED-0043,area: cdd,yes,no,no
+FCGED-0046,area: cdd,no,no,yes
+FCGED-0050,area: cdd,yes,yes,yes
+FCGED-0053,area: cdd,no,no,yes
+FCGED-0062,area: cdd,yes,yes,yes
+FCGED-0063,area: cdd,no,no,yes
+FCGED-0066,area: cdd,no,no,yes
+FCGED-0068,area: cdd,yes,no,no
+FCGED-0069,area: cdd,yes,no,no
+FCGED-0070,area: cdd,no,no,yes
+FCGED-0076,area: cdd,no,no,yes
+FCGED-0079,area: cdd,yes,yes,yes
+FCGED-0080,area: cdd,yes,yes,yes
+FCGED-0082,area: cdd,yes,yes,yes
+FCGED-0083,area: cdd,yes,yes,yes
+FCGED-0084,area: cdd,no,no,yes
+FCGED-0087,area: cdd,no,no,yes
+FCGED-0090,area: cdd,no,no,yes
+FCGED-0094,area: cdd,yes,yes,yes
+FCGED-0100,area: cdd,yes,yes,yes
+FCGED-0102,area: cdd,yes,yes,yes
+FCGED-0104,area: cdd,yes,yes,yes
+FCGED-0117,area: cdd,no,no,yes
+FCGED-0120,area: cdd,no,no,yes
+FCGED-0128,area: cdd,yes,yes,yes
+FCGED-0130,area: cdd,yes,no,no
+FCGED-0133,area: cdd,yes,yes,yes
+FCGED-0140,area: cdd,yes,yes,yes
+FCGED-0149,area: cdd,no,no,yes
+FCGED-0150,area: cdd,no,no,yes
+FCGED-0001,area: edd_high_risk,no,no,yes
+FCGED-0003,area: edd_high_risk,no,no,yes
+FCGED-0006,area: edd_high_risk,yes,yes,yes
+FCGED-0016,area: edd_high_risk,no,no,yes
+FCGED-0018,area: edd_high_risk,no,no,yes
+FCGED-0020,area: edd_high_risk,no,no,yes
+FCGED-0024,area: edd_high_risk,no,no,yes
+FCGED-0030,area: edd_high_risk,no,no,yes
+FCGED-0035,area: edd_high_risk,yes,no,no
+FCGED-0039,area: edd_high_risk,no,no,yes
+FCGED-0043,area: edd_high_risk,yes,no,no
+FCGED-0046,area: edd_high_risk,yes,yes,yes
+FCGED-0050,area: edd_high_risk,no,no,yes
+FCGED-0053,area: edd_high_risk,no,no,yes
+FCGED-0062,area: edd_high_risk,yes,yes,yes
+FCGED-0063,area: edd_high_risk,no,no,yes
+FCGED-0066,area: edd_high_risk,no,no,yes
+FCGED-0068,area: edd_high_risk,no,no,yes
+FCGED-0069,area: edd_high_risk,no,no,yes
+FCGED-0070,area: edd_high_risk,no,no,yes
+FCGED-0076,area: edd_high_risk,no,no,yes
+FCGED-0079,area: edd_high_risk,no,no,yes
+FCGED-0080,area: edd_high_risk,no,no,yes
+FCGED-0082,area: edd_high_risk,no,no,yes
+FCGED-0083,area: edd_high_risk,no,no,yes
+FCGED-0084,area: edd_high_risk,no,no,yes
+FCGED-0087,area: edd_high_risk,no,no,yes
+FCGED-0090,area: edd_high_risk,no,no,yes
+FCGED-0094,area: edd_high_risk,yes,yes,yes
+FCGED-0100,area: edd_high_risk,yes,yes,yes
+FCGED-0102,area: edd_high_risk,no,no,yes
+FCGED-0104,area: edd_high_risk,no,no,yes
+FCGED-0117,area: edd_high_risk,yes,yes,yes
+FCGED-0120,area: edd_high_risk,no,no,yes
+FCGED-0128,area: edd_high_risk,yes,no,no
+FCGED-0130,area: edd_high_risk,yes,yes,yes
+FCGED-0133,area: edd_high_risk,yes,yes,yes
+FCGED-0140,area: edd_high_risk,yes,yes,yes
+FCGED-0149,area: edd_high_risk,no,no,yes
+FCGED-0150,area: edd_high_risk,no,no,yes
+FCGED-0001,area: ongoing_monitoring,no,no,yes
+FCGED-0003,area: ongoing_monitoring,no,no,yes
+FCGED-0006,area: ongoing_monitoring,no,no,yes
+FCGED-0016,area: ongoing_monitoring,no,no,yes
+FCGED-0018,area: ongoing_monitoring,no,no,yes
+FCGED-0020,area: ongoing_monitoring,no,no,yes
+FCGED-0024,area: ongoing_monitoring,no,no,yes
+FCGED-0030,area: ongoing_monitoring,no,no,yes
+FCGED-0035,area: ongoing_monitoring,no,no,yes
+FCGED-0039,area: ongoing_monitoring,no,no,yes
+FCGED-0043,area: ongoing_monitoring,yes,no,no
+FCGED-0046,area: ongoing_monitoring,yes,no,no
+FCGED-0050,area: ongoing_monitoring,no,no,yes
+FCGED-0053,area: ongoing_monitoring,yes,yes,yes
+FCGED-0062,area: ongoing_monitoring,no,no,yes
+FCGED-0063,area: ongoing_monitoring,no,no,yes
+FCGED-0066,area: ongoing_monitoring,no,no,yes
+FCGED-0068,area: ongoing_monitoring,no,no,yes
+FCGED-0069,area: ongoing_monitoring,no,no,yes
+FCGED-0070,area: ongoing_monitoring,no,no,yes
+FCGED-0076,area: ongoing_monitoring,no,no,yes
+FCGED-0079,area: ongoing_monitoring,no,no,yes
+FCGED-0080,area: ongoing_monitoring,no,no,yes
+FCGED-0082,area: ongoing_monitoring,no,no,yes
+FCGED-0083,area: ongoing_monitoring,no,no,yes
+FCGED-0084,area: ongoing_monitoring,no,no,yes
+FCGED-0087,area: ongoing_monitoring,no,no,yes
+FCGED-0090,area: ongoing_monitoring,no,no,yes
+FCGED-0094,area: ongoing_monitoring,yes,yes,yes
+FCGED-0100,area: ongoing_monitoring,no,no,yes
+FCGED-0102,area: ongoing_monitoring,no,no,yes
+FCGED-0104,area: ongoing_monitoring,yes,yes,yes
+FCGED-0117,area: ongoing_monitoring,yes,yes,yes
+FCGED-0120,area: ongoing_monitoring,no,no,yes
+FCGED-0128,area: ongoing_monitoring,yes,yes,yes
+FCGED-0130,area: ongoing_monitoring,yes,yes,yes
+FCGED-0133,area: ongoing_monitoring,yes,yes,yes
+FCGED-0140,area: ongoing_monitoring,no,no,yes
+FCGED-0149,area: ongoing_monitoring,yes,yes,yes
+FCGED-0150,area: ongoing_monitoring,yes,yes,yes
+FCGED-0001,area: sow_sof,no,no,yes
+FCGED-0003,area: sow_sof,no,no,yes
+FCGED-0006,area: sow_sof,no,no,yes
+FCGED-0016,area: sow_sof,no,no,yes
+FCGED-0018,area: sow_sof,no,no,yes
+FCGED-0020,area: sow_sof,no,no,yes
+FCGED-0024,area: sow_sof,no,no,yes
+FCGED-0030,area: sow_sof,yes,yes,yes
+FCGED-0035,area: sow_sof,yes,yes,yes
+FCGED-0039,area: sow_sof,no,no,yes
+FCGED-0043,area: sow_sof,no,no,yes
+FCGED-0046,area: sow_sof,yes,yes,yes
+FCGED-0050,area: sow_sof,no,no,yes
+FCGED-0053,area: sow_sof,no,no,yes
+FCGED-0062,area: sow_sof,yes,yes,yes
+FCGED-0063,area: sow_sof,no,no,yes
+FCGED-0066,area: sow_sof,no,no,yes
+FCGED-0068,area: sow_sof,no,no,yes
+FCGED-0069,area: sow_sof,no,no,yes
+FCGED-0070,area: sow_sof,no,no,yes
+FCGED-0076,area: sow_sof,no,no,yes
+FCGED-0079,area: sow_sof,no,no,yes
+FCGED-0080,area: sow_sof,no,no,yes
+FCGED-0082,area: sow_sof,no,no,yes
+FCGED-0083,area: sow_sof,no,no,yes
+FCGED-0084,area: sow_sof,no,no,yes
+FCGED-0087,area: sow_sof,no,no,yes
+FCGED-0090,area: sow_sof,no,no,yes
+FCGED-0094,area: sow_sof,yes,yes,yes
+FCGED-0100,area: sow_sof,no,no,yes
+FCGED-0102,area: sow_sof,no,no,yes
+FCGED-0104,area: sow_sof,no,no,yes
+FCGED-0117,area: sow_sof,yes,yes,yes
+FCGED-0120,area: sow_sof,no,no,yes
+FCGED-0128,area: sow_sof,no,no,yes
+FCGED-0130,area: sow_sof,yes,yes,yes
+FCGED-0133,area: sow_sof,yes,yes,yes
+FCGED-0140,area: sow_sof,no,yes,no
+FCGED-0149,area: sow_sof,no,no,yes
+FCGED-0150,area: sow_sof,no,no,yes

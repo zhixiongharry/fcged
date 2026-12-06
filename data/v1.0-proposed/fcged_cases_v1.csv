@@ -1,0 +1,8 @@
+case_id,label,case_type,rows,n_rows
+CASE-1MDB,1MDB (Malaysia) misappropriation: Singapore and US enforcement,scheme,FCGED-0007;FCGED-0095;FCGED-0096;FCGED-0098;FCGED-0099;FCGED-0101;FCGED-0102;FCGED-0016;FCGED-0111,9
+CASE-SG-2023,Singapore money laundering case of Aug 2023 (SPF) and the related MAS penalties of 4 Jul 2025,scheme,FCGED-0022;FCGED-0028;FCGED-0029;FCGED-0030;FCGED-0031;FCGED-0032;FCGED-0033;FCGED-0034;FCGED-0035;FCGED-0036,10
+CASE-WIRECARD-SG,MAS penalties of 2023 linked to Wirecard AG irregularities,scheme,FCGED-0055;FCGED-0056;FCGED-0057;FCGED-0058,4
+CASE-SCB-2019,Standard Chartered 2019 Iran/sanctions global resolution,global_resolution,FCGED-0012;FCGED-0106,2
+CASE-CS-MOZ-2021,Credit Suisse 2021 Mozambique loans global resolution,global_resolution,FCGED-0018;FCGED-0113,2
+CASE-PRINCE-HUIONE-2025,Prince Group / Huione: coordinated US-UK actions of 14 Oct 2025,coordinated_action,FCGED-0037;FCGED-0038;FCGED-0152,3
+CASE-SOLO-CUMEX,Solo Group (Sanjay Shah) cum-ex dividend-tax reclaim trading: FCA broker penalties,scheme,FCGED-0112;FCGED-0114;FCGED-0125;FCGED-0132;FCGED-0140;FCGED-0141,6

@@ -1,0 +1,42 @@
+[
+ {
+  "enforcer": "UK Financial Conduct Authority (FCA)",
+  "universe": "Published FCA financial penalties on firms for AML or financial-crime systems-and-controls failings, including MLR breaches, cum-ex control failings and the NatWest MLR prosecution",
+  "period": "2015 to 21 Nov 2026",
+  "status": "Census",
+  "rows": 28,
+  "frame": "FCA FOI response on MLR fines (Aug 2025, Annex A, 2017 to Jul 2025), cross-checked with FCA annual fines pages for 2015, 2016, 2025 and 2026",
+  "frame_url": "https://www.fca.org.uk/freedom-information/information-money-laundering-regulations-mlrs-august-2025",
+  "excludes": "Fines on individuals; actions with no financial penalty (e.g., voluntary restrictions)"
+ },
+ {
+  "enforcer": "Hong Kong Monetary Authority (HKMA)",
+  "universe": "Every action on the HKMA AML/CFT 'Disciplinary Actions' page (AMLO s.21 and PSSVFO AML actions), one row per institution",
+  "period": "31 Jul 2015 to 22 Jul 2025 (no later entries as of 22 Nov 2026)",
+  "status": "Census",
+  "rows": 25,
+  "frame": "HKMA AML/CFT Disciplinary Actions page",
+  "frame_url": "https://www.hkma.gov.hk/eng/key-functions/banking/anti-money-laundering-and-counter-financing-of-terrorism/disciplinary-actions/",
+  "excludes": "Non-AML conduct actions"
+ },
+ {
+  "enforcer": "Monetary Authority of Singapore (MAS)",
+  "universe": "MAS-published AML/CFT actions naming a firm: financial and composition penalties, licence revocations and the 1MDB actions",
+  "period": "2016 to 21 Nov 2026",
+  "status": "Census of named, published actions",
+  "rows": 36,
+  "frame": "MAS Enforcement Actions list (from Mar 2017) and MAS 1MDB media releases (2016-17)",
+  "frame_url": "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions",
+  "excludes": "Unnamed compositions counted only in MAS enforcement-report totals (e.g., S$6.4m for Jul 2017-Dec 2018 is not fully itemised); non-AML conduct actions"
+ },
+ {
+  "enforcer": "All other enforcers (US agencies, CBUAE, AUSTRAC, SFC, BaFin, FI, Dutch OM, Singapore Police)",
+  "universe": "Selected high-salience or geopolitically relevant actions",
+  "period": "2009 to 2026",
+  "status": "Selected (not a census)",
+  "rows": 62,
+  "frame": "Official releases found through targeted searches",
+  "frame_url": "",
+  "excludes": "Not exhaustive: do not compute shares or trends from these rows"
+ }
+]

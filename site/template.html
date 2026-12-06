@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Crime & Geopolitics Enforcement Database (FCGED)</title>
+<style>
+  :root{--paper:#F4F5F7;--panel:#fff;--ink:#0E1726;--ink2:#3B4760;--ink3:#6B7489;--hair:#E2E5EA;--brass:#9A7B4F;--brassDeep:#7A6038;--navy:#16233B;
+    --sanctions:#2a78d6;--klepto:#eb6834;--cyber:#1baf7a;--tbml:#eda100;--conflict:#e87ba4;--capital:#008300;--tax:#6250d6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--brassDeep)}
+  header{background:var(--navy);color:#fff;padding:20px 24px 0}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9B48F}
+  h1{margin:4px 0;font-size:21px;font-weight:650}
+  .sub{color:#C5CCDA;font-size:13px;max-width:880px}
+  .meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#C5CCDA}
+  .meta b{color:#fff;font-size:16px;display:block}
+  nav{display:flex;gap:2px;margin-top:14px;overflow-x:auto}
+  nav button{background:none;border:0;color:#C5CCDA;padding:10px 13px;font:inherit;font-size:13px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+  nav button.active{color:#fff;border-bottom-color:var(--brass)}
+  main{padding:18px 24px 28px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  select{max-width:210px} #layer{max-width:330px}
+  input,select{padding:7px 10px;border:1px solid var(--hair);border-radius:7px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+  input[type=search]{min-width:220px;flex:1;max-width:320px}
+  .btn{background:var(--ink);color:#fff;border:0;border-radius:7px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--hair)}
+  .seg{display:inline-flex;border:1px solid var(--hair);border-radius:8px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:none;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink2)}
+  .seg button.on{background:var(--ink);color:#fff}
+  .count{font-size:12px;color:var(--ink3);margin-left:auto}
+  .tablewrap{overflow:auto;border:1px solid var(--hair);border-radius:10px;background:#fff;max-height:640px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+  th{position:sticky;top:0;background:#F8F9FB;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;z-index:1}
+  th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--ink)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .small{font-size:11px;color:var(--ink3)}
+  tr.row{cursor:pointer} tr.row:hover td{background:#FBF8F2}
+  .mech{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+  .tier{font-size:10.5px;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:600}
+  .tier.t1a{background:#E7F0EA;color:#1f6a3b} .tier.t1b{background:#FBF3E0;color:#8A6A1F}
+  .detail td{background:#FBFBFC;font-size:12.5px}
+  .kv{display:grid;grid-template-columns:170px 1fr;gap:4px 12px}
+  .kv b{color:var(--ink3);font-weight:600;word-break:break-word}
+  .kv span{word-break:break-word}
+  .card{background:#fff;border:1px solid var(--hair);border-radius:10px;padding:16px;margin-bottom:12px}
+  .card h3{margin:0 0 8px;font-size:15px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+  pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#F8F9FB;border:1px solid var(--hair);border-radius:8px;padding:12px;white-space:pre-wrap}
+  .muted{color:var(--ink3);font-size:12px}
+  .hidden{display:none}
+  body.v06 .v1only{display:none} body.v1 .v06only{display:none} body.nov1 .verSeg,body.nov1 #v1Wrap{display:none}
+  .tier.oos{background:#FBEBEB;color:#a33} .tier.prop{background:#EFEDFF;color:#4b3db3}
+  .v1banner{background:#EFEDFF;border:1px solid #d9d4fb;border-radius:8px;padding:8px 12px;margin:-2px 0 10px;font-size:12.5px;color:#2d2470}
+  .grade{display:inline-block;font-size:10.5px;font-weight:650;border:1px solid var(--hair);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--ink2)}
+  .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  .hero h2{margin:0 0 8px;font-size:19px}
+  .lead{font-size:14.5px;color:var(--ink2)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .step .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-size:12px;font-weight:600;margin-right:8px}
+  .cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .h{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brassDeep);margin:22px 0 10px;font-weight:600}
+  .hbar{display:grid;grid-template-columns:190px 1fr 34px;gap:10px;align-items:center;margin:7px 0;font-size:12.5px;color:var(--ink2)}
+  .hbar .fill{height:12px;border-radius:0 4px 4px 0;min-width:3px}
+  .hbar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .hit:hover .fill{filter:brightness(.88)}
+  .vbars{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--hair);padding-top:6px}
+  .vbars .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .vbars .b{width:70%;max-width:26px;background:#2a78d6;border-radius:4px 4px 0 0;min-height:2px}
+  .vbars .col:hover .b{background:#1c5cab}
+  .xlab{display:flex;gap:2px;font-size:10.5px;color:var(--ink3);margin-top:4px}
+  .xlab span{flex:1;text-align:center}
+  #tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;display:none;z-index:9;max-width:280px}
+  .ann{font-size:11px;color:var(--brassDeep);display:block;font-weight:500}
+  /* map */
+  .mapwrap{display:grid;grid-template-columns:1fr 320px;gap:12px}
+  .mapcard{background:#fff;border:1px solid var(--hair);border-radius:10px;padding:8px}
+  #mapsvg{width:100%;height:auto;display:block}
+  #mapsvg path.c{stroke:#fff;stroke-width:.5;cursor:pointer}
+  #mapsvg path.c:hover,#mapsvg circle.mk:hover{stroke:var(--ink);stroke-width:1.2}
+  #mapsvg path.sel,#mapsvg circle.sel{stroke:var(--ink)!important;stroke-width:1.6!important}
+  #mapsvg circle.mk{stroke:#fff;stroke-width:1.5;cursor:pointer}
+  #mapsvg path.arc{fill:none;stroke-width:1.6;opacity:.75;pointer-events:none}
+  .legend{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink3);margin:6px 8px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:22px;height:10px;border-radius:2px}
+  .panel{background:#fff;border:1px solid var(--hair);border-radius:10px;padding:14px;max-height:620px;overflow:auto}
+  .panel h3{margin:0 0 4px;font-size:16px}
+  .pill{display:inline-block;font-size:11px;background:#EEF1F6;border-radius:999px;padding:2px 8px;margin:2px 4px 2px 0}
+  .alist{margin:8px 0 0;padding:0;list-style:none}
+  .alist li{padding:7px 0;border-bottom:1px solid var(--hair);font-size:12.5px}
+  footer{padding:10px 24px 22px;color:var(--ink3);font-size:11px}
+  @media(max-width:900px){.mapwrap{grid-template-columns:1fr}}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}.hbar{grid-template-columns:120px 1fr 30px}main{padding:14px}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Open research database · Official and accepted-expert sources only · Version __VERSION__</div>
+  <h1>Financial Crime &amp; Geopolitics Enforcement Database (FCGED)</h1>
+  <div class="sub">An action-level dataset of AML, sanctions, tax-evasion and financial crime enforcement actions, each coded for its geopolitical context, plus a dated table of geopolitical trigger events and a Regulatory Watch of the standards that shape compliance. Built for academic and policy research, with a focus on Asia-Pacific.</div>
+  <div class="meta" id="meta"></div>
+  <nav id="tabs">
+    <button data-t="home" class="active">Start here</button>
+    <button data-t="db">Explore the data</button>
+    <button data-t="map">Map</button>
+    <button data-t="events">Geopolitical events</button>
+    <button data-t="reg">Regulatory Watch</button>
+    <button data-t="codebook">Codebook &amp; sources</button>
+    <button data-t="cite">Cite &amp; download</button>
+    <button data-t="log">Changelog</button>
+  </nav>
+</header>
+<main>
+  <!-- START HERE -->
+  <section id="home">
+    <div class="hero">
+      <div class="card">
+        <h2>What is this database?</h2>
+        <div class="lead">FCGED records public <b>enforcement actions</b> for money laundering, sanctions evasion, tax evasion and related financial crime, and codes each one for <b>the geopolitical forces behind it</b> and <b>the places it connects</b>.</div>
+        <p style="margin:10px 0 0">One row = one action by one authority against one subject: date, enforcer, amount (with its type), typology, linked jurisdictions and the official source. A separate <b>Regulatory Watch</b> table tracks the rules that change compliance: FATF standards, Wolfsberg questionnaires, MAS guidance and EU AML law.</p>
+        <p class="muted" style="margin:8px 0 0"><b>Built for:</b> academic and policy researchers, students, journalists and compliance analysts who need structured, citable data rather than headlines.</p>
+        <div class="cta">
+          <button class="btn go" data-go="db">Explore the data →</button>
+          <button class="btn ghost go" data-go="map">See the map</button>
+          <button class="btn ghost go" data-go="codebook">Source rules</button>
+          <button class="btn ghost go" data-go="cite">How to cite</button>
+        </div>
+        <div style="margin-top:16px;border-top:1px solid var(--hair);padding-top:12px"><b style="font-size:13px">Questions you can explore</b>
+          <ul style="margin:6px 0 0;padding-left:18px">
+            <li>Which jurisdictions keep appearing on the receiving end of other countries' enforcement?</li>
+            <li>How long after the conduct does enforcement arrive, and does it differ by mechanism?</li>
+            <li>Which institution types attract penalties in Singapore compared with the US or Australia?</li>
+            <li>How has crypto enforcement grown relative to bank enforcement?</li>
+            <li>Which enforcement actions followed major sanctions, export-control or FATF listing events, and with what lag?</li>
+          </ul></div>
+      </div>
+      <div class="card">
+        <h3>What one record looks like</h3>
+        <div class="kv" id="sample" style="grid-template-columns:150px 1fr;font-size:12.5px"></div>
+      </div>
+    </div>
+
+    <div class="h">How to use it in 3 steps</div>
+    <div class="steps">
+      <div class="card step"><span class="n">1</span><b>Explore</b><div class="muted" style="margin-top:6px">Filter by mechanism, enforcer, action type or source tier, or click a country on the map. Every row links to its official source.</div></div>
+      <div class="card step"><span class="n">2</span><b>Understand</b><div class="muted" style="margin-top:6px">Read the codebook first: what's included, how amounts are typed (penalty vs forfeiture vs seized assets) and the known biases.</div></div>
+      <div class="card step"><span class="n">3</span><b>Download &amp; cite</b><div class="muted" style="margin-top:6px">Export either table as CSV (CC BY 4.0). Cite the version number so your results can be reproduced.</div></div>
+    </div>
+
+    <div class="h">Coverage at a glance</div>
+    <div class="g3">
+      <div class="card"><h3>Actions by mechanism</h3><div class="muted">Primary geopolitical mechanism coded for each action</div><div id="cMech" style="margin-top:10px"></div></div>
+      <div class="card"><h3>Actions by enforcing jurisdiction</h3><div class="muted">Joint actions count once per jurisdiction</div><div id="cEnf" style="margin-top:10px"></div></div>
+      <div class="card"><h3>Actions by year</h3><div class="muted">Year the action was announced</div><div id="cYear" style="margin-top:12px"></div></div>
+    </div>
+
+    <div class="h">Global wealth &amp; inequality context</div>
+    <div class="card">
+      <div class="muted" style="margin-bottom:10px">Background indicators, each linked to its publisher. These describe the economic setting in which the enforcement actions occur. They are <b>not</b> a measure of financial crime.</div>
+      <div class="g3" id="ctx"></div>
+      <div style="margin-top:12px;border-top:1px solid var(--hair);padding-top:10px">
+        <b style="font-size:13px">Working hypothesis (to be tested, not assumed)</b>
+        <p style="margin:6px 0 0">As wealth concentrates at the top, demand for secrecy services (offshore structures, nominee arrangements, cross-border wealth booking) rises, and so does the exposure of the private banks, trust companies and wealth hubs that serve that demand. The strongest existing evidence runs through tax evasion at the very top of the distribution.</p>
+        <p class="muted" style="margin:6px 0 0"><b>Caution:</b> FCGED counts <i>enforcement</i>, not crime. Rich countries with strong regulators enforce more, so a raw correlation between inequality and enforcement counts would mostly measure enforcement capacity. Testing the hypothesis needs country-level inequality data alongside an exposure measure, with controls for regulatory capacity. The map now offers country-level inequality layers for exploring this.</p>
+      </div>
+    </div>
+
+    <div class="h">Data quality</div>
+    <div class="card" id="quality"></div>
+    <div class="h">Coverage: what is complete and what is not</div>
+    <div class="card"><div class="muted" style="margin-bottom:8px">Three enforcers are covered as a <b>census</b>: every qualifying published action in the period, checked against an official list. All other rows are <b>selected</b> cases. Use census rows for counts, shares and trends; use selected rows for case studies.</div>
+      <div class="tablewrap" style="max-height:none"><table id="scopeTbl"></table></div></div>
+    <div class="h">Verification</div>
+    <div class="card" id="verCard"></div>
+    <div id="v1Wrap"><div class="h">Proposed v1.0 coding <span class="tier prop">preview</span></div>
+    <div class="card" id="v1Card"></div></div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section id="db" class="hidden">
+    <div class="bar">
+      <span class="seg verSeg" title="Switch between the released v0.6 coding and the proposed v1.0 coding"><button data-v="v06" class="on">v0.6 released</button><button data-v="v1">v1.0 proposed</button></span>
+      <input type="search" id="q" placeholder="Search entity, typology, jurisdiction…">
+      <select id="fMech"><option value="">All mechanisms</option></select>
+      <select id="fCountry"><option value="">All enforcers</option></select>
+      <select id="fType"><option value="">All action types</option></select>
+      <select id="fTier"><option value="">All source tiers</option><option value="1A">1A · Official</option><option value="1B">1B · Accepted expert</option></select>
+      <select id="fScope"><option value="">Census + selected</option><option value="census">Census rows only</option><option value="selected">Selected rows only</option></select>
+      <select id="fConduct" class="v1only"><option value="">All conduct statuses</option></select>
+      <select id="fGrade" class="v1only"><option value="">All evidence grades</option><option value="A_stated">A · stated in this source</option><option value="B_linked_official">B · via another official source</option><option value="NA">No channel documented</option></select>
+      <select id="fIncl" class="v1only"><option value="in">In scope only</option><option value="">In and out of scope</option><option value="out">Out of scope only</option></select>
+      <button class="btn" id="dl">Download CSV (filtered)</button>
+      <button class="btn ghost" id="reset">Reset</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="v1only v1banner"><b>Proposed v1.0 coding (preview, not a release).</b> Channels, conduct status and counterpart jurisdictions are recoded from each official source; out-of-scope rows are hidden by default. All v1.0 coding was done by AI coders and is awaiting human second coding. Cite the released v0.6 for now.</div>
+    <div id="geoNote" class="muted" style="margin:-4px 0 10px"></div>
+    <div class="tablewrap"><table id="tbl"></table></div>
+    <div class="muted" style="margin-top:8px">Click a row for the full record and its source. Amounts are in the original currency, in millions, and carry an <b>amount type</b>. Don't sum different types.</div>
+  </section>
+
+  <!-- MAP -->
+  <section id="map" class="hidden">
+    <div class="bar">
+      <span class="seg verSeg" title="Switch between the released v0.6 coding and the proposed v1.0 coding"><button data-v="v06" class="on">v0.6 released</button><button data-v="v1">v1.0 proposed</button></span>
+      <select id="layer"><option value="enf">Layer: enforcement activity</option><option value="gini">Layer: income inequality (Gini, World Bank)</option><option value="top10">Layer: top 10% wealth share (WID)</option><option value="fatf">Layer: FATF status (30 Oct 2026)</option>__WGIOPTS__</select>
+      <span class="seg" id="mode"><button data-m="both" class="on">All roles</button><button data-m="enf">As enforcer</button><button data-m="link" id="linkBtn">As linked jurisdiction</button></span>
+      <select id="mMech"><option value="">All mechanisms</option></select>
+      <span class="count">Click a country to see its actions and connections</span>
+    </div>
+    <div class="v1only v1banner"><b>Proposed v1.0 coding (preview, not a release).</b> Channels, conduct status and counterpart jurisdictions are recoded from each official source; lines join the enforcer to the jurisdictions the source documents in a role (customer, funds, beneficial owner, target). All v1.0 coding was done by AI coders and is awaiting human second coding. Cite the released v0.6 for now.</div>
+    <div class="mapwrap">
+      <div class="mapcard">
+        <svg id="mapsvg" viewBox="0 0 __W__ __H__" role="img" aria-label="World map of enforcement actions by country"></svg>
+        <div class="legend" id="legend"></div>
+        <div class="muted" style="margin:0 8px 6px">Singapore, Seychelles and Monaco are shown as circles because they're too small at this scale. Lines connect enforcing jurisdictions to the jurisdictions linked to the flows. Inequality, governance and FATF layers show context, not financial crime: compare them with enforcement patterns as a hypothesis, not as proof. The British Virgin Islands (grey list) is too small to draw at this scale.</div>
+      </div>
+      <div class="panel" id="panel"><h3>Select a country</h3><div class="muted">The panel shows how often the country acts as an enforcer, how often it's linked to flows other authorities act on, which mechanisms dominate, and the actions themselves.</div><div id="topList" style="margin-top:12px"></div></div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="hidden">
+    <div class="card"><h3>Geopolitical trigger events</h3>
+      <div class="muted">Dated sanctions, export-control and FATF listing events, each from an official source. For each event, FCGED counts the actions that name the same target jurisdiction and share a relevant mechanism, before and after the event date.</div>
+      <svg id="evchart" viewBox="0 0 960 230" style="width:100%;height:auto;margin-top:10px" role="img" aria-label="Timeline of enforcement actions per year with geopolitical events marked"></svg>
+      <div class="legend"><i style="background:#3987e5"></i>enforcement actions per year (all FCGED rows) <span style="margin-left:10px;display:inline-flex;align-items:center;gap:4px"><span style="display:inline-block;width:2px;height:12px;background:var(--ink)"></span>event (hover for details)</span></div>
+    </div>
+    <div class="bar" style="margin-top:4px">
+      <select id="eCat"><option value="">All event categories</option></select>
+      <button class="btn" id="edl">Download events CSV</button>
+      <span class="count" id="ecount"></span>
+    </div>
+    <div class="tablewrap"><table id="etbl"></table></div>
+    <div class="muted" style="margin-top:8px"><b>Read the lag columns with care.</b> They use the date an action was <i>announced</i>, and enforcement often concerns conduct from years earlier. "After" doesn't mean "caused by". Counts are small, and they depend on which jurisdictions sources name in <code>linked_iso</code>. Treat them as leads for case study, not as estimates.</div>
+  </section>
+
+  <!-- REG WATCH -->
+  <section id="reg" class="hidden">
+    <div class="bar">
+      <input type="search" id="rq" placeholder="Search FATF, Wolfsberg, MAS, AMLR…">
+      <select id="rIssuer"><option value="">All issuers</option></select>
+      <button class="btn" id="rdl">Download Regulatory Watch CSV</button>
+      <span class="count" id="rcount"></span>
+    </div>
+    <div class="tablewrap"><table id="rtbl"></table></div>
+    <div class="muted" style="margin-top:8px">Rules, standards and list changes that alter compliance obligations. Kept separate from enforcement actions so each table keeps a single unit of observation. The CBUAE’s 2025 CRS/FATCA penalties are in the enforcement table; FATCA/CRS rule changes are scheduled for the next sweep.</div>
+  </section>
+
+  <!-- CODEBOOK -->
+  <section id="codebook" class="hidden">
+    <div class="card"><h3>Source policy</h3>
+      <div class="tablewrap" style="max-height:none"><table>
+        <tr><th>Tier</th><th>Sources</th><th>May be used for</th></tr>
+        <tr><td><span class="tier t1a">1A · Official</span></td><td>Regulator or enforcement-agency releases and notices, court filings and judgments, official sanctions notices, government gazettes, and the primary documents of standard-setters (FATF, Wolfsberg, EU legislation)</td><td>All fields</td></tr>
+        <tr><td><span class="tier t1b">1B · Accepted expert</span></td><td>Major law firm briefings; established blockchain analytics firms (e.g., Chainalysis, Elliptic, TRM Labs)</td><td>All fields where no 1A document exists; on-chain details always. Any 1B element in a 1A row is disclosed in <code>notes</code></td></tr>
+        <tr><td>Excluded</td><td>General news, blogs, social media, unattributed reports</td><td>Leads only, never a data field</td></tr>
+      </table></div></div>
+    <div class="card"><h3>Unit of observation &amp; inclusion</h3>
+      <p style="margin:0 0 6px">One row = one public enforcement or designation action by one authority (or one coordinated multi-agency resolution) against one subject. Penalties on several institutions announced together (e.g., MAS, Jul 2025) become one row per institution when each institution and amount is disclosed. Where the authority does not name the entities (e.g., some CBUAE announcements), the announcement is one row, with the number of entities in <code>subject</code> and a combined amount.</p>
+      <ul style="margin:0;padding-left:18px">
+        <li>Included: penalties, settlements, pleas, DPAs, licence withdrawals, sanctions designations, Section 311 actions, indictments/charges, forfeiture actions</li>
+        <li>Subject matter: money laundering, sanctions evasion, terrorist/proliferation financing, tax evasion facilitated by financial institutions, and financial crime relying on intermediaries</li>
+        <li>Must have a cross-border or geopolitical dimension and a 1A (or disclosed 1B) source</li>
+        <li>Excluded: media allegations without official action, hack attributions without enforcement. Private individuals are recorded as counts, not names</li>
+      </ul></div>
+    <div class="card"><h3>Variables: enforcement actions</h3><div class="tablewrap" style="max-height:none"><table id="vars"></table></div></div>
+    <div class="card"><h3>Country context (map layers)</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li><code>gini</code>: World Bank WDI indicator SI.POV.GINI, latest available year 2000–2025 (year shown). Income/consumption-based; survey years differ by country.</li>
+        <li><code>top10_wealth_share_pct</code>: World Inequality Database series <code>shweal992j</code>, percentile p90p100: share of net personal wealth held by the top 10% of adults (equal-split), 2024.</li>
+        <li><code>fatf_status</code>: FATF public statements of 30 Oct 2026. <code>call_for_action</code> (DPRK, Iran, Myanmar), <code>increased_monitoring</code> (18 jurisdictions) or <code>membership_suspended</code> (Russia, since 24 Feb 2023). This is a list status, not a risk score.</li>
+        __WGICB__
+        <li>Pulled directly from the publishers on 2026-11-14. Countries without data are shown grey.</li>
+        <li><b>Use with care:</b> these are context variables. Enforcement counts reflect enforcement capacity, so analyses linking inequality to financial crime need an exposure measure and controls.</li>
+      </ul></div>
+    <div class="card"><h3>Variables: geopolitical events</h3><div class="tablewrap" style="max-height:none"><table id="evars"></table></div></div>
+    <div class="card"><h3>Mechanism taxonomy</h3><div id="mechDefs"></div></div>
+    <div class="card" id="v1Code" style="margin-top:14px"><h3>Proposed v1.0 coding <span class="tier prop">preview</span></h3><div class="muted" style="margin-bottom:8px">v1.0 replaces the single <code>mechanism</code> with three layers (what the authority established, the underlying crime and failed controls, and the cross-border channel the official source documents, with an evidence grade) and replaces <code>linked_jurisdictions</code> with role-specific fields. v0.6 fields are kept unchanged; every v1.0 change is logged with its evidence.</div>
+      <div id="v1MechDefs" style="margin-bottom:10px"></div>
+      <div class="tablewrap" style="max-height:none"><table id="v1vars"></table></div></div>
+    <div class="card"><h3>Known limitations</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li><b>Detection bias:</b> only detected and published actions appear.</li>
+        <li><b>Coverage bias (v0.x):</b> seed rows over-represent large US actions and Singapore. Asia-Pacific coverage is being expanded first.</li>
+        <li><b>Enforcement lag:</b> action dates often fall years after the conduct. Use <code>conduct_period</code> for timing analysis.</li>
+        <li><b>Amounts differ in kind:</b> penalties, forfeitures, seized assets and transaction values are not comparable. Filter by <code>amount_type</code> before aggregating. Credits between agencies are not netted.</li>
+        <li><b>Coding judgement:</b> <code>mechanism</code> records the primary mechanism only, and <code>geo_context</code> is interpretive.</li>
+        <li><b>Map:</b> <code>linked_iso</code> codes only jurisdictions named by the source. Unnamed "international" flows are left blank.</li>
+        <li><b>Supervisory style:</b> some regulators (e.g., HKMA, SFC, CBUAE, MAS) publish many small penalties, while US agencies publish fewer, larger resolutions. Row counts therefore partly reflect disclosure practice. Compare within an enforcer before comparing across enforcers.</li>
+        <li><b>Events:</b> the event list is curated, not exhaustive. Lag counts are descriptive only.</li>
+        <li><b>Census vs selected:</b> only FCA, HKMA and MAS rows (<code>scope_status = census</code>) are complete for their defined universe. Do not compute shares, trends or cross-country comparisons from selected rows.</li>
+        <li><b>Verification:</b> every row was re-checked against official sources in v0.6 by fresh AI checkers that had no access to the build notes, and each flag was adjudicated by the compiler. This is a full factual audit, not an independent human inter-coder test; a human second-coder check of <code>mechanism</code> is planned before v1.0.</li>
+      </ul></div>
+  </section>
+
+  <!-- CITE -->
+  <section id="cite" class="hidden">
+    <div class="card"><h3>How to cite</h3><pre id="citeTxt"></pre><button class="btn ghost" id="copyCite">Copy citation</button>
+      <div class="muted" style="margin-top:8px">A versioned release package (data, codebook, build scripts, CITATION.cff) is prepared for deposit on Zenodo, which will assign a DOI. Until the DOI appears here, cite the version number and access date.__PAPER__</div></div>
+    <div class="card"><h3>Download</h3>
+      <button class="btn" id="dlAll">Enforcement actions (CSV)</button> <button class="btn ghost" id="dlReg">Regulatory Watch (CSV)</button> <button class="btn ghost" id="dlEv">Geopolitical events (CSV)</button> <button class="btn ghost" id="dlCtx">Country context: inequality, governance, FATF (CSV)</button> <button class="btn ghost" id="dlVer">Verification log, all rows (CSV)</button>
+      <div class="muted" style="margin-top:8px">If your browser blocks downloads inside this page, use the shared file link on the host page.</div></div>
+    <div class="card"><h3>Licence</h3>CC BY 4.0. Free to use, share and adapt with attribution.</div>
+  </section>
+
+  <!-- LOG -->
+  <section id="log" class="hidden">
+    <div class="card"><h3>Changelog</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li><b>v1.0 proposed (preview, 2026-12-06; not a release)</b>: every action recoded from its official source into three layers: what the authority established (<code>instrument_class</code>, <code>underlying_conduct_status</code>), the underlying crime and failed controls (<code>crime_typology_primary</code>, <code>control_failure_areas</code>), and the cross-border channel the source documents (<code>geo_mechanism_primary</code>) with an evidence grade (<code>mechanism_evidence</code>). <code>linked_jurisdictions</code> replaced by role-specific fields (booking, customers, funds origin, transit and destination, beneficial owners, target) and a derived <code>counterpart_jurisdictions</code>. New identifiers <code>announcement_id</code> and <code>case_id</code> (incl. 1MDB, the Singapore 2023 case, Wirecard and the Solo Group cum-ex case), amount classes and roles so resolutions are not double counted, and amounts in 2024 US dollars (World Bank exchange rates and US CPI). Three individuals-only or non-AML rows flagged out of scope. A 40-action blind double coding gives Cohen's kappa of 1.0 for the legal layers and 0.73 for the channel, but both coders were AI instances of one model. The explorer can switch between v0.6 and v1.0 views; the v0.6 data stay the citable release.</li>
+        <li><b>v0.6 (__DATE__)</b>: <b>full verification</b> of all 151 actions against official sources (date, enforcer, subject, amount, amount type, action type, typology, linked jurisdictions, conduct period, source link). Core-fact errors fixed in 6 rows: BaFin €45m fine now names J.P. Morgan SE and is dated 6 Nov 2025 (FCGED-0090); N26 dated to BaFin's publication, 29 Sep 2021 (0047); Singapore Aug 2023 case dated 16 Aug 2023 and valued at the S$1bn announced, with later totals in notes (0022); CBUAE CRS/FATCA amount added, AED 2.621m (0073); a US$390m figure found only in news removed (0027); the Prince Group US$15bn forfeiture moved from the OFAC/FCDO row (0037) to a new DOJ row, <b>FCGED-0152</b>. Dates completed for 3 SFC rows; 3 day-level dates that rest only on non-official sources cut to month precision (0041, 0045, 0109). Conduct periods filled or corrected in 63 rows, including NatWest, Monzo and Barclays 2025. 28 source links replaced with action-specific official pages. Full legal names for the 10 SFC subjects; missing remedial orders, reprimands and officer suspensions added to action types. Cum-ex rows now carry the reclaim jurisdictions named by the FCA. 152 actions in total. <b>Release controls</b> added: stricter content rules on every build, verbatim machine evidence from each official source, a human sign-off per row, and a release gate that blocks any release until all three pass. New field <code>verification_status</code>.</li>
+        <li><b>v0.5 (2026-11-22)</b>: <b>census coverage</b> for three enforcers: FCA (2015 to 2026, 28 rows, checked against the FCA's own list of MLR fines), HKMA (every AML disciplinary action, 25 rows) and MAS (every named, published AML action, 36 rows). 58 new actions (151 in total; existing IDs unchanged). New field <code>scope_status</code> (census / selected). Verification pass on a 20% random sample: 27 of 30 rows matched as recorded; 2 corrected (a month-only date, a source link) and 1 updated (Tornado Cash delisted 21 Mar 2025). Falcon Bank amount added (S$4.3m). Multi-authority global resolutions flagged so their FCA or Singapore components are not double-counted. World Bank governance layers (control of corruption, political stability; 197 countries) added to the map.</li>
+        <li><b>v0.4 (2026-11-14)</b>: enforcement sweep adds 54 official-source actions from the FCA, HKMA, SFC, CBUAE, AUSTRAC, Finansinspektionen, BaFin and MAS (93 in total; existing IDs unchanged). New Geopolitical events table (12 dated events with before/after counts). New map layers: FATF status__WGILOG__. Unit rule for unnamed multi-entity announcements. Two Regulatory Watch items upgraded from 1B to official sources; two items added.</li>
+        <li><b>v0.2 (2026-11-14)</b>: every action re-sourced to an official (1A) document; non-qualifying rows removed. New fields: <code>amount_type</code>, <code>source_tier</code>, <code>primary_source_url</code>, <code>date_accessed</code>, <code>archive_url</code>, <code>enforcer_iso</code>, <code>linked_iso</code>, <code>notes</code>. New "Tax evasion &amp; offshore secrecy" mechanism. Regulatory Watch table and map view added. Corrected dates (CBA 20 Jun 2018; Crown 11 Jul 2023) and amounts (BNP US$8.97bn; Danske US$2.059bn forfeiture).</li>
+        <li><b>v0.3 (2026-11-14)</b>: map inequality layers (World Bank Gini, 167 countries; WID top-10% wealth share, 215 countries) and a downloadable country context table.</li>
+        <li><b>v0.2.1 (2026-11-14)</b>: added a global wealth &amp; inequality context panel (UBS, World Inequality Lab, World Bank, UN, AER) and a stated working hypothesis with its limits.</li>
+        <li><b>v0.1 (2026-11-14)</b>: seed release; 37 actions.</li>
+      </ul></div>
+    <div class="card"><h3>Update cycle</h3>Official sources are monitored <b>monthly</b>; verified releases are published <b>quarterly</b>, timed after FATF plenaries where possible. Errors or missing actions: contact the maintainer with the row ID and a source link. Corrections are logged here.</div>
+    <div class="card"><h3>Roadmap to v1.0</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>Extend the census to OFAC civil penalties, FinCEN and the SFC (AML actions), 2015 onward</li>
+        <li>Independent human second-coder check of <code>mechanism</code> and linked jurisdictions on a random sample, with Cohen's kappa</li>
+        <li>Wealth-hub and risk layers: Financial Secrecy Index, offshore wealth (EU Tax Observatory), Geopolitical Risk Index, Basel AML Index (awaiting access to the publishers' data)</li>
+        <li>FATCA/CRS and tax-transparency items in Regulatory Watch</li>
+        <li>Confirmed archive snapshots for every source; USD-equivalent field at the official rate</li>
+        <li>DOI deposit (package ready) and submission of the data paper</li>
+      </ul></div>
+  </section>
+</main>
+<footer>Independent research project using publicly available information only. Views are the author's own and do not represent any employer or institution. Not legal or investment advice.</footer>
+
+<script>
+const VERSION="__VERSION__", RELEASED="__DATE__", V1S=__V1S__, HASV1=!!V1S;
+let VIEW="v06";
+const DATA=__DATA__, REG=__REG__, MAP=__MAP__, EV=__EV__, FATF=__FATF__, SCOPE=__SCOPE__, VER=__VER__;
+const MECH={sanctions:["Sanctions evasion & transshipment","Rerouting of flows or goods to avoid sanctions: USD clearing, front companies, shadow fleets."],
+ klepto:["Kleptocracy & PEP wealth","Capture of state assets by politically exposed persons and the laundering of the proceeds abroad."],
+ cyber:["Crypto & cyber-enabled laundering","Crypto platforms, mixers and cyber theft (incl. state-linked actors) used to move or hide value."],
+ tbml:["Trade-based ML & export-control diversion","Misrepresentation of goods, value or end-user to move value or restricted items."],
+ conflict:["Conflict, scam compounds & TF","Proceeds from conflict zones, scam compounds, trafficking or terrorist financing."],
+ capital:["Capital flight & cross-border criminal proceeds","Criminal or flight capital moved across borders, and the control failures that let it through."],
+ tax:["Tax evasion & offshore secrecy","Institutions helping clients hide assets from tax authorities (FATCA-era enforcement)."]};
+const VARS=[["id","Stable identifier (FCGED-####); never reused"],["action_date","Date announced/filed (YYYY-MM-DD, or YYYY-MM where the day is unconfirmed)"],
+ ["enforcer_country","Enforcing jurisdiction(s), short code"],["enforcer_iso","ISO 3166 alpha-3 of enforcer(s), ';'-separated"],["enforcer_agency","Authority or authorities"],
+ ["action_type","Penalty, settlement, plea, DPA, designation, 311, charge, forfeiture, licence withdrawal"],["subject","Entity subject to the action (individuals as counts)"],
+ ["subject_type","Bank, private bank, VASP, casino, trust company, etc."],["subject_hq","Headquarters country of subject"],
+ ["amount","Amount in millions, original currency (blank if none)"],["currency","ISO currency"],["amount_type","What the amount is: penalty, forfeiture, settlement, seized assets, transaction value…"],
+ ["mechanism","Primary geopolitical mechanism (taxonomy below)"],["typology","Short description of the typology"],
+ ["linked_jurisdictions","Jurisdictions named by the source as linked to the flows"],["linked_iso","ISO alpha-3 of linked jurisdictions (map field)"],
+ ["conduct_period","Period of underlying conduct as stated by the source"],["geo_context","Geopolitical context (interpretive)"],
+ ["source_tier","1A official / 1B accepted expert"],["source_name","Issuing body of the source"],["primary_source_url","Link to the source document"],
+ ["date_accessed","Date the source was last checked"],["archive_url","Wayback Machine lookup for the source"],["notes","Caveats, 1B elements, items to confirm"],["scope_status","census = enforcer covered completely for its defined universe (FCA, HKMA, MAS); selected = case chosen for salience"],["verification_status","signed_off = a human reviewer checked the date, enforcer, subject, amount and source; auto_verified = signed off automatically: date, amount and subject found word for word in the official source, with the amount next to the subject's name; machine_matched = date, amount and subject found verbatim in the official source; needs_review = something not found automatically; not_checked = no evidence captured yet"]];
+const ISO=__ISO__;
+const V1M={sanctions_evasion:["Sanctions evasion","#2a78d6","dealings with sanctioned countries, persons or regimes, or evasion of sanctions"],
+ export_control_diversion:["Export-control diversion","#eda100","diversion of controlled goods or technology, or false end-user statements"],
+ kleptocracy_grand_corruption:["Kleptocracy & grand corruption","#eb6834","proceeds of corruption or embezzlement by public officials or of state funds"],
+ tax_secrecy_offshore:["Offshore tax & secrecy (incl. cum-ex)","#6250d6","cross-border tax evasion, offshore secrecy, cum-ex or dividend-withholding fraud, FATCA/CRS failures"],
+ transnational_organised_crime:["Transnational organised crime","#e87ba4","drug networks, scam compounds, illegal gambling, forced labour or other organised-crime proceeds moved across borders"],
+ terrorism_conflict:["Terrorism & conflict","#a23b72","terrorist financing or financing linked to armed conflict"],
+ cyber_crypto_state:["Crypto & cyber","#1baf7a","crypto-asset or cyber-enabled laundering, incl. state-linked hacking"],
+ cross_border_unspecified:["Cross-border, no specific channel","#008300","foreign customers, counterparties or flows are documented, but no specific channel"],
+ none_documented:["No channel documented","#B4BAC6","the source documents no cross-border channel (domestic control failure, or silent on where customers or funds were)"],
+ ND:["Not coded","#E0E3E9","source could not be read; see the open issues"]};
+const CST={control_failure_only:"Control failures only",control_failure_linked_scheme:"Control failures linked to a scheme",offence_admitted_or_proven:"Offence admitted or proven",settled_no_admission:"Settled, no admission",alleged_charged:"Alleged or charged",designation_finding:"Designation or finding",ND:"Not coded"};
+const GR={A_stated:"A",B_linked_official:"B",C_inferred:"C"};
+const V1VARS=[["announcement_id","One official announcement (several actions can share one)"],["case_id","Scheme, global resolution or coordinated action the row belongs to; NA = its own case"],
+ ["amount_role","standalone, resolution_total or component (components are never added to their total)"],["amount_class","penalty, composition, criminal fine, forfeiture, resolution total, component, or a non-sanction figure (seized assets, transaction value)"],
+ ["amount_usd","Amount in US$ millions at the World Bank annual exchange rate of the action year"],["amount_usd_real","Same, in constant US$ of cpi_base_year (US CPI, World Bank)"],["cpi_base_year","Base year of amount_usd_real"],["fx_year","Year of the exchange rate used"],
+ ["institution_hq_iso","Headquarters of the sanctioned institution (ISO alpha-3)"],["parent_group_iso","Headquarters of its parent group, if different"],["inclusion_check","in_scope, or out_of_scope with the reason (e.g. individuals only, no AML/CFT ground)"],
+ ["instrument_class","Legal instrument: admin penalty, composition, criminal plea or conviction, DPA/NPA, civil settlement, forfeiture, charge, designation, licence action, global resolution"],
+ ["underlying_conduct_status","What the authority established: control failures only, control failures linked to an identified scheme, offence admitted or proven, settled without admission, alleged or charged, designation"],
+ ["crime_typology_primary","Underlying crime the source documents (none_documented for pure control failures)"],["crime_typology_secondary","A second documented crime, else NA"],
+ ["control_failure_areas","Failed controls the source names: CDD, EDD, PEP, SoW/SoF, ongoing monitoring, transaction monitoring, STR filing, sanctions screening, correspondent banking, wire transfers, records, governance, tax reporting, other"],
+ ["geo_mechanism_primary","Cross-border channel the official source documents (taxonomy above); none_documented is a valid value"],["geo_mechanism_secondary","Second documented channel, else NA"],
+ ["mechanism_evidence","A = stated in this row's source; B = this source names a case whose channel another official source establishes; NA = no channel"],
+ ["coding_confidence","Coder's confidence that another trained coder would code the same (high, medium, low)"],["booking_jurisdiction","Where the failing business was booked"],
+ ["customer_jurisdictions","Where the relevant customers were, as stated"],["funds_origin","Where funds came from"],["funds_transit","Where funds passed through"],["funds_destination","Where funds went"],
+ ["bo_jurisdictions","Where beneficial owners were"],["target_jurisdictions","Country harmed or targeted by the scheme (e.g. the state whose tax was reclaimed); NA if no scheme"],
+ ["counterpart_jurisdictions","Union of the documented roles above, excluding the enforcer: the v1.0 map field"],["geo_evidence","Quoted source wording behind each geography call"],
+ ["conduct_start","Start of the conduct (YYYY, YYYY-MM or YYYY-MM-DD)"],["conduct_end","End of the conduct"],["coding_source","first_pass or adjudicated"],["coding_evidence_url","Official document the coding was read from"],["coder_note","Coder's note"]];
+const V1KEYS=V1VARS.map(v=>v[0]);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tierTag=t=>`<span class="tier ${t==="1A"?"t1a":"t1b"}">${t}</span>`;
+const amt=d=>d.amount===""?"—":`${d.currency} ${(+d.amount).toLocaleString("en-GB",{maximumFractionDigits:3})}m`;
+const shortType=t=>(t||"").split("(")[0].trim();
+const isoList=s=>(s||"").split(";").map(x=>x.trim()).filter(x=>x&&x!=="ND"&&x!=="NA");
+const mKey=d=>VIEW==="v1"?(d.geo_mechanism_primary||"ND"):d.mechanism;
+const mName=k=>VIEW==="v1"?(V1M[k]||[k])[0]:MECH[k][0];
+const mCol=k=>VIEW==="v1"?(V1M[k]||[0,"#999"])[1]:`var(--${k})`;
+const linkOf=d=>VIEW==="v1"?d.counterpart_jurisdictions:d.linked_iso;
+const fv=(d,k)=>VIEW==="v1"&&d["v1__"+k]!==undefined?d["v1__"+k]:d[k];
+const inScope=d=>!(d.inclusion_check||"").startsWith("out");
+const NAME={}; MAP.countries.forEach(c=>NAME[c.id]=c.name); MAP.markers.forEach(m=>NAME[m.id]=m.name);
+const POS={}; MAP.countries.forEach(c=>POS[c.id]=[c.cx,c.cy]); MAP.markers.forEach(m=>POS[m.id]=[m.cx,m.cy]);
+const num=a3=>ISO[a3];
+let sortKey="action_date", sortDir=-1, open=null, geoFilter=null, idFilter=null, idLabel="";
+
+// tooltip
+const tip=document.createElement("div"); tip.id="tip"; document.body.appendChild(tip);
+function bindTip(el,txt){el.addEventListener("mousemove",e=>{tip.style.display="block";tip.textContent=typeof txt==="function"?txt():txt;tip.style.left=Math.min(e.clientX+12,innerWidth-290)+"px";tip.style.top=(e.clientY+12)+"px";}); el.addEventListener("mouseleave",()=>tip.style.display="none");}
+
+// ---------- explore ----------
+function opts(sel,vals,label){[...new Set(vals)].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=label?label(v):v;sel.appendChild(o);});}
+function fillMech(){["#fMech","#mMech"].forEach(id=>{const sel=$(id);sel.innerHTML=`<option value="">All ${VIEW==="v1"?"channels (v1.0)":"mechanisms"}</option>`;opts(sel,DATA.map(mKey),mName);});}
+fillMech(); if(HASV1) opts($("#fConduct"),DATA.map(d=>d.underlying_conduct_status||"ND"),v=>CST[v]||v);
+opts($("#fCountry"),DATA.flatMap(d=>d.enforcer_country.split("/")));
+opts($("#fType"),DATA.map(d=>d.action_type));
+function filtered(){
+  const q=$("#q").value.toLowerCase(), m=$("#fMech").value, c=$("#fCountry").value, t=$("#fType").value, v=$("#fTier").value, sc=$("#fScope").value;
+  const V=VIEW==="v1", cs=$("#fConduct").value, g=$("#fGrade").value, inc=$("#fIncl").value;
+  return DATA.filter(d=>(!m||mKey(d)===m)&&(!V||((!cs||(d.underlying_conduct_status||"ND")===cs)&&(!g||d.mechanism_evidence===g)&&(!inc||(inc==="in")===inScope(d))))&&(!c||d.enforcer_country.split("/").includes(c))&&(!t||d.action_type===t)&&(!v||d.source_tier===v)
+    &&(!sc||fv(d,"scope_status")===sc)&&(!idFilter||idFilter.has(d.id))&&(!geoFilter||[...isoList(d.enforcer_iso),...isoList(linkOf(d))].map(num).includes(geoFilter))
+    &&(!q||Object.values(d).join(" ").toLowerCase().includes(q)))
+   .sort((a,b)=>{let x=fv(a,sortKey),y=fv(b,sortKey); if(sortKey==="amount"){x=+x||-1;y=+y||-1;} return (x>y?1:x<y?-1:0)*sortDir;});
+}
+const COLS06=[["action_date","Date"],["enforcer_country","Enforcer"],["subject","Subject"],["action_type","Action"],["amount","Amount"],["mechanism","Mechanism"],["linked_jurisdictions","Linked jurisdictions"],["source_tier","Tier"]];
+const COLS1=[["action_date","Date"],["enforcer_country","Enforcer"],["subject","Subject"],["action_type","Action"],["amount","Amount"],["underlying_conduct_status","What was established"],["geo_mechanism_primary","Channel (grade)"],["counterpart_jurisdictions","Counterparts"],["case_id","Case"]];
+let COLS=COLS06;
+const XN={HKG:"Hong Kong",SGP:"Singapore",MAC:"Macao",VGB:"British Virgin Islands",CYM:"Cayman Islands",GIB:"Gibraltar",JEY:"Jersey",GGY:"Guernsey",IMN:"Isle of Man",BMU:"Bermuda",LIE:"Liechtenstein",MCO:"Monaco",SYC:"Seychelles",BHR:"Bahrain",MLT:"Malta",LUX:"Luxembourg",PSE:"Palestine"};
+const isoNames=s=>isoList(s).map(x=>NAME[num(x)]||XN[x]||x).join(", ");
+function cellsV1(d){return `<td style="white-space:nowrap">${esc(fv(d,"action_date"))}</td><td>${esc(d.enforcer_country)}</td><td><b>${esc(d.subject)}</b>${inScope(d)?"":' <span class="tier oos">out of scope</span>'}<div class="small">${esc(d.subject_type)}</div></td><td>${esc(d.action_type)}</td>
+      <td class="num">${amt(d)}<div class="small">${esc(shortType(d.amount_type))}</div></td><td>${esc(CST[d.underlying_conduct_status]||d.underlying_conduct_status||"—")}</td>
+      <td><span class="mech" style="background:${mCol(mKey(d))}"></span>${esc(mName(mKey(d)))}${GR[d.mechanism_evidence]?`<span class="grade">${GR[d.mechanism_evidence]}</span>`:""}</td><td>${esc(isoNames(d.counterpart_jurisdictions))||'<span class="muted">none documented</span>'}</td><td class="small">${d.case_id&&d.case_id!=="NA"?esc(d.case_id.replace("CASE-","")):"—"}</td>`;}
+function detailV1(d){
+  const a=VARS.map(([k])=>{const v=fv(d,k), rev=d["v1__"+k]!==undefined; let out;
+      if(k==="primary_source_url"||k==="archive_url") out=v?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k==="archive_url"?"Wayback Machine lookup ↗":v)}</a>`:"—";
+      else if(k==="mechanism") out=MECH[v][0]+' <span class="small">(v0.6, superseded)</span>'; else if(k==="amount") out=amt(d); else out=esc(v)||"—";
+      if(rev) out+=` <span class="tier prop">revised in v1.0</span> <span class="small">v0.6: ${esc(d[k])||"—"}</span>`;
+      return `<b>${k}</b><span>${out}</span>`;}).join("");
+  const b=V1VARS.map(([k])=>{const v=d[k]; let out=esc(v)||"—";
+      if(k==="coding_evidence_url"&&/^https?:/.test(v||"")) out=`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`;
+      else if(k==="geo_mechanism_primary"||k==="geo_mechanism_secondary") out=V1M[v]?esc(V1M[v][0])+` <code>${esc(v)}</code>`:out;
+      else if(k==="underlying_conduct_status") out=CST[v]?esc(CST[v])+` <code>${esc(v)}</code>`:out;
+      return `<b>${k}</b><span>${out}</span>`;}).join("");
+  return `<div class="kv">${a}<b style="grid-column:1/-1;margin-top:8px;color:#4b3db3">Proposed v1.0 coding</b>${b}</div>`;}
+function render(){
+  COLS=VIEW==="v1"?COLS1:COLS06;
+  const rows=filtered();
+  $("#count").textContent=`${rows.length} of ${DATA.length} actions`;
+  $("#geoNote").innerHTML=geoFilter?`Filtered to actions involving <b>${esc(NAME[geoFilter])}</b> · <a href="#" id="clearGeo">clear</a>`:idFilter?`Filtered to actions linked to <b>${esc(idLabel)}</b> · <a href="#" id="clearGeo">clear</a>`:"";
+  if(geoFilter||idFilter) $("#clearGeo").onclick=e=>{e.preventDefault();geoFilter=null;idFilter=null;render();};
+  let h="<tr>"+COLS.map(([k,l])=>`<th data-k="${k}">${l}${sortKey===k?(sortDir>0?" ▲":" ▼"):""}</th>`).join("")+"</tr>";
+  rows.forEach(d=>{
+    if(VIEW==="v1"){h+=`<tr class="row" data-id="${d.id}">${cellsV1(d)}</tr>`; if(open===d.id) h+=`<tr class="detail"><td colspan="${COLS.length}">${detailV1(d)}</td></tr>`; return;}
+    h+=`<tr class="row" data-id="${d.id}"><td style="white-space:nowrap">${d.action_date}</td><td>${esc(d.enforcer_country)}</td><td><b>${esc(d.subject)}</b><div class="small">${esc(d.subject_type)}</div></td><td>${esc(d.action_type)}</td>
+      <td class="num">${amt(d)}<div class="small">${esc(shortType(d.amount_type))}</div></td>
+      <td><span class="mech" style="background:var(--${d.mechanism})"></span>${MECH[d.mechanism][0]}</td><td>${esc(d.linked_jurisdictions)}</td><td>${tierTag(d.source_tier)}</td></tr>`;
+    if(open===d.id) h+=`<tr class="detail"><td colspan="${COLS.length}"><div class="kv">${VARS.map(([k])=>{
+      const v=d[k]; let out;
+      if(k==="primary_source_url"||k==="archive_url") out=v?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k==="archive_url"?"Wayback Machine lookup ↗":v)}</a>`:"—";
+      else if(k==="mechanism") out=MECH[v][0]; else if(k==="amount") out=amt(d); else out=esc(v)||"—";
+      return `<b>${k}</b><span>${out}</span>`;}).join("")}</div></td></tr>`;
+  });
+  $("#tbl").innerHTML=h;
+  document.querySelectorAll("#tbl th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k; sortDir=sortKey===k?-sortDir:-1; sortKey=k; render();});
+  document.querySelectorAll("#tbl tr.row").forEach(tr=>tr.onclick=()=>{open=open===tr.dataset.id?null:tr.dataset.id; render();});
+}
+function toCSV(rows,keys){const q=v=>{v=String(v??"");return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;};return [keys.join(","),...rows.map(r=>keys.map(k=>q(r[k])).join(","))].join("\n");}
+function download(text,name){try{const b=new Blob(["﻿"+text],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();}catch(e){alert("Download blocked in this view. Please use the shared file link.");}}
+const AKEYS=Object.keys(DATA[0]).filter(k=>!V1KEYS.includes(k)&&!k.startsWith("v1__")), RKEYS=Object.keys(REG[0]);
+$("#dl").onclick=()=>VIEW==="v1"?download(toCSV(filtered().map(d=>Object.fromEntries([...AKEYS,...V1KEYS].map(k=>[k,fv(d,k)]))),[...AKEYS,...V1KEYS]),`FCGED_v1.0-proposed_filtered.csv`):download(toCSV(filtered(),AKEYS),`FCGED_v${VERSION}_filtered.csv`);
+$("#dlAll").onclick=()=>download(toCSV(DATA,AKEYS),`FCGED_v${VERSION}.csv`);
+$("#dlReg").onclick=$("#rdl").onclick=()=>download(toCSV(REG,RKEYS),`FCGED_RegWatch_v${VERSION}.csv`);
+const CKEYS=["iso_numeric","country","gini","gini_year","top10_wealth_share_pct","top10_year","wgi_control_of_corruption","wgi_cc_year","wgi_political_stability","wgi_pv_year","fatf_status"];
+$("#dlCtx").onclick=()=>download(toCSV(Object.entries(CTXD).map(([k,r])=>({iso_numeric:k,country:r[0],gini:r[1],gini_year:r[2],top10_wealth_share_pct:r[3],top10_year:r[4],wgi_control_of_corruption:r[5]??"",wgi_cc_year:r[6]??"",wgi_political_stability:r[7]??"",wgi_pv_year:r[8]??"",fatf_status:FATF[k]?FATF[k][0]:""})),CKEYS),`FCGED_country_context_v${VERSION}.csv`);
+$("#dlVer").onclick=()=>download(toCSV(VER,Object.keys(VER[0])),`FCGED_verification_v${VERSION}.csv`);
+const EKEYS=Object.keys(EV[0]); $("#dlEv").onclick=$("#edl").onclick=()=>download(toCSV(EV,EKEYS),`FCGED_GeoEvents_v${VERSION}.csv`);
+$("#reset").onclick=()=>{["#q","#fMech","#fCountry","#fType","#fTier","#fScope","#fConduct","#fGrade"].forEach(s=>$(s).value="");$("#fIncl").value="in";geoFilter=null;idFilter=null;render();};
+["#q","#fMech","#fCountry","#fType","#fTier","#fScope","#fConduct","#fGrade","#fIncl"].forEach(s=>$(s).addEventListener("input",render));
+
+// ---------- regulatory watch ----------
+opts($("#rIssuer"),REG.map(r=>r.issuer));
+function renderReg(){
+  const q=$("#rq").value.toLowerCase(), is=$("#rIssuer").value;
+  const rows=REG.filter(r=>(!is||r.issuer===is)&&(!q||Object.values(r).join(" ").toLowerCase().includes(q))).sort((a,b)=>a.date<b.date?1:-1);
+  $("#rcount").textContent=`${rows.length} of ${REG.length} items`;
+  $("#rtbl").innerHTML="<tr><th>Date</th><th>Event</th><th>Issuer</th><th>Instrument</th><th>What changed</th><th>Compliance impact</th><th>Deadline</th><th>Tier</th></tr>"+
+   rows.map(r=>`<tr><td style="white-space:nowrap">${r.date}</td><td>${esc(r.event_type)}</td><td>${esc(r.issuer)}<div class="small">${esc(r.jurisdiction)}</div></td>
+     <td><a href="${esc(r.source_url)}" target="_blank" rel="noopener"><b>${esc(r.instrument)}</b> ↗</a></td><td>${esc(r.what_changed)}</td><td>${esc(r.compliance_impact)}</td><td>${esc(r.effective_or_deadline)||"—"}</td><td>${tierTag(r.source_tier)}</td></tr>`).join("");
+}
+["#rq","#rIssuer"].forEach(s=>$(s).addEventListener("input",renderReg));
+
+// ---------- map ----------
+const RAMP=["#cde2fb","#9ec5f4","#6da7ec","#3987e5","#1c5cab","#104281"], BINS=[1,2,4,7,13,25], NODATA="#E9ECF1";
+let mode="both", selected=null; const CTXD=__CTXD__;
+const ORANGE=["#fde4d4","#f9bf9d","#f39563","#eb6834","#c24d1f","#8f3510"];
+const FATFC={call_for_action:["#d03b3b","Call for action (black list)"],increased_monitoring:["#fab219","Increased monitoring (grey list)"],membership_suspended:["#6B7489","FATF membership suspended"]};
+const LAYERS={cc:{bins:[-9,-1,-0.5,0,0.5,1],lab:["below −1.0","−1.0 to −0.5","−0.5 to 0","0 to 0.5","0.5 to 1.0","1.0+"],idx:5,rev:true,name:"WGI Control of Corruption (estimate; darker = weaker)"},
+ pv:{bins:[-9,-1,-0.5,0,0.5,1],lab:["below −1.0","−1.0 to −0.5","−0.5 to 0","0 to 0.5","0.5 to 1.0","1.0+"],idx:7,rev:true,name:"WGI Political Stability (estimate; darker = weaker)"},
+ gini:{bins:[0,30,35,40,45,50],lab:["<30","30–35","35–40","40–45","45–50","50+"],idx:1,name:"Gini index (latest year)"},
+ top10:{bins:[0,50,55,60,65,70],lab:["<50%","50–55%","55–60%","60–65%","65–70%","70%+"],idx:3,name:"Top 10% share of net wealth"}};
+function ctxVal(id,k){const r=CTXD[id]; if(!r) return null; const v=r[LAYERS[k].idx]; return (v===""||v==null)?null:+v;}
+function ctxColor(v,k){if(v==null) return NODATA; const b=LAYERS[k].bins; let i=0; while(i<b.length-1&&v>=b[i+1]) i++; return LAYERS[k].rev?ORANGE[5-i]:ORANGE[i];}
+function fatfColor(id){return FATF[id]?FATFC[FATF[id][0]][0]:NODATA;}
+function ctxLine(id){const r=CTXD[id]; const f=FATF[id]?` · FATF: ${FATFC[FATF[id][0]][1]}`:"";
+  if(!r) return "Inequality data: n/a"+f; const w=(r[5]!=null&&r[5]!=="")?` · WGI corruption ${r[5]}, stability ${r[7]??"n/a"} (${r[6]})`:"";
+  return `Gini ${r[1]!==""?r[1]+" ("+r[2]+")":"n/a"} · Top 10% wealth ${r[3]!==""?r[3]+"% ("+r[4]+")":"n/a"}${w}${f}`;}
+function counts(){
+  const mm=$("#mMech").value, enf={}, link={}, acts={};
+  DATA.filter(d=>(!mm||mKey(d)===mm)&&(VIEW!=="v1"||inScope(d))).forEach(d=>{
+    const e=isoList(d.enforcer_iso).map(num).filter(Boolean), l=isoList(linkOf(d)).map(num).filter(Boolean);
+    e.forEach(id=>{enf[id]=(enf[id]||0)+1;(acts[id]=acts[id]||new Set()).add(d.id);});
+    l.forEach(id=>{link[id]=(link[id]||0)+1;(acts[id]=acts[id]||new Set()).add(d.id);});
+  });
+  return {enf,link,acts};
+}
+function val(c,id){return mode==="enf"?(c.enf[id]||0):mode==="link"?(c.link[id]||0):(c.acts[id]?c.acts[id].size:0);}
+function color(v){if(!v) return NODATA; let i=0; while(i<BINS.length-1&&v>=BINS[i+1]) i++; return RAMP[i];}
+function drawMap(){
+  const c=counts(), svg=$("#mapsvg"), L=$("#layer").value; const fill=id=>L==="enf"?color(val(c,id)):L==="fatf"?fatfColor(id):ctxColor(ctxVal(id,L),L);
+  let s="";
+  MAP.countries.forEach(k=>{s+=`<path class="c${selected===k.id?" sel":""}" data-id="${k.id}" d="${k.d}" fill="${fill(k.id)}"/>`;});
+  // arcs for selected
+  if(selected){
+    const mm=$("#mMech").value;
+    DATA.filter(d=>(!mm||mKey(d)===mm)&&(VIEW!=="v1"||inScope(d))).forEach(d=>{
+      const e=isoList(d.enforcer_iso).map(num).filter(Boolean), l=isoList(linkOf(d)).map(num).filter(Boolean);
+      if(!(e.includes(selected)||l.includes(selected))) return;
+      e.forEach(a=>l.forEach(b=>{ if(a===b||!POS[a]||!POS[b]) return; if(!(a===selected||b===selected)) return;
+        const [x1,y1]=POS[a],[x2,y2]=POS[b],mx=(x1+x2)/2,my=(y1+y2)/2-Math.hypot(x2-x1,y2-y1)*0.22;
+        s+=`<path class="arc" d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" stroke="${mCol(mKey(d))}"/>`;}));
+    });
+  }
+  MAP.markers.forEach(m=>{const v=val(c,m.id); s+=`<circle class="mk${selected===m.id?" sel":""}" data-id="${m.id}" cx="${m.cx}" cy="${m.cy}" r="${v||L!=="enf"?6:4}" fill="${fill(m.id)}"/>`;});
+  svg.innerHTML=s;
+  svg.querySelectorAll("[data-id]").forEach(el=>{
+    const id=el.dataset.id;
+    bindTip(el,()=>`${NAME[id]}: ${c.enf[id]||0} as enforcer · ${c.link[id]||0} as ${VIEW==="v1"?"documented counterpart":"linked"} · ${ctxLine(id)}`);
+    el.onclick=()=>{selected=selected===id?null:id; drawMap(); drawPanel(c);};
+  });
+  const lab=["1","2–3","4–6","7–12","13–24","25+"];
+  if(L==="fatf"){ $("#legend").innerHTML=`<span style="margin-right:4px">FATF status, 30 Oct 2026:</span>`+Object.values(FATFC).map(([c,l])=>`<i style="background:${c}"></i>${l} `).join("")+`<i style="background:${NODATA}"></i>not listed <span style="margin-left:6px">· Source: FATF public statements</span>`; drawPanel(c); return; }
+  if(L!=="enf"){ $("#legend").innerHTML=`<span style="margin-right:4px">${LAYERS[L].name}:</span><i style="background:${NODATA}"></i>no data `+ORANGE.map((r,i)=>`<i style="background:${r}"></i>${LAYERS[L].rev?LAYERS[L].lab[5-i]:LAYERS[L].lab[i]} `).join("")+` <span style="margin-left:6px">· Sources: ${L==="gini"?"World Bank WDI":L==="top10"?"World Inequality Database":"World Bank Worldwide Governance Indicators"}</span>`; drawPanel(c); return; }
+  $("#legend").innerHTML=`<span style="margin-right:4px">Actions ${mode==="enf"?"as enforcer":mode==="link"?(VIEW==="v1"?"as documented counterpart (v1.0)":"as linked jurisdiction"):"(any role)"}:</span><i style="background:${NODATA}"></i>0 `+RAMP.map((r,i)=>`<i style="background:${r}"></i>${lab[i]} `).join("");
+  drawPanel(c);
+}
+function drawPanel(c){
+  if(!selected){
+    const top=Object.keys(NAME).map(id=>[id,c.link[id]||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    $("#panel").innerHTML=`<h3>Select a country</h3><div class="muted">The panel shows how often the country acts as an enforcer, how often it's linked to flows others act on, which mechanisms dominate, and the actions themselves.</div>
+      <div style="margin-top:14px"><b style="font-size:13px">${VIEW==="v1"?"Most frequent counterpart jurisdictions":"Most-linked jurisdictions"}</b><div class="muted">${VIEW==="v1"?"Named by the official source in a documented role (v1.0)":"Named in other authorities' actions"}</div>${top.map(([id,v])=>`<div class="hbar" style="grid-template-columns:110px 1fr 24px"><span>${esc(NAME[id])}</span><div><div class="fill" style="width:${v/top[0][1]*100}%;background:#3987e5"></div></div><span class="val">${v}</span></div>`).join("")}</div>`;
+    return;
+  }
+  const ids=c.acts[selected]?[...c.acts[selected]]:[], acts=DATA.filter(d=>ids.includes(d.id)).sort((a,b)=>a.action_date<b.action_date?1:-1);
+  const mech={}; acts.forEach(d=>mech[mKey(d)]=(mech[mKey(d)]||0)+1);
+  const partners={}; acts.forEach(d=>{const e=isoList(d.enforcer_iso).map(num),l=isoList(linkOf(d)).map(num); [...e,...l].forEach(p=>{if(p&&p!==selected) partners[p]=(partners[p]||0)+1;});});
+  $("#panel").innerHTML=`<h3>${esc(NAME[selected])}</h3>
+    <div class="muted" style="margin:2px 0 4px">${esc(ctxLine(selected))}</div>
+    <div style="display:flex;gap:18px;margin:6px 0 8px"><div><b style="font-size:20px">${c.enf[selected]||0}</b><div class="muted">as enforcer</div></div><div><b style="font-size:20px">${c.link[selected]||0}</b><div class="muted">${VIEW==="v1"?"as documented counterpart":"as linked jurisdiction"}</div></div></div>
+    <div>${Object.entries(mech).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill"><span class="mech" style="background:${mCol(k)}"></span>${esc(mName(k))} · ${v}</span>`).join("")||'<span class="muted">No actions recorded</span>'}</div>
+    ${Object.keys(partners).length?`<div class="muted" style="margin-top:8px">Connected to: ${Object.entries(partners).sort((a,b)=>b[1]-a[1]).map(([p])=>esc(NAME[p]||p)).join(", ")}</div>`:""}
+    <ul class="alist">${acts.map(d=>`<li><span class="small">${esc(fv(d,"action_date"))} · ${esc(d.enforcer_country)}</span><br><b>${esc(d.subject)}</b> · ${esc(d.action_type)}<br><span class="small">${amt(d)} ${esc(shortType(d.amount_type))}</span></li>`).join("")}</ul>
+    ${acts.length?`<button class="btn ghost" id="toTable" style="margin-top:10px">Open ${acts.length===1?"this row":"these "+acts.length+" rows"} in the table →</button>`:""}`;
+  const b=$("#toTable"); if(b) b.onclick=()=>{geoFilter=selected; render(); goTab("db");};
+}
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x===b));drawMap();});
+$("#mMech").addEventListener("input",drawMap); $("#layer").addEventListener("input",drawMap);
+
+// ---------- events ----------
+const EVARS=[["id","Stable identifier (GE-###)"],["date","Event date (YYYY-MM-DD, or YYYY-MM)"],["event","What happened"],["actor","Who acted"],["target","Target jurisdiction"],["target_iso","ISO alpha-3 of target"],
+ ["category","Unilateral sanctions, coordinated sanctions, multilateral sanctions, export controls, standard-setter listing"],["instrument","Legal instrument or statement"],["relevance","Why it matters for financial crime risk"],
+ ["mechanisms","FCGED mechanisms used to match actions"],["actions_before","FCGED actions announced before the event that name the target in linked_iso and share a mechanism"],["actions_after","Same, announced on or after the event date"],
+ ["first_action_after","Date of the first such action after the event"],["lag_days_first_after","Days from event to that action"],["linked_action_ids","FCGED IDs counted"],["source_tier","1A official"],["source_url","Official source"],["date_accessed","Date checked"]];
+$("#evars").innerHTML="<tr><th>Variable</th><th>Definition</th></tr>"+EVARS.map(([k,d])=>`<tr><td><code>${k}</code></td><td>${esc(d)}</td></tr>`).join("");
+opts($("#eCat"),EV.map(e=>e.category));
+function renderEv(){
+  const cat=$("#eCat").value, rows=EV.filter(e=>!cat||e.category===cat);
+  $("#ecount").textContent=`${rows.length} of ${EV.length} events`;
+  $("#etbl").innerHTML="<tr><th>Date</th><th>Event</th><th>Target</th><th>Category</th><th>Why it matters</th><th>Actions before / after</th><th>First action after</th><th>Tier</th></tr>"+
+   rows.map(e=>`<tr><td style="white-space:nowrap">${e.date}</td><td><a href="${esc(e.source_url)}" target="_blank" rel="noopener"><b>${esc(e.event)}</b> ↗</a><div class="small">${esc(e.actor)} · ${esc(e.instrument)}</div></td>
+    <td>${esc(e.target)}</td><td>${esc(e.category)}</td><td>${esc(e.relevance)}</td>
+    <td class="num">${e.actions_before} / ${e.actions_after}${e.linked_action_ids?`<div><a href="#" class="evlink" data-ids="${e.linked_action_ids}" data-l="${esc(e.target+" · "+e.date)}">view rows</a></div>`:""}</td>
+    <td style="white-space:nowrap">${e.first_action_after||"—"}${e.lag_days_first_after!==""?`<div class="small">${e.lag_days_first_after} days</div>`:""}</td><td>${tierTag(e.source_tier)}</td></tr>`).join("");
+  document.querySelectorAll(".evlink").forEach(a=>a.onclick=ev=>{ev.preventDefault();idFilter=new Set(a.dataset.ids.split(";"));idLabel=a.dataset.l;geoFilter=null;render();goTab("db");});
+}
+$("#eCat").addEventListener("input",renderEv);
+function drawEv(){
+  const W=960,H=230,l=34,r=14,t=58,b=26, y0=2009,y1=2026, x=y=>l+(y-y0)/(y1-y0+1)*(W-l-r), bw=(W-l-r)/(y1-y0+1);
+  const cnt=countBy(DATA.map(d=>+d.action_date.slice(0,4))), mx=Math.max(...Object.values(cnt)), yy=v=>H-b-v/mx*(H-b-t);
+  let s="";
+  [Math.round(mx/2),mx].forEach(v=>{s+=`<line x1="${l}" x2="${W-r}" y1="${yy(v)}" y2="${yy(v)}" stroke="#e1e0d9" stroke-dasharray="2 3"/><text x="${l-6}" y="${yy(v)+4}" font-size="10" fill="#6B7489" text-anchor="end">${v}</text>`;});
+  for(let y=y0;y<=y1;y++){const v=cnt[y]||0, h=H-b-yy(v), w=bw*.6, x0=x(y)+bw*.2;
+    if(v) s+=`<path data-tip="${y}: ${v} action${v>1?"s":""}" d="M${x0},${H-b} V${H-b-h+Math.min(4,h)} Q${x0},${H-b-h} ${x0+Math.min(4,h)},${H-b-h} H${x0+w-Math.min(4,h)} Q${x0+w},${H-b-h} ${x0+w},${H-b-h+Math.min(4,h)} V${H-b} Z" fill="#3987e5"/>`;
+    if((y-y0)%2===0) s+=`<text x="${x(y)+bw/2}" y="${H-8}" font-size="10" fill="#6B7489" text-anchor="middle">${y}</text>`;}
+  s+=`<line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" stroke="#c3c2b7"/>`;
+  const dx=d=>{const p=d.split("-");return x(+p[0])+(((+(p[1]||1))-1)+(((+(p[2]||1))-1)/31))/12*bw;};
+  EV.forEach((e,i)=>{const xx=dx(e.date), ly=12+(i%4)*11, tt=esc(e.date+" · "+e.event);
+    s+=`<line x1="${xx}" x2="${xx}" y1="${ly+3}" y2="${H-b}" stroke="#0E1726" stroke-width="1" opacity=".5"/><circle cx="${xx}" cy="${ly}" r="5" fill="#0E1726" stroke="#fff" stroke-width="2"/>
+      <rect data-tip="${tt}" x="${xx-7}" y="${ly-7}" width="14" height="${H-b-ly+7}" fill="transparent" style="cursor:pointer"/>`;});
+  $("#evchart").innerHTML=s;
+  document.querySelectorAll("#evchart [data-tip]").forEach(el=>bindTip(el,el.dataset.tip));
+}
+
+// ---------- start here ----------
+function hbars(id,entries,colorFn){const max=Math.max(...entries.map(e=>e[1]));const box=$(id);box.innerHTML="";
+  entries.forEach(([k,v,label])=>{const r=document.createElement("div");r.className="hbar hit";
+    r.innerHTML=`<span>${esc(label||k)}</span><div><div class="fill" style="width:${v/max*100}%;background:${colorFn(k)}"></div></div><span class="val">${v}</span>`;
+    bindTip(r,`${label||k}: ${v} action${v!==1?"s":""}`);box.appendChild(r);});}
+const countBy=a=>a.reduce((m,k)=>(m[k]=(m[k]||0)+1,m),{});
+const byMech=countBy(DATA.map(d=>d.mechanism));
+hbars("#cMech",Object.entries(byMech).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,MECH[k][0]]),k=>`var(--${k})`);
+const CN={US:"United States",UK:"United Kingdom",SG:"Singapore",AU:"Australia",NL:"Netherlands",CH:"Switzerland",HK:"Hong Kong",AE:"United Arab Emirates",SE:"Sweden",DE:"Germany"};
+const byEnf=countBy(DATA.flatMap(d=>d.enforcer_country.split("/")));
+hbars("#cEnf",Object.entries(byEnf).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,CN[k]||k]),()=>"#2a78d6");
+const yrs=DATA.map(d=>+d.action_date.slice(0,4));
+(function(){const y0=Math.min(...yrs),y1=Math.max(...yrs),c=countBy(yrs),max=Math.max(...Object.values(c));let bars='<div class="vbars">',lab='<div class="xlab">';
+  for(let y=y0;y<=y1;y++){const v=c[y]||0;bars+=`<div class="col" data-y="${y}" data-v="${v}"><div class="b" style="height:${v/max*100}%;${v?"":"background:transparent"}"></div></div>`;lab+=`<span>${(y-y0)%3===0?"'"+String(y).slice(2):""}</span>`;}
+  const pk=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+  $("#cYear").innerHTML=bars+"</div>"+lab+"</div>"+`<div class="muted" style="margin-top:8px">Peak: ${pk[0]} (${pk[1]} actions). Year counts mix census and selected rows; filter to census rows in <b>Explore the data</b> before reading trends.</div>`;
+  document.querySelectorAll("#cYear .col").forEach(el=>bindTip(el,`${el.dataset.y}: ${el.dataset.v} action${el.dataset.v==="1"?"":"s"}`));})();
+const enf=new Set(DATA.flatMap(d=>d.enforcer_country.split("/")));
+const n1A=DATA.filter(d=>d.source_tier==="1A").length, n1Bel=DATA.filter(d=>/1B/.test(d.notes)).length, typed=DATA.filter(d=>d.amount!=="").length;
+$("#meta").innerHTML=`<div><b>${DATA.length}</b>enforcement actions</div><div><b>${REG.length}</b>regulatory items</div><div><b>${EV.length}</b>geopolitical events</div><div><b>${Math.min(...yrs)}–${Math.max(...yrs)}</b>coverage</div><div><b>${enf.size}</b>enforcing jurisdictions</div><div><b>${n1A}/${DATA.length}</b>official-source rows</div><div><b>${DATA.filter(d=>d.scope_status==="census").length}</b>census rows (FCA, HKMA, MAS)</div><div><b>v${VERSION}</b>released ${RELEASED}</div>`;
+$("#quality").innerHTML=`<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+  <div>${tierTag("1A")} <b>${n1A}</b> of ${DATA.length} actions sourced to an official document</div>
+  <div>${tierTag("1B")} <b>${n1Bel}</b> rows contain a disclosed accepted-expert element (see <code>notes</code>)</div>
+  <div><b>${typed}</b> rows carry an amount, each with an <code>amount_type</code></div></div>
+  <div class="muted" style="margin-top:8px">Every row records the date the source was checked and a Wayback Machine lookup. Pre-1.0 release: see the codebook for known biases before analysis.</div>`;
+$("#scopeTbl").innerHTML="<tr><th>Enforcer</th><th>Universe</th><th>Period</th><th>Status</th><th class='num'>Rows</th><th>Checked against</th></tr>"+SCOPE.map(r=>`<tr><td><b>${esc(r.enforcer)}</b></td><td>${esc(r.universe)}<div class="small">Excludes: ${esc(r.excludes)}</div></td><td>${esc(r.period)}</td><td>${r.status.startsWith("Census")?'<span class="tier t1a">'+esc(r.status)+'</span>':'<span class="tier t1b">'+esc(r.status)+'</span>'}</td><td class="num">${r.rows}</td><td>${r.frame_url?`<a href="${esc(r.frame_url)}" target="_blank" rel="noopener">${esc(r.frame)} ↗</a>`:esc(r.frame)}</td></tr>`).join("");
+{const st={}; DATA.forEach(d=>{st[d.verification_status]=(st[d.verification_status]||0)+1;});
+ const relLine=`<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #e4e7ec"><div><b>Release checks now:</b></div><div><b>${st.auto_verified||0}</b> verified automatically</div><div><b>${st.signed_off||0}</b> signed off by a reviewer</div><div><b>${st.machine_matched||0}</b> matched, awaiting sign-off</div><div><b>${st.needs_review||0}</b> need review</div><div><b>${st.not_checked||0}</b> not yet checked</div></div>`;
+ window.__REL=relLine;}
+{const vc={}; VER.forEach(r=>{const k=r.outcome.startsWith("match")?"match":r.outcome.startsWith("corrected")?"corrected":"added"; vc[k]=(vc[k]||0)+1;});
+ $("#verCard").innerHTML=`<div style="display:flex;gap:18px;flex-wrap:wrap"><div><b>${VER.length}</b> rows checked (100%)</div><div><b>${vc.match||0}</b> matched the official source as recorded</div><div><b>${vc.corrected||0}</b> corrected or completed</div><div><b>${vc.added||0}</b> added (split)</div></div>
+ <div class="muted" style="margin-top:8px">v0.6 re-checked every row against the regulator's own page: date, enforcer, subject, amount, amount type, action type, typology, linked jurisdictions, conduct period and source link. Most corrections fill in conduct periods or replace general list pages with action-specific links. Core facts (date, subject or amount) were wrong or not officially sourced in 6 rows, all fixed; see the Changelog. Checks were run by fresh AI checkers without access to the build notes and adjudicated by the compiler, so this is a full factual audit, not a human inter-coder test. Download the log with every change and its evidence link from <b>Cite &amp; download</b>.</div>`+window.__REL;}
+const S=DATA.find(d=>d.subject==="United Overseas Bank Limited")||DATA[0];
+const ANN={action_date:"when it was announced",enforcer_agency:"who acted",subject:"who it was against",amount:"the figure",amount_type:"what the figure is",mechanism:"geopolitical driver",typology:"what went wrong",source_tier:"how reliable the source is"};
+$("#sample").innerHTML=Object.keys(ANN).map(k=>`<b>${k}<span class="ann">${ANN[k]}</span></b><span>${k==="mechanism"?MECH[S[k]][0]:k==="amount"?amt(S):k==="source_tier"?tierTag(S[k])+" "+esc(S.source_name):esc(S[k])}</span>`).join("");
+
+// codebook, cite, tabs
+$("#vars").innerHTML="<tr><th>Variable</th><th>Definition</th></tr>"+VARS.map(([k,d])=>`<tr><td><code>${k}</code></td><td>${esc(d)}</td></tr>`).join("");
+$("#mechDefs").innerHTML=Object.entries(MECH).map(([k,[n,d]])=>`<div style="margin:6px 0"><span class="mech" style="background:var(--${k})"></span><b>${n}</b> <code>${k}</code><div class="muted" style="margin-left:14px">${d}</div></div>`).join("");
+const today=new Date().toISOString().slice(0,10);
+const cite=`Teo, Z. X. H. (${RELEASED.slice(0,4)}). Financial Crime & Geopolitics Enforcement Database (FCGED) (Version ${VERSION}) [Data set]. https://sites.google.com/view/teozhixiongharry/financial-crime-geopolitics (accessed ${today}).`;
+$("#citeTxt").textContent=cite; $("#copyCite").onclick=()=>{navigator.clipboard?.writeText(cite);$("#copyCite").textContent="Copied";};
+function goTab(t){document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("active",x.dataset.t===t));document.querySelectorAll("main section").forEach(s=>s.classList.toggle("hidden",s.id!==t));window.scrollTo(0,0);}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>goTab(b.dataset.t));
+document.querySelectorAll(".go").forEach(b=>b.onclick=()=>goTab(b.dataset.go));
+const CTX=[
+ ["+10.8%","Growth in global personal wealth in 2025 (USD terms)","UBS Global Wealth Report 2026","https://www.ubs.com/global/en/wealth-management/insights/global-wealth-report.html"],
+ ["~1 million","New USD millionaires in 2025 (+1.5%)","UBS Global Wealth Report 2026","https://www.ubs.com/jp/ja/about/newsdisplay-ndp/en-20260630-gwr-2026.html"],
+ ["75% vs 2%","Share of global wealth owned by the top 10% vs the bottom 50%","World Inequality Report 2026","https://wir2026.wid.world/?p=183"],
+ ["2.3bn → ~831m","People in extreme poverty (<$3/day), 1990 to 2025: large fall, but progress has stalled since the pandemic","World Bank","https://www.worldbank.org/en/topic/poverty/overview"],
+ ["~10%","Share of the world population in extreme poverty in 2026 (~826m people)","UN SDG Report 2026","https://unstats.un.org/sdgs/report/2026/Goal-01/"],
+ ["~25%","Share of taxes evaded by the richest 0.01% of households (Scandinavia), who hold about half of offshore wealth","Alstadsæter, Johannesen & Zucman, American Economic Review (2019)","https://doi.org/10.1257/aer.20172043"]];
+$("#ctx").innerHTML=CTX.map(([v,l,s,u])=>`<div style="border:1px solid var(--hair);border-radius:8px;padding:12px"><div style="font-size:22px;font-weight:650;letter-spacing:-.02em">${v}</div><div style="font-size:12.5px;margin:2px 0 6px">${esc(l)}</div><a class="small" href="${u}" target="_blank" rel="noopener">${esc(s)} ↗</a></div>`).join("");
+// ---------- v1.0 proposed ----------
+function setView(v){VIEW=v; document.body.classList.toggle("v1",v==="v1"); document.body.classList.toggle("v06",v!=="v1");
+  document.querySelectorAll(".verSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  $("#linkBtn").textContent=v==="v1"?"As counterpart":"As linked jurisdiction";
+  if(sortKey==="mechanism"||sortKey==="linked_jurisdictions"||sortKey==="source_tier"||COLS1.concat(COLS06).every(c=>c[0]!==sortKey)) sortKey="action_date";
+  open=null; fillMech(); render(); drawMap();}
+document.body.classList.add("v06"); if(!HASV1) document.body.classList.add("nov1");
+document.querySelectorAll(".verSeg button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+if(HASV1){
+  const S1=V1S.summary, K=Object.fromEntries(V1S.agreement.map(r=>[r.variable,r.kappa])), cen=S1.census_total, sc=S1.geo_specific_channel, sens=S1.geo_sensitivity, cc=S1.conduct_census;
+  const pct=(a,b)=>Math.round(a/b*100)+"%", be=sens.census_by_enforcer;
+  $("#v1Card").innerHTML=`<div class="muted" style="margin-bottom:10px">A proposed recoding of every action from its official source. It is <b>not yet a release</b>: all coding and the reliability test were done by AI coders of one model, and human second coding is pending. Figures below are for the ${cen} census actions (FCA, HKMA, MAS).</div>
+  <div style="display:flex;gap:22px;flex-wrap:wrap">
+   <div><b style="font-size:22px">${cc.control_failure_only.total}</b><div class="muted">control failures only, no crime identified (${pct(cc.control_failure_only.total,cen)})</div></div>
+   <div><b style="font-size:22px">${cc.control_failure_linked_scheme.total}</b><div class="muted">control failures linked to a scheme</div></div>
+   <div><b style="font-size:22px">${sens.census_grade_A_only[0]}–${sc.census_actions[0]}</b><div class="muted">of ${cen} document a specific cross-border channel (grade A only – A and B)</div></div>
+   <div><b style="font-size:22px">${sc.census_cases[0]}</b><div class="muted">of ${sc.census_cases[1]} cases, counting each scheme once (${sens.census_cases_all_cumex_as_one[0]} of ${sens.census_cases_all_cumex_as_one[1]} if ED&amp;F Man joins the Solo cum-ex case)</div></div>
+   <div><b style="font-size:22px">${be.FCA[0]} · ${be.HKMA[0]} · ${be.MAS[0]}</b><div class="muted">specific channels at FCA · HKMA · MAS (of ${be.FCA[1]}, ${be.HKMA[1]}, ${be.MAS[1]})</div></div></div>
+  <div style="margin-top:12px;border-top:1px solid var(--hair);padding-top:10px;font-size:12.5px"><b>Blind double coding (40 actions, Cohen's kappa):</b> conduct status ${K.underlying_conduct_status}, instrument ${K.instrument_class}, channel ${K.geo_mechanism_primary}, evidence grade ${K.mechanism_evidence}, counterpart jurisdictions ${K["counterpart_jurisdictions (set)"]}, exact set of control areas ${K["control_failure_areas (exact set)"]}. Both coders were AI instances of one model, so these are upper bounds until a human codes the same sample.
+   <div class="muted" style="margin-top:4px">${V1S.issues_open} of ${V1S.issues_total} logged issues are still open. Every change from v0.6 is logged with its evidence in <code>data/v1.0-proposed/fcged_changelog_v1.csv</code>.</div></div>
+  <div class="cta" style="margin-top:12px"><button class="btn" id="goV1">Explore the v1.0 coding →</button><button class="btn ghost" id="goV1Map">Map of documented counterparts</button></div>`;
+  $("#goV1").onclick=()=>{setView("v1");goTab("db");}; $("#goV1Map").onclick=()=>{setView("v1");goTab("map");};
+  $("#v1MechDefs").innerHTML=Object.entries(V1M).filter(([k])=>k!=="ND").map(([k,[n,c,d]])=>`<div style="margin:5px 0"><span class="mech" style="background:${c}"></span><b>${esc(n)}</b> <code>${k}</code><div class="muted" style="margin-left:14px">${esc(d)}</div></div>`).join("")+`<div class="muted" style="margin-top:6px">Evidence grade: <b>A</b> the row's own source states the channel; <b>B</b> the row's source names a case whose channel another official source establishes. Inferred channels are not coded.</div>`;
+  $("#v1vars").innerHTML="<tr><th>Variable</th><th>Definition</th></tr>"+V1VARS.map(([k,d])=>`<tr><td><code>${k}</code></td><td>${esc(d)}</td></tr>`).join("");
+} else { $("#v1Code").remove(); }
+render(); renderReg(); renderEv(); drawEv(); drawMap();
+</script>
+</body>
+</html>

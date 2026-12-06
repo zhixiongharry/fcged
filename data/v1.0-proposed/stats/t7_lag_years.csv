@@ -1,0 +1,5 @@
+group,n_with_conduct_end,n_excluded,q1,median,q3
+FCA,28,0,2.945,4.78,5.675
+HKMA,25,0,1.89,3.38,5.8
+MAS,22,13,1.91,2.35,3.915
+all in-scope,111,38,1.875,3.25,5.475

@@ -1,0 +1,29 @@
+# Quarterly: refreshes World Bank country context, commits it, and the build workflow republishes the site.
+name: Quarterly context refresh
+on:
+  schedule:
+    - cron: "41 2 5 1,4,7,10 *"   # 5 Jan, Apr, Jul, Oct
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pycountry
+      - run: python scripts/refresh_context.py
+      - name: Commit and rebuild
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "fcged-bot"
+          git config user.email "fcged-bot@users.noreply.github.com"
+          git add data/fcged_country_context.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "refresh: World Bank country context $(date +%Y-%m-%d)"
+            git push
+            gh workflow run build-and-deploy.yml
+          fi

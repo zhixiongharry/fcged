@@ -1,0 +1,15 @@
+area,FCA,HKMA,MAS,total
+governance_risk_assessment,25,20,15,60
+transaction_monitoring,20,13,23,56
+cdd,23,9,19,51
+edd_high_risk,21,8,17,46
+ongoing_monitoring,13,21,8,42
+sow_sof,5,3,18,26
+suspicious_reporting,9,1,8,18
+pep,8,4,2,14
+other,9,2,3,14
+record_keeping,8,3,0,11
+sanctions_screening,6,2,0,8
+wire_transfer,0,3,3,6
+correspondent_banking,4,0,0,4
+(rows with areas coded),28,25,35,88

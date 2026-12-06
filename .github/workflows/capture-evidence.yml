@@ -1,0 +1,61 @@
+# Downloads every row's official source and records verbatim evidence for its date, amount and subject
+# (data/fcged_evidence.csv), then refreshes the sign-off sheet (review/signoff.csv) and republishes the site.
+# Runs when the actions file changes, monthly, and on demand ("Run workflow"; tick "snapshot" to also
+# archive each source in the Wayback Machine, which takes about 30 minutes for 150 rows).
+name: Capture evidence
+on:
+  push:
+    branches: [main]
+    paths: ["data/fcged_actions.csv"]
+  schedule:
+    - cron: "29 4 3 * *"
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: "Also archive sources in the Wayback Machine"
+        type: boolean
+        default: false
+      only:
+        description: "Only these IDs (comma-separated), blank = all"
+        required: false
+        default: ""
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: evidence
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pypdf
+      - name: Capture evidence from official sources
+        env:
+          EVENT: ${{ github.event_name }}
+          SNAP: ${{ inputs.snapshot }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          ARGS=""
+          if [ "$EVENT" = "schedule" ] || [ "$SNAP" = "true" ]; then ARGS="--snapshot"; fi
+          if [ -n "$ONLY" ]; then
+            echo "$ONLY" | grep -Eq '^FCGED-[0-9]{4}(,FCGED-[0-9]{4})*$' || { echo "::error::'only' must look like FCGED-0001,FCGED-0002"; exit 1; }
+            ARGS="$ARGS --only $ONLY"
+          fi
+          python scripts/capture_evidence.py $ARGS
+      - name: Refresh sign-off sheet
+        run: python scripts/make_signoff.py
+      - name: Commit and republish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "fcged-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/fcged_evidence.csv review/signoff.csv
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Evidence capture $(date -u +%Y-%m-%d) [skip ci]"
+          git push
+          gh workflow run build-and-deploy.yml

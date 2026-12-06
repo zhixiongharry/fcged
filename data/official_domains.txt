@@ -1,0 +1,29 @@
+# Official domains accepted for primary_source_url (regulators, prosecutors, courts, governments).
+# One domain per line; subdomains are accepted. Add a domain only if it belongs to a public authority.
+mas.gov.sg
+police.gov.sg
+mha.gov.sg
+agc.gov.sg
+elitigation.sg
+fca.org.uk
+gov.uk
+judiciary.uk
+hkma.gov.hk
+sfc.hk
+centralbank.ae
+justice.gov
+treasury.gov
+federalreserve.gov
+fincen.gov
+occ.gov
+sec.gov
+cftc.gov
+dfs.ny.gov
+manhattanda.org
+bafin.de
+fedcourt.gov.au
+austrac.gov.au
+prosecutionservice.nl
+om.nl
+fi.se
+finma.ch

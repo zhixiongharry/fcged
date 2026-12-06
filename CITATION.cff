@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Financial Crime & Geopolitics Enforcement Database (FCGED)"
+type: dataset
+version: "0.6"
+date-released: 2026-12-06
+authors:
+  - family-names: Teo
+    given-names: "Zhi Xiong Harry"
+license: CC-BY-4.0
+url: "https://sites.google.com/view/teozhixiongharry/financial-crime-geopolitics"
+keywords:
+  - anti-money laundering
+  - sanctions
+  - financial crime
+  - enforcement
+  - geopolitics
+  - Singapore
+  - Hong Kong
+  - United Kingdom
+abstract: >-
+  Action-level dataset of AML, sanctions, tax-evasion and financial-crime enforcement
+  actions (152 actions, 2009-2026), each sourced to an official document and coded for
+  geopolitical mechanism. Census coverage for the UK FCA, HKMA and MAS; linked tables of
+  geopolitical events, regulatory changes and country context.

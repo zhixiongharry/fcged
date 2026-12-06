@@ -1,0 +1,488 @@
+{
+ "census_actions": {
+  "FCA": 28,
+  "HKMA": 25,
+  "MAS": 35
+ },
+ "census_total": 88,
+ "census_announcements": {
+  "FCA": 27,
+  "HKMA": 20,
+  "MAS": 16
+ },
+ "census_cases": 66,
+ "all_rows": 152,
+ "in_scope_rows": 149,
+ "out_of_scope": [
+  "FCGED-0022",
+  "FCGED-0027",
+  "FCGED-0091"
+ ],
+ "announcements_all": 126,
+ "cases_all": 123,
+ "census_2021_2025": 66,
+ "instrument_census": {
+  "admin_penalty": {
+   "FCA": 27,
+   "HKMA": 25,
+   "MAS": 8,
+   "total": 60
+  },
+  "composition": {
+   "FCA": 0,
+   "HKMA": 0,
+   "MAS": 26,
+   "total": 26
+  },
+  "criminal_plea_or_conviction": {
+   "FCA": 1,
+   "HKMA": 0,
+   "MAS": 0,
+   "total": 1
+  },
+  "licence_action": {
+   "FCA": 0,
+   "HKMA": 0,
+   "MAS": 1,
+   "total": 1
+  }
+ },
+ "conduct_census": {
+  "control_failure_linked_scheme": {
+   "FCA": 12,
+   "HKMA": 0,
+   "MAS": 20,
+   "total": 32
+  },
+  "control_failure_only": {
+   "FCA": 15,
+   "HKMA": 25,
+   "MAS": 15,
+   "total": 55
+  },
+  "offence_admitted_or_proven": {
+   "FCA": 1,
+   "HKMA": 0,
+   "MAS": 0,
+   "total": 1
+  }
+ },
+ "conduct_all": {
+  "offence_admitted_or_proven": 22,
+  "control_failure_only": 87,
+  "control_failure_linked_scheme": 32,
+  "alleged_charged": 2,
+  "settled_no_admission": 1,
+  "designation_finding": 4,
+  "ND": 1
+ },
+ "mechanism_census": {
+  "cross_border_unspecified": {
+   "FCA": 9,
+   "HKMA": 1,
+   "MAS": 0,
+   "total": 10
+  },
+  "kleptocracy_grand_corruption": {
+   "FCA": 1,
+   "HKMA": 0,
+   "MAS": 7,
+   "total": 8
+  },
+  "none_documented": {
+   "FCA": 10,
+   "HKMA": 24,
+   "MAS": 19,
+   "total": 53
+  },
+  "sanctions_evasion": {
+   "FCA": 1,
+   "HKMA": 0,
+   "MAS": 0,
+   "total": 1
+  },
+  "tax_secrecy_offshore": {
+   "FCA": 7,
+   "HKMA": 0,
+   "MAS": 0,
+   "total": 7
+  },
+  "transnational_organised_crime": {
+   "FCA": 0,
+   "HKMA": 0,
+   "MAS": 9,
+   "total": 9
+  }
+ },
+ "mechanism_all": {
+  "tax_secrecy_offshore": 9,
+  "transnational_organised_crime": 15,
+  "sanctions_evasion": 8,
+  "none_documented": 85,
+  "cross_border_unspecified": 15,
+  "kleptocracy_grand_corruption": 12,
+  "cyber_crypto_state": 4,
+  "ND": 1
+ },
+ "mechanism_evidence_all": {
+  "A_stated": 54,
+  "NA": 85,
+  "B_linked_official": 9,
+  "ND": 1
+ },
+ "mechanism_v06_vs_v1": {
+  "capital -> none_documented": 82,
+  "capital -> cross_border_unspecified": 14,
+  "capital -> transnational_organised_crime": 12,
+  "klepto -> kleptocracy_grand_corruption": 11,
+  "tax -> tax_secrecy_offshore": 9,
+  "sanctions -> sanctions_evasion": 7,
+  "cyber -> cyber_crypto_state": 3,
+  "conflict -> transnational_organised_crime": 3,
+  "klepto -> cross_border_unspecified": 1,
+  "klepto -> none_documented": 1,
+  "capital -> kleptocracy_grand_corruption": 1,
+  "capital -> sanctions_evasion": 1,
+  "sanctions -> none_documented": 1,
+  "tax -> none_documented": 1,
+  "conflict -> cyber_crypto_state": 1,
+  "capital -> ND": 1
+ },
+ "geo_specific_channel": {
+  "census_actions": [
+   25,
+   88
+  ],
+  "census_cases": [
+   6,
+   66
+  ],
+  "all_actions": [
+   48,
+   148
+  ],
+  "all_cases": [
+   23,
+   120
+  ]
+ },
+ "geo_sensitivity": {
+  "census_grade_A_only": [
+   16,
+   88
+  ],
+  "census_cases_all_cumex_as_one": [
+   5,
+   65
+  ],
+  "census_by_enforcer": {
+   "FCA": [
+    9,
+    28
+   ],
+   "HKMA": [
+    0,
+    25
+   ],
+   "MAS": [
+    16,
+    35
+   ]
+  },
+  "census_specific_by_mechanism": {
+   "kleptocracy_grand_corruption": 8,
+   "sanctions_evasion": 1,
+   "tax_secrecy_offshore": 7,
+   "transnational_organised_crime": 9
+  }
+ },
+ "cross_border_any_census": [
+  35,
+  88
+ ],
+ "control_areas_census": {
+  "governance_risk_assessment": [
+   25,
+   20,
+   15,
+   60
+  ],
+  "transaction_monitoring": [
+   20,
+   13,
+   23,
+   56
+  ],
+  "cdd": [
+   23,
+   9,
+   19,
+   51
+  ],
+  "edd_high_risk": [
+   21,
+   8,
+   17,
+   46
+  ],
+  "ongoing_monitoring": [
+   13,
+   21,
+   8,
+   42
+  ],
+  "sow_sof": [
+   5,
+   3,
+   18,
+   26
+  ],
+  "suspicious_reporting": [
+   9,
+   1,
+   8,
+   18
+  ],
+  "pep": [
+   8,
+   4,
+   2,
+   14
+  ],
+  "other": [
+   9,
+   2,
+   3,
+   14
+  ],
+  "record_keeping": [
+   8,
+   3,
+   0,
+   11
+  ],
+  "sanctions_screening": [
+   6,
+   2,
+   0,
+   8
+  ],
+  "wire_transfer": [
+   0,
+   3,
+   3,
+   6
+  ],
+  "correspondent_banking": [
+   4,
+   0,
+   0,
+   4
+  ]
+ },
+ "control_areas_base": {
+  "FCA": 28,
+  "HKMA": 25,
+  "MAS": 35
+ },
+ "amounts": {
+  "FCA": {
+   "n": 28,
+   "currency": [
+    "GBP"
+   ],
+   "local_q1_med_q3": [
+    2.349,
+    12.174,
+    49.046
+   ],
+   "usd_real_q1_med_q3": [
+    3.027,
+    15.565,
+    69.514
+   ],
+   "usd_real_max": 421.578
+  },
+  "HKMA": {
+   "n": 25,
+   "currency": [
+    "HKD"
+   ],
+   "local_q1_med_q3": [
+    3.7,
+    6.0,
+    9.0
+   ],
+   "usd_real_q1_med_q3": [
+    0.475,
+    0.821,
+    1.281
+   ],
+   "usd_real_max": 3.083
+  },
+  "MAS": {
+   "n": 34,
+   "currency": [
+    "SGD"
+   ],
+   "local_q1_med_q3": [
+    0.4,
+    1.1,
+    2.575
+   ],
+   "usd_real_q1_med_q3": [
+    0.318,
+    0.956,
+    1.992
+   ],
+   "usd_real_max": 12.582
+  }
+ },
+ "cpi_base_year": "2024",
+ "lag": {
+  "FCA": {
+   "n": 28,
+   "excluded": 0,
+   "q1_med_q3": [
+    2.946,
+    4.782,
+    5.672
+   ]
+  },
+  "HKMA": {
+   "n": 25,
+   "excluded": 0,
+   "q1_med_q3": [
+    1.892,
+    3.379,
+    5.802
+   ]
+  },
+  "MAS": {
+   "n": 22,
+   "excluded": 13,
+   "q1_med_q3": [
+    1.906,
+    2.346,
+    3.913
+   ]
+  },
+  "all in-scope": {
+   "n": 111,
+   "excluded": 38,
+   "q1_med_q3": [
+    1.875,
+    3.247,
+    5.474
+   ]
+  }
+ },
+ "counterparts_top": [
+  [
+   "ARE",
+   10,
+   5
+  ],
+  [
+   "USA",
+   9,
+   4
+  ],
+  [
+   "IRN",
+   8,
+   7
+  ],
+  [
+   "MYS",
+   7,
+   2
+  ],
+  [
+   "DNK",
+   7,
+   2
+  ],
+  [
+   "VGB",
+   6,
+   2
+  ],
+  [
+   "BEL",
+   6,
+   1
+  ],
+  [
+   "CUB",
+   5,
+   5
+  ],
+  [
+   "RUS",
+   5,
+   5
+  ],
+  [
+   "CYM",
+   5,
+   1
+  ],
+  [
+   "SDN",
+   4,
+   4
+  ],
+  [
+   "CYP",
+   3,
+   3
+  ],
+  [
+   "CHE",
+   2,
+   2
+  ],
+  [
+   "MMR",
+   2,
+   2
+  ],
+  [
+   "COL",
+   2,
+   2
+  ]
+ ],
+ "rows_with_counterpart": [
+  38,
+  149
+ ],
+ "rows_with_linked_v06": 49,
+ "event_links": 20,
+ "event_links_by_timing": {
+  "conduct began after event | announced after": 2,
+  "conduct ended before event | announced before": 8,
+  "conduct ended before event | announced after": 8,
+  "conduct spanned event | announced after": 2
+ },
+ "events_with_links": [
+  "GE-001",
+  "GE-002",
+  "GE-003",
+  "GE-004"
+ ],
+ "distinct_actions_linked": 10,
+ "event_links_after": {
+  "links": 12,
+  "actions": 7,
+  "by_conduct": {
+   "conduct began after event": 2,
+   "conduct ended before event": 8,
+   "conduct spanned event": 2
+  },
+  "census_actions_linked": [
+   "FCGED-0106"
+  ]
+ }
+}

@@ -1,0 +1,134 @@
+"""Build the FCGED explorer (site/index.html) from the CSV files in data/.
+
+The CSVs are the source of truth. Edit a row, push, and the GitHub Action rebuilds and redeploys the page.
+Run locally:  python scripts/build_page.py
+"""
+import csv, json, re, sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import validate  # noqa: E402
+from signoff_lib import SIGNOFF, evidence_by_row, read, row_status  # noqa: E402
+DATA, SITE = ROOT / "data", ROOT / "site"
+
+
+def num(v):
+    """'780' -> 780, '7.5' -> 7.5, '' -> ''."""
+    if v is None or v == "":
+        return ""
+    try:
+        f = float(v)
+        return int(f) if f.is_integer() and "." not in v else f
+    except ValueError:
+        return v
+
+
+def rows(name):
+    with open(DATA / name, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def dt(s):
+    p = s.split("-")
+    return date(int(p[0]), int(p[1]) if len(p) > 1 else 1, int(p[2]) if len(p) > 2 else 1)
+
+
+def main():
+    rel = json.loads((ROOT / "release.json").read_text())
+    actions = rows("fcged_actions.csv")
+    for a in actions:
+        a["amount"] = num(a["amount"])
+    raw_rows = rows("fcged_actions.csv")
+    errs, pending = validate.check(raw_rows)
+    if errs:
+        sys.exit("Build stopped. Fix these rows in data/fcged_actions.csv:\n" + "\n".join("  " + x for x in errs))
+    for x in pending:
+        print("pending:", x)
+    ev, so = evidence_by_row(), {r["id"]: r for r in read(SIGNOFF)}
+    raw_by_id = {r["id"]: r for r in raw_rows}
+    for a in actions:
+        a["verification_status"] = row_status(raw_by_id[a["id"]], ev, so)
+
+    # events: before/after counts are recomputed from the current actions
+    events = rows("fcged_geoevents.csv")
+    for e in events:
+        mechs, t = set(e["mechanisms"].split(";")), e["target_iso"]
+        linked = [a for a in actions if t and t in a["linked_iso"].split(";") and a["mechanism"] in mechs]
+        before = [a for a in linked if dt(a["action_date"]) < dt(e["date"])]
+        after = [a for a in linked if dt(a["action_date"]) >= dt(e["date"])]
+        e["actions_before"], e["actions_after"] = len(before), len(after)
+        e["first_action_after"] = min((a["action_date"] for a in after), default="")
+        e["lag_days_first_after"] = (dt(e["first_action_after"]) - dt(e["date"])).days if after else ""
+        e["linked_action_ids"] = ";".join(a["id"] for a in sorted(linked, key=lambda a: a["action_date"]))
+
+    fatf = {r["iso_numeric"]: [r["fatf_status"], r["jurisdiction"]] for r in rows("fatf_status.csv")}
+
+    ctx, wgi_years = {}, []
+    for r in rows("fcged_country_context.csv"):
+        ctx[r["iso_numeric"]] = [r["country"], num(r["gini"]), num(r["gini_year"]), num(r["top10_wealth_share_pct"]), num(r["top10_year"]),
+                                 num(r["wgi_control_of_corruption"]), r["wgi_cc_year"], num(r["wgi_political_stability"]), r["wgi_pv_year"]]
+        if r["wgi_cc_year"]:
+            wgi_years.append(r["wgi_cc_year"])
+
+    scope = json.loads((DATA / "fcged_scope.json").read_text(encoding="utf-8"))
+    census = [a for a in actions if a["scope_status"] == "census"]
+    counts = {"FCA": 0, "HKMA": 0, "MAS": 0}
+    for a in census:
+        counts[a["enforcer_agency"]] = counts.get(a["enforcer_agency"], 0) + 1
+    for s in scope:
+        key = "FCA" if "FCA" in s["enforcer"] else "HKMA" if "HKMA" in s["enforcer"] else "MAS" if "MAS" in s["enforcer"] else None
+        s["rows"] = counts.get(key, 0) if key else len(actions) - len(census)
+
+    # v1.0 proposed coding: merged by id as extra fields, shown only when the explorer's "v1.0 proposed" view is on.
+    # The released v0.6 fields are never overwritten.
+    V1 = DATA / "v1.0-proposed"
+    v1s = None
+    if (V1 / "fcged_actions_v1.csv").exists():
+        v06keys = set(actions[0].keys())
+        v1 = {r["id"]: r for r in rows("v1.0-proposed/fcged_actions_v1.csv")}
+        for a in actions:
+            r = v1.get(a["id"], {})
+            for k, v in r.items():
+                if k not in v06keys:
+                    a[k] = v
+            for k in v06keys:  # v0.6 fields that v1.0 revises are carried as v1__<field>
+                if k in r and k not in ("amount", "verification_status") and r[k] != str(a[k]):
+                    a["v1__" + k] = r[k]
+        issues = rows("v1.0-proposed/fcged_open_issues_v1.csv")
+        v1s = {"summary": json.loads((V1 / "stats" / "summary.json").read_text()),
+               "agreement": json.loads((V1 / "stats" / "agreement_summary.json").read_text()),
+               "issues_open": sum(1 for i in issues if i.get("status", "open") == "open"), "issues_total": len(issues)}
+
+    ver = rows("fcged_verification.csv")
+    reg = rows("fcged_regwatch.csv")
+    mp = json.loads((SITE / "map.json").read_text())
+    iso = json.loads((SITE / "iso.json").read_text())
+
+    s = (SITE / "template.html").read_text(encoding="utf-8")
+    yr = max(wgi_years) if wgi_years else ""
+    s = s.replace("__WGIOPTS__", '<option value="cc">Layer: control of corruption (WGI)</option><option value="pv">Layer: political stability (WGI)</option>')
+    s = s.replace("__WGICB__", f"<li><code>wgi_control_of_corruption</code>, <code>wgi_political_stability</code>: World Bank Worldwide Governance Indicators (source 3), series GOV_WGI_CC.EST and GOV_WGI_PV.EST, most recent value (mostly {yr}). Estimates run from about −2.5 (weak) to +2.5 (strong); the map shades weaker governance darker. Perception-based composite indicators with confidence intervals; small differences are not meaningful.</li>")
+    s = s.replace("__WGILOG__", ", WGI control of corruption and WGI political stability (World Bank)")
+    paper = rel.get("paper_url", "")
+    doi = rel.get("doi", "")
+    extra = (f' Data paper: <a href="{paper}" target="_blank" rel="noopener">read it here</a>.' if paper else "") + \
+            (f' DOI: <a href="https://doi.org/{doi}" target="_blank" rel="noopener">{doi}</a>.' if doi else "")
+    j = lambda o: json.dumps(o, ensure_ascii=False)
+    rep = {"__VERSION__": rel["version"], "__DATE__": rel["release_date"], "__DATA__": j(actions), "__REG__": j(reg),
+           "__MAP__": json.dumps(mp, separators=(",", ":")), "__ISO__": json.dumps(iso), "__CTXD__": json.dumps(ctx, ensure_ascii=False, separators=(",", ":")),
+           "__EV__": j(events), "__FATF__": j(fatf), "__SCOPE__": j(scope), "__VER__": j(ver), "__PAPER__": extra, "__V1S__": j(v1s),
+           "__W__": str(mp["W"]), "__H__": str(mp["H"])}
+    for k, v in rep.items():
+        s = s.replace(k, v)
+    left = re.findall(r"__[A-Z]+__", s)
+    if left:
+        sys.exit("Unfilled placeholders: " + ", ".join(sorted(set(left))))
+    out = SITE / "index.html"
+    out.write_text(s, encoding="utf-8")
+    print(f"Built {out.relative_to(ROOT)}: {len(actions)} actions ({len(census)} census), {len(events)} events, {len(reg)} regulatory items, {len(ctx)} countries")
+
+
+if __name__ == "__main__":
+    main()

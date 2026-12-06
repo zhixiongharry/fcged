@@ -1,0 +1,36 @@
+# The only way to publish a release (and so a Zenodo DOI version).
+# Actions → "Publish release" → Run workflow. It runs the release gate (scripts/check_release.py):
+# every content rule, machine evidence for every row, and a sign-off for every row (automatic or by a reviewer).
+# If anything is missing the run fails and its summary lists exactly what; nothing is published.
+# If everything passes it tags v<version from release.json> and creates the GitHub release with the data attached.
+name: Publish release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Self-test the checkers
+        run: python scripts/selftest.py
+      - name: Release gate
+        env: { RELEASE_COUNTS: counts.txt }
+        run: python scripts/check_release.py
+      - name: Build page
+        run: python scripts/build_page.py
+      - name: Create release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(python -c "import json;print(json.load(open('release.json'))['version'])")
+          if git rev-parse "v$V" >/dev/null 2>&1; then
+            echo "::error::Tag v$V already exists. Bump version and release_date in release.json first."; exit 1
+          fi
+          read AUTO HUMAN < counts.txt
+          zip -r "fcged-v$V-data.zip" data review/signoff.csv docs/codebook.md CITATION.cff LICENSE
+          gh release create "v$V" "fcged-v$V-data.zip" --title "FCGED v$V" \
+            --notes "FCGED v$V. Every row passed the release gate: content rules and verbatim evidence from the official source. $AUTO rows were verified automatically (date, amount and subject found word for word in the source); $HUMAN rows were signed off by a reviewer (review/signoff.csv). See the changelog on the explorer."

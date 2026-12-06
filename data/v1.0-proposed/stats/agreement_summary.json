@@ -1,0 +1,114 @@
+[
+ {
+  "variable": "instrument_class",
+  "n": 40,
+  "agreement": 1.0,
+  "kappa": 1.0,
+  "categories_used": 5
+ },
+ {
+  "variable": "underlying_conduct_status",
+  "n": 40,
+  "agreement": 1.0,
+  "kappa": 1.0,
+  "categories_used": 4
+ },
+ {
+  "variable": "crime_typology_primary",
+  "n": 40,
+  "agreement": 1.0,
+  "kappa": 1.0,
+  "categories_used": 5
+ },
+ {
+  "variable": "geo_mechanism_primary",
+  "n": 40,
+  "agreement": 0.825,
+  "kappa": 0.725,
+  "categories_used": 6
+ },
+ {
+  "variable": "geo_channel_documented (yes/no)",
+  "n": 40,
+  "agreement": 0.825,
+  "kappa": 0.646,
+  "categories_used": 2
+ },
+ {
+  "variable": "booking_jurisdiction (set)",
+  "n": 40,
+  "agreement": 0.95,
+  "kappa": 0.94,
+  "categories_used": 13
+ },
+ {
+  "variable": "counterpart_jurisdictions (set)",
+  "n": 40,
+  "agreement": 0.9,
+  "kappa": 0.735,
+  "categories_used": 12
+ },
+ {
+  "variable": "conduct_end (year)",
+  "n": 40,
+  "agreement": 0.95,
+  "kappa": 0.942,
+  "categories_used": 11
+ },
+ {
+  "variable": "mechanism_evidence",
+  "n": 40,
+  "agreement": 0.825,
+  "kappa": 0.663,
+  "categories_used": 3
+ },
+ {
+  "variable": "control_failure_areas (exact set)",
+  "n": 40,
+  "agreement": 0.475,
+  "kappa": 0.457,
+  "categories_used": 48
+ },
+ {
+  "variable": "area: governance_risk_assessment",
+  "n": 40,
+  "agreement": 0.75,
+  "kappa": 0.515,
+  "categories_used": 2
+ },
+ {
+  "variable": "area: transaction_monitoring",
+  "n": 40,
+  "agreement": 0.925,
+  "kappa": 0.842,
+  "categories_used": 2
+ },
+ {
+  "variable": "area: cdd",
+  "n": 40,
+  "agreement": 0.9,
+  "kappa": 0.789,
+  "categories_used": 2
+ },
+ {
+  "variable": "area: edd_high_risk",
+  "n": 40,
+  "agreement": 0.925,
+  "kappa": 0.808,
+  "categories_used": 2
+ },
+ {
+  "variable": "area: ongoing_monitoring",
+  "n": 40,
+  "agreement": 0.95,
+  "kappa": 0.867,
+  "categories_used": 2
+ },
+ {
+  "variable": "area: sow_sof",
+  "n": 40,
+  "agreement": 0.975,
+  "kappa": 0.925,
+  "categories_used": 2
+ }
+]
