@@ -22,6 +22,10 @@ jobs:
         with: { python-version: "3.12" }
       - name: Self-test the checkers
         run: python scripts/selftest.py
+      - name: Rebuild v1.0 coding and statistics (picks up new or edited rows)
+        run: |
+          python scripts/build_v1.py > /dev/null
+          python scripts/v1_stats.py > /dev/null
       - name: Validate data and build page
         run: python scripts/build_page.py
       - name: Copy downloadable files

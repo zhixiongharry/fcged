@@ -116,7 +116,7 @@ def main():
     extra = (f' Data paper: <a href="{paper}" target="_blank" rel="noopener">read it here</a>.' if paper else "") + \
             (f' DOI: <a href="https://doi.org/{doi}" target="_blank" rel="noopener">{doi}</a>.' if doi else "")
     j = lambda o: json.dumps(o, ensure_ascii=False)
-    rep = {"__VERSION__": rel["version"], "__DATE__": rel["release_date"], "__DATA__": j(actions), "__REG__": j(reg),
+    rep = {"__VERSION__": rel["version"], "__VSTATUS__": rel.get("status", ""), "__DATE__": rel["release_date"], "__DATA__": j(actions), "__REG__": j(reg),
            "__MAP__": json.dumps(mp, separators=(",", ":")), "__ISO__": json.dumps(iso), "__CTXD__": json.dumps(ctx, ensure_ascii=False, separators=(",", ":")),
            "__EV__": j(events), "__FATF__": j(fatf), "__SCOPE__": j(scope), "__VER__": j(ver), "__PAPER__": extra, "__V1S__": j(v1s),
            "__W__": str(mp["W"]), "__H__": str(mp["H"])}

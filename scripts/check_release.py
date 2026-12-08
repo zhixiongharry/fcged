@@ -66,6 +66,11 @@ def main():
             lines += ["", f"### {k} ({len(v)})", ""] + [f"- {x}" for x in v[:200]]
             if len(v) > 200:
                 lines.append(f"- … and {len(v) - 200} more")
+    import json
+    st = json.loads((Path(__file__).resolve().parent.parent / "release.json").read_text()).get("status", "")
+    if st:
+        lines += ["", f"> Note: release.json marks this version as **{st}**. Publishing now creates a DOI for a {st} version. "
+                  "Remove the `status` line first if the author check is complete."]
     report = "\n".join(lines)
     print(report)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

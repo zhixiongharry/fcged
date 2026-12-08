@@ -1,6 +1,6 @@
 """Build the proposed FCGED v1.0 dataset from v0.6 (left untouched) plus the v1.0 coding.
 
-Inputs : data/fcged_actions.csv (v0.6, read-only), data/v1.0-proposed/coding/first_pass_batch*.csv (first-pass coding),
+Inputs : data/archive/fcged_actions_v0.6.csv (v0.6 baseline), data/fcged_actions.csv (live data), data/v1.0-proposed/coding/first_pass_batch*.csv (first-pass coding),
          coding/adjudication.csv (compiler decisions on disagreements and corrections), data/v1.0-proposed/wb_fx_cpi.json
 Outputs: repo data/v1.0-proposed/{fcged_actions_v1.csv, fcged_cases_v1.csv, fcged_changelog_v1.csv}
 """
@@ -12,7 +12,13 @@ V1 = REPO / "data" / "v1.0-proposed" / "coding"
 OUT = REPO / "data" / "v1.0-proposed"
 OUT.mkdir(parents=True, exist_ok=True)
 
-v06 = list(csv.DictReader(open(REPO / "data" / "fcged_actions.csv", encoding="utf-8")))
+# v0.6 as released (frozen copy) is the baseline every change is logged against; rows added later to the live file
+# data/fcged_actions.csv are appended, and later edits to existing rows are applied after the adjudications (step 2c).
+ARCHIVE = REPO / "data" / "archive" / "fcged_actions_v0.6.csv"
+CURRENT = {r["id"]: r for r in csv.DictReader(open(REPO / "data" / "fcged_actions.csv", encoding="utf-8"))}
+v06 = list(csv.DictReader(open(ARCHIVE if ARCHIVE.exists() else REPO / "data" / "fcged_actions.csv", encoding="utf-8")))
+_arch_ids = {r["id"] for r in v06}
+v06 += [r for i, r in CURRENT.items() if i not in _arch_ids]
 V06 = {r["id"]: r for r in v06}
 coded = {}
 for p in sorted(glob.glob(str(V1 / "first_pass_batch*.csv"))):
@@ -150,6 +156,15 @@ for a in adj:
         change(i, f, old, new, a["reason"], a.get("evidence", ""), a.get("source_reference", ""))
         if f in CODED:
             R[i]["coding_source"] = "adjudicated"
+
+# 2c. later edits in the live data file (fields of v0.6) override the baseline and are logged
+ARCH = {r["id"]: r for r in csv.DictReader(open(ARCHIVE, encoding="utf-8"))} if ARCHIVE.exists() else {}
+for i, cur in CURRENT.items():
+    if i in ARCH:
+        for f, v in cur.items():
+            if f in R[i] and v != ARCH[i].get(f) and R[i][f] != v:   # edited in the live file since v0.6
+                change(i, f, R[i][f], v, "Edited in data/fcged_actions.csv after v0.6")
+                R[i][f] = v
 
 # 2b. convention: no documented scheme -> target_jurisdictions is NA (not ND)
 for r in rows:

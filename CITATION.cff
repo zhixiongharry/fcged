@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 title: "Financial Crime & Geopolitics Enforcement Database (FCGED)"
 type: dataset
-version: "0.6"
+version: "1.0"
 date-released: 2026-12-06
 authors:
   - family-names: Teo

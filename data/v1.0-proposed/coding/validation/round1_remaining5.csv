@@ -1,0 +1,6 @@
+id,underlying_conduct_status,geo_mechanism_primary,mechanism_evidence_as_entered
+FCGED-0018,offence_admitted_or_proven,ND,A_stated
+FCGED-0063,settled_no_admission,ND,A_stated
+FCGED-0068,control_failure_only,cross_border_unspecified,A_stated
+FCGED-0070,offence_admitted_or_proven,cross_border_unspecified,A_stated
+FCGED-0090,offence_admitted_or_proven,cross_border_unspecified,A_stated

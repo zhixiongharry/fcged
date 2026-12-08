@@ -1,0 +1,32 @@
+coded 40 not coded []
+final_v1 underlying_conduct_status 35/40 0.875 0.726
+final_v1 geo_mechanism_primary 22/40 0.55 0.244
+final_v1 mechanism_evidence 24/40 0.6 0.179
+first_pass underlying_conduct_status 35/40 0.875 0.726
+first_pass geo_mechanism_primary 27/40 0.675 0.476
+first_pass mechanism_evidence 29/40 0.725 0.442
+
+Disagreements vs final v1:
+FCGED-0018 Credit Suisse Group AG [('geo_mechanism_primary', 'ND', 'kleptocracy_grand_corruption'), ('mechanism_evidence', 'NA', 'A_stated')]
+FCGED-0030 UBS AG, Singapore Branch [('underlying_conduct_status', 'control_failure_only', 'control_failure_linked_scheme'), ('geo_mechanism_primary', 'none_documented', 'transnational_organised_crime'), ('mechanism_evidence', 'NA', 'B_linked_official')]
+FCGED-0035 Blue Ocean Invest Pte. Ltd. [('underlying_conduct_status', 'control_failure_only', 'control_failure_linked_scheme'), ('geo_mechanism_primary', 'none_documented', 'transnational_organised_crime'), ('mechanism_evidence', 'NA', 'B_linked_official')]
+FCGED-0043 Swedbank AB [('geo_mechanism_primary', 'none_documented', 'cross_border_unspecified'), ('mechanism_evidence', 'NA', 'A_stated')]
+FCGED-0063 N26 Bank AG [('underlying_conduct_status', 'settled_no_admission', 'control_failure_only'), ('geo_mechanism_primary', 'ND', 'none_documented')]
+FCGED-0068 CSC Futures (HK) Limited [('geo_mechanism_primary', 'cross_border_unspecified', 'none_documented'), ('mechanism_evidence', 'A_stated', 'NA')]
+FCGED-0070 Zheshang International Financial Holding [('underlying_conduct_status', 'offence_admitted_or_proven', 'control_failure_only'), ('geo_mechanism_primary', 'cross_border_unspecified', 'none_documented'), ('mechanism_evidence', 'A_stated', 'NA')]
+FCGED-0079 Remsea Pte Ltd [('geo_mechanism_primary', 'cross_border_unspecified', 'none_documented'), ('mechanism_evidence', 'A_stated', 'NA')]
+FCGED-0080 Arcade Plaza Traders Pte Ltd [('geo_mechanism_primary', 'cross_border_unspecified', 'none_documented'), ('mechanism_evidence', 'A_stated', 'NA')]
+FCGED-0082 Mobile Community Tech Pte Ltd [('geo_mechanism_primary', 'cross_border_unspecified', 'none_documented'), ('mechanism_evidence', 'A_stated', 'NA')]
+FCGED-0083 OxPay SG Pte Ltd [('geo_mechanism_primary', 'cross_border_unspecified', 'none_documented'), ('mechanism_evidence', 'A_stated', 'NA')]
+FCGED-0090 J.P. Morgan SE [('underlying_conduct_status', 'offence_admitted_or_proven', 'control_failure_only'), ('geo_mechanism_primary', 'cross_border_unspecified', 'none_documented'), ('mechanism_evidence', 'A_stated', 'NA')]
+FCGED-0094 Barclays Bank plc [('geo_mechanism_primary', 'none_documented', 'cross_border_unspecified'), ('mechanism_evidence', 'NA', 'A_stated')]
+FCGED-0100 Coutts & Co AG, Hong Kong Branch [('geo_mechanism_primary', 'none_documented', 'cross_border_unspecified'), ('mechanism_evidence', 'NA', 'A_stated')]
+FCGED-0102 United Overseas Bank Limited [('geo_mechanism_primary', 'none_documented', 'kleptocracy_grand_corruption'), ('mechanism_evidence', 'NA', 'A_stated')]
+FCGED-0130 Al Rayan Bank PLC [('geo_mechanism_primary', 'none_documented', 'cross_border_unspecified'), ('mechanism_evidence', 'NA', 'A_stated')]
+FCGED-0133 ADM Investor Services International Limi [('geo_mechanism_primary', 'none_documented', 'cross_border_unspecified'), ('mechanism_evidence', 'NA', 'A_stated')]
+FCGED-0140 Arian Financial LLP [('geo_mechanism_primary', 'cross_border_unspecified', 'tax_secrecy_offshore')]
+
+final_v1 specific-channel yes/no 35 / 40 0.6 validator yes 5 ai yes 10
+final_v1 channel w/ cross_border merged into none 34 / 40 0.595
+first_pass specific-channel yes/no 36 / 40 0.66 validator yes 5 ai yes 9
+first_pass channel w/ cross_border merged into none 35 / 40 0.645

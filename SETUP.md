@@ -39,11 +39,19 @@ Rows with `Pending verification` in any field also block a release: resolve them
 
 ## Each month (10 minutes)
 
-Open the issue the monitor created. For each link that is a real AML/sanctions action from a census enforcer: open the official release, add the row, tick the box. Close the issue. The Capture evidence workflow then runs by itself on the new rows; sign them off before the next release.
+On the 4th, the **Monthly summary** workflow opens one issue, "FCGED monthly summary YYYY-MM": a bottom line, a status table and a short to-do list with a time estimate. Read it; if it says "Nothing to do this month", close it. Otherwise it points to exactly what needs you:
+
+- **New actions found by the monitor** (issue "Monthly check YYYY-MM"): for each real AML/sanctions action from a census enforcer, add a row to `data/fcged_actions.csv` from the official release (or paste the link into Claude to draft it), then close that issue. Evidence capture then checks the new row by itself.
+- **Rows waiting for your sign-off**: open `review/signoff.csv`, filter `decision` to blanks and sign them off (see above).
+- **New rows not yet coded for v1.0**: paste the source links into Claude to draft the coding.
+
+To see the summary at any time: Actions → Monthly summary → Run workflow.
+
+Corrections to facts (date, amount, subject, source link, typology, notes) are made directly in `data/fcged_actions.csv`. The frozen v0.6 baseline in `data/archive/` is never edited; `build_v1.py` logs every difference from it in the change log.
 
 ## Each quarter (release)
 
-Bump `version` and `release_date` in `release.json`, add a changelog line in `site/template.html`, sign off any new or changed rows, then Actions → "Publish release" → Run workflow. If the run fails, its summary lists every blocking item. Zenodo creates the new version DOI from the release.
+While `release.json` has `"status": "preliminary"`, the release gate warns that a DOI would be minted for a preliminary version: delete that line once the author check of the 40-action sample is done. Then bump `version` and `release_date` in `release.json`, add a changelog line in `site/template.html`, sign off any new or changed rows, then Actions → "Publish release" → Run workflow. If the run fails, its summary lists every blocking item. Zenodo creates the new version DOI from the release.
 
 ## If something breaks
 
