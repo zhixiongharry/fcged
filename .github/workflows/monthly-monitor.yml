@@ -20,7 +20,8 @@ jobs:
         run: |
           git config user.name "fcged-bot"
           git config user.email "fcged-bot@users.noreply.github.com"
-          git add state/seen.json
+          date -u +%Y-%m-%d > state/last_monitor_run.txt   # heartbeat: one commit a month keeps scheduled jobs from being paused after 60 quiet days
+          git add state/seen.json state/last_monitor_run.txt
           git diff --cached --quiet || git commit -m "monitor: update seen links [skip ci]"
           git push
       - name: Open review issue if anything is new

@@ -1,7 +1,7 @@
-"""One-page monthly summary for the maintainer: what the bots did, what (if anything) needs a decision.
+"""One-page quarterly summary for the maintainer: what the bots did, what (if anything) needs a decision.
 
 Reads the data, the evidence and sign-off files, the release gate and the v1.0 build, and writes
-status_report.md. The Monthly summary workflow posts it as a GitHub issue (and closes last month's).
+status_report.md. The Quarterly summary workflow posts it as a GitHub issue (and closes the previous one).
 It never changes any data.
 
 Usage:  python scripts/status_report.py   (optional env: MONITOR_ISSUES = lines "#12 Monthly check 2027-01: items to verify")
@@ -51,8 +51,8 @@ def main():
     review = [a for a in actions if st[a["id"]] in ("needs_review", "machine_matched")]
     unchecked = [a for a in actions if st[a["id"]] == "not_checked"]
     monitor = [l for l in os.environ.get("MONITOR_ISSUES", "").splitlines() if l.strip()]
-    month = date.today().strftime("%B %Y")
-    quarter_month = date.today().month in (1, 4, 7, 10)
+    month = f"{date.today().year} Q{(date.today().month-1)//3+1}"
+    quarter_month = True
     label = f"{ver}" + (f" ({status})" if status else "")
     nxt = ver if status else f"{ver.split('.')[0]}.{int(ver.split('.')[1]) + 1}"
 
@@ -61,7 +61,7 @@ def main():
         bottom = (f"All rows are verified. Version {ver} is still marked **{status}**: once you finish the 40-action "
                   f"author check, remove `\"status\"` from release.json and press **Publish release** to get the DOI.")
     elif passed:
-        bottom = f"All rows are verified. **Ready to publish v{nxt}**" + (" (quarter month)." if quarter_month else " whenever you choose.")
+        bottom = f"All rows are verified. **Ready to publish v{nxt}**" + ("." if quarter_month else " whenever you choose.")
     else:
         why = ("mostly rows the bot has not checked yet (it does so automatically)" if len(unchecked) >= len(review)
                else "mostly rows waiting for your sign-off (list below)")
@@ -96,7 +96,7 @@ def main():
                     "then Actions → Publish release → Run workflow.")
         minutes += 10
 
-    L = [f"# FCGED monthly summary: {month}", "", f"**Bottom line.** {bottom}", "",
+    L = [f"# FCGED quarterly summary: {month}", "", f"**Bottom line.** {bottom}", "",
          "## At a glance", "", "| | |", "|---|---|",
          f"| Version on the site | {label} |",
          f"| Actions in the database | {len(actions)} ({in_scope} in scope) |",
@@ -107,9 +107,9 @@ def main():
          f"| New rows not yet coded for v1.0 | {len(not_coded)} |",
          f"| Release gate | {'PASS' if passed else f'FAIL ({blocking} blocking)'} |",
          f"| Open data issues (v1.0 log) | {open_issues} |", "",
-         f"## Your to-do this month" + (f" (about {minutes} min)" if minutes else ""), ""]
-    L += ([f"{n}. {t}" for n, t in enumerate(todo, 1)] if todo else ["Nothing to do this month. The bots checked everything."])
-    L += ["", "---", "_Written by the Monthly summary workflow. It changes no data; close this issue once you have read it._"]
+         f"## Your to-do this quarter" + (f" (about {minutes} min)" if minutes else ""), ""]
+    L += ([f"{n}. {t}" for n, t in enumerate(todo, 1)] if todo else ["Nothing to do this quarter. The bots checked everything."])
+    L += ["", "---", "_Written by the Quarterly summary workflow. It changes no data; close this issue once you have read it._"]
     out = "\n".join(L)
     (ROOT / "status_report.md").write_text(out, encoding="utf-8")
     print(out)
