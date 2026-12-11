@@ -73,6 +73,18 @@
   .vbars .col:hover .b{background:#1c5cab}
   .xlab{display:flex;gap:2px;font-size:10.5px;color:var(--ink3);margin-top:4px}
   .xlab span{flex:1;text-align:center}
+  .ntiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:10px;margin:12px 0}
+  .ntile{border-left:3px solid var(--hair);padding:2px 0 2px 10px}
+  .ntile b{display:block;font-size:22px;line-height:1.15;color:var(--ink)} .ntile span{display:block;font-size:12px;line-height:1.35;color:var(--ink3)}
+  @media(max-width:560px){.ntile b{font-size:19px}.ntile span{font-size:11px}.ntile{padding-left:7px}}
+  .nleg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:4px 0 2px;font-size:12.5px}
+  .nleg label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink2)} .nleg label.off{color:var(--ink3);opacity:.55}
+  .nleg i{width:16px;height:3px;border-radius:2px;display:inline-block} .nleg input{display:none}
+  .nleg select{padding:2px 6px;font-size:12px;max-width:190px}
+  .hlist{list-style:none;margin:10px 0 0;padding:0} .hlist li{padding:9px 0;border-top:1px solid var(--hair)} .hlist a{color:var(--ink);text-decoration:none;font-weight:500} .hlist a:hover{text-decoration:underline}
+  .hlist .small{margin-top:2px} .tpill{display:inline-block;font-size:10.5px;color:var(--ink2);border-left:3px solid;padding:0 6px;margin-right:6px;background:#F8F9FB;border-radius:0}
+  #tChart svg{display:block;width:100%;height:auto} #tChart text{font-size:11px;fill:var(--ink3)}
+  #nChart svg{display:block;width:100%;height:auto} #nChart text{font-size:11px;fill:var(--ink3)}
   #tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;display:none;z-index:9;max-width:280px}
   .ann{font-size:11px;color:var(--brassDeep);display:block;font-weight:500}
   /* map */
@@ -107,6 +119,7 @@
     <button data-t="db">Explore the data</button>
     <button data-t="map">Map</button>
     <button data-t="events">Geopolitical events</button>
+    <button data-t="news">News trends</button>
     <button data-t="reg">Regulatory Watch</button>
     <button data-t="codebook">Codebook &amp; sources</button>
     <button data-t="cite">Cite &amp; download</button>
@@ -155,6 +168,14 @@
       <div class="card"><h3>Actions by documented channel</h3><div class="muted">Cross-border channel the official source documents (in-scope actions)</div><div id="cMech" style="margin-top:10px"></div></div>
       <div class="card"><h3>Actions by enforcing jurisdiction</h3><div class="muted">Joint actions count once per jurisdiction</div><div id="cEnf" style="margin-top:10px"></div></div>
       <div class="card"><h3>Actions by year</h3><div class="muted">Year the action was announced</div><div id="cYear" style="margin-top:12px"></div></div>
+    </div>
+    <div class="card" id="newsCard">
+      <h3 style="margin:0 0 2px">AML/CFT in the news and in searches</h3>
+      <div class="muted">How much attention money laundering gets each year. Every line is set to 100 in 2017 so they can be compared. Attention, not crime levels.</div>
+      <div class="ntiles" id="nTiles"></div>
+      <div class="nleg" id="nLeg"></div>
+      <div id="nChart"></div>
+      <div class="muted" id="nNote" style="margin-top:4px;font-size:11px"></div>
     </div>
 
     <div class="h">Global wealth &amp; inequality context</div>
@@ -237,6 +258,27 @@
   </section>
 
   <!-- REG WATCH -->
+  <section id="news" class="hidden">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-start">
+        <div><h3 style="margin:0 0 2px">AML/CFT in the news and in searches</h3><div class="muted">How much attention money laundering gets. Every line is set to 100 in 2017 so they can be compared. Attention, not crime levels. Updated every month.</div></div>
+        <div class="seg" id="tPer"><button data-v="y" class="on">By year</button><button data-v="m">By month</button></div>
+      </div>
+      <div class="ntiles" id="tTiles"></div>
+      <div class="nleg" id="tLeg"></div>
+      <div id="tChart"></div>
+      <div class="muted" id="tNote" style="margin-top:4px;font-size:11px"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Headlines of the month</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="hMonth" aria-label="Month"></select><select id="hTopic" aria-label="Topic"></select></div>
+      </div>
+      <div class="muted" style="margin-top:4px">The most relevant English-language AML/CFT stories worldwide each month, found by the same searches as the chart (GDELT). Links open the original outlet. Context only: headlines never become FCGED rows.</div>
+      <ul class="hlist" id="hList"></ul>
+    </div>
+  </section>
+
   <section id="reg" class="hidden">
     <div class="bar">
       <input type="search" id="rq" placeholder="Search FATF, Wolfsberg, MAS, AMLR…">
@@ -332,6 +374,7 @@
 <footer>Independent research project using publicly available information only. Views are the author's own and do not represent any employer or institution. Not legal or investment advice.</footer>
 
 <script>
+const NEWS=__NEWS__;
 const VERSION="__VERSION__", VSTATUS="__VSTATUS__", RELEASED="__DATE__", V1S=__V1S__, HASV1=!!V1S;
 let VIEW=HASV1?"v1":"v06";
 const DATA=__DATA__, REG=__REG__, MAP=__MAP__, EV=__EV__, FATF=__FATF__, SCOPE=__SCOPE__, VER=__VER__;
@@ -611,6 +654,78 @@ const yrs=DATA.map(d=>+d.action_date.slice(0,4));
   const pk=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
   $("#cYear").innerHTML=bars+"</div>"+lab+"</div>"+`<div class="muted" style="margin-top:8px">Peak: ${pk[0]} (${pk[1]} actions). Year counts mix census and selected rows; filter to census rows in <b>Explore the data</b> before reading trends.</div>`;
   document.querySelectorAll("#cYear .col").forEach(el=>bindTip(el,`${el.dataset.y}: ${el.dataset.v} action${el.dataset.v==="1"?"":"s"}`));})();
+// ---------- news and search trends (context, not FCGED data): Start here card and News trends tab ----------
+const HEADS=__HEADS__;
+function trendChart(P,monthlyOk){
+  const box=$("#"+P+"Chart"), S=NEWS?NEWS.series.filter(s=>s.points.length):[];
+  if(!S.length){$("#"+P+"Leg").innerHTML=$("#"+P+"Tiles").innerHTML="";box.innerHTML=`<div class="muted" style="padding:14px 0">Collecting. The monthly news job fills this chart on its first run.</div>`;return;}
+  const G=[["gdelt","Global news","#16233B","GDELT, 2017 on","data/news_trend.csv"],["longrun","UK and US news","#9A7B4F","Guardian + NYT, 2000 on","data/news_longrun.csv"],["trends","Google searches","#2a78d6","Google Trends, worldwide, 2004 on","data/google_trends.csv"]]
+    .map(([g,name,col,src,csv])=>({g,name,col,src,csv,opts:S.filter(s=>s.group===g)})).filter(x=>x.opts.length);
+  G.forEach(x=>{x.sel=(x.opts.find(s=>s.key==="all")||x.opts[0]).key;x.on=true;});
+  let per="y";
+  const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], mLab=m=>MO[+m.slice(5)-1]+" "+m.slice(0,4);
+  const cur=x=>x.opts.find(s=>s.key===x.sel), short=s=>s.label.replace(/^Google searches: /,"").replace(/^UK and US news.*/,"Money laundering");
+  const usable=x=>!(per==="m"&&cur(x).res==="y");
+  function yearly(s){if(s.res==="y")return s.points.map(([y,v,n,c])=>[y,v/n*1e4,!c]);
+    const g={};s.points.forEach(p=>{const y=p[0].slice(0,4),a=g[y]||(g[y]=[0,0,0]);a[0]+=p[1];a[1]+=s.kind==="rel"?1:p[2];a[2]++;});
+    return Object.keys(g).sort().map(y=>[y,g[y][0]/g[y][1]*(s.kind==="rel"?1:1e4),g[y][2]<12]);}
+  const monthly=s=>s.points.map(p=>[p[0],s.kind==="rel"?p[1]:p[1]/p[2]*1e4,false]);
+  const base=s=>(yearly(s).find(p=>p[0]==="2017"&&!p[2])||yearly(s).find(p=>!p[2])||yearly(s)[0])[1];
+  const vals=s=>{const b=base(s);return (per==="m"?monthly(s):yearly(s)).map(([x,v,p])=>[x,v/b*100,p]);};
+  const nice=x=>{const e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e;};
+  const endLab=s=>{const y=yearly(s),l=y[y.length-1];return l[2]&&s.through?mLab(s.through):l[0];};
+  function legend(){$("#"+P+"Leg").innerHTML=G.map((x,i)=>`<label class="${x.on&&usable(x)?"":"off"}"${usable(x)?"":` title="Yearly figures only"`}><input type="checkbox" data-i="${i}"${x.on?" checked":""}><i style="background:${x.col}"></i>${x.name}</label>`+
+      (x.opts.length>1?`<select data-i="${i}" aria-label="${x.name} topic">${x.opts.map(s=>`<option value="${s.key}"${s.key===x.sel?" selected":""}>${esc(short(s))}</option>`).join("")}</select>`:"")).join("");
+    document.querySelectorAll(`#${P}Leg input`).forEach(el=>el.onchange=()=>{const x=G[+el.dataset.i];if(!usable(x)){per="y";segOn();}else if(G.filter(y=>y.on&&usable(y)).length>1||!x.on)x.on=!x.on;else x.on=true;legend();draw();});
+    document.querySelectorAll(`#${P}Leg select`).forEach(el=>el.onchange=()=>{const x=G[+el.dataset.i];x.sel=el.value;x.on=true;legend();draw();});}
+  function tiles(){$("#"+P+"Tiles").innerHTML=G.map(x=>{const s=cur(x),y=yearly(s),a=y.find(p=>!p[2]),b=y[y.length-1];if(!a||a===b)return "";const ch=(b[1]/a[1]-1)*100;
+      return `<div class="ntile" style="border-left-color:${x.col}"><b>${ch>=0?"+":"−"}${Math.abs(ch).toFixed(0)}%</b><span>${x.name}${x.sel!=="all"&&x.opts.length>1&&x.sel!==x.opts[0].key?" · "+esc(short(s)):""}</span><span>${a[0]} to ${endLab(s)}</span></div>`;}).join("");}
+  function draw(){
+    const W=Math.max(300,box.clientWidth||640), H=W<560?220:260, L=34, R=14, T=16, B=22, pw=W-L-R, ph=H-T-B;
+    const D=G.filter(x=>x.on&&usable(x)).map(x=>({x,v:vals(cur(x))}));
+    if(!D.length){box.innerHTML="";return;}
+    const X=[...new Set(D.flatMap(d=>d.v.map(p=>p[0])))].sort(), xi=Object.fromEntries(X.map((x,i)=>[x,i]));
+    const px=i=>L+(X.length>1?i/(X.length-1)*pw:pw/2), top=Math.max(110,...D.flatMap(d=>d.v.map(p=>p[1])));
+    const st=nice(top/4), ym=Math.ceil(top*1.04/st)*st, py=v=>T+ph-v/ym*ph;
+    let g=`<text x="${L}" y="10" style="font-size:10.5px">2017 = 100</text>`;
+    for(let t=0;t<=ym+1e-9;t+=st) g+=`<line x1="${L}" x2="${W-R}" y1="${py(t)}" y2="${py(t)}" stroke="${t===100?"#B4BAC6":"#EEF0F3"}"${t===100?' stroke-dasharray="3 3"':""}/><text x="${L-6}" y="${py(t)+4}" text-anchor="end">${Math.round(t)}</text>`;
+    const yrs=[...new Set(X.map(x=>x.slice(0,4)))], step=Math.max(1,Math.ceil(yrs.length/Math.floor(pw/44)));
+    X.forEach((x,i)=>{const y=+x.slice(0,4);if((y-+yrs[0])%step===0&&(per==="y"||x.endsWith("-01")))g+=`<text x="${px(i)}" y="${H-5}" text-anchor="middle">${y}</text>`;});
+    D.forEach(({x,v})=>{g+=`<polyline fill="none" stroke="${x.col}" stroke-width="${per==="m"?1.6:2.2}" stroke-linejoin="round" stroke-linecap="round" points="${v.map(p=>px(xi[p[0]])+","+py(p[1])).join(" ")}"/>`;
+      const l=v[v.length-1];g+=`<circle cx="${px(xi[l[0]])}" cy="${py(l[1])}" r="3.2" fill="${l[2]?"#fff":x.col}" stroke="${x.col}" stroke-width="1.6"/>`;});
+    const cw=pw/Math.max(1,X.length-1);
+    X.forEach((x,i)=>g+=`<rect class="nhit" data-x="${x}" x="${px(i)-cw/2}" y="${T}" width="${cw}" height="${ph}" fill="transparent"/>`);
+    box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Line chart of attention to money laundering in news and searches, 2017 = 100">${g}</svg>`;
+    box.querySelectorAll(".nhit").forEach(el=>bindTip(el,()=>{const k=el.dataset.x;return (per==="m"?mLab(k):k)+": "+D.map(({x,v})=>{const p=v.find(q=>q[0]===k);return p?`${x.name} ${Math.round(p[1])}${p[2]?" (to "+endLab(cur(x))+")":""}`:null;}).filter(Boolean).join(" · ");}));
+    const latest=S.filter(s=>s.through).map(s=>s.through).sort().pop();
+    $("#"+P+"Note").innerHTML="Sources: "+G.map(x=>`${x.name}: ${x.src} (<a href="${x.csv}">CSV</a>)`).join(" · ")+` · <a href="data/news_trend_meta.json">search terms</a>.`+
+      (latest?` Latest month: ${mLab(latest)}; the last point covers the year so far.`:"")+(per==="m"&&G.some(x=>!usable(x))?" UK and US news is yearly, so it shows in the yearly view.":"")+
+      (P==="n"?` <a href="#" onclick="goTab('news');return false">More in News trends →</a>`:"");
+    tiles();}
+  function segOn(){document.querySelectorAll(`#${P}Per button`).forEach(b=>b.classList.toggle("on",b.dataset.v===per));}
+  if(monthlyOk) document.querySelectorAll(`#${P}Per button`).forEach(b=>b.onclick=()=>{per=b.dataset.v;segOn();legend();draw();});
+  legend(); draw();
+  let rt; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150);});
+  $("#tabs").addEventListener("click",()=>setTimeout(draw,0));
+}
+trendChart("n",false); trendChart("t",true);
+(function(){
+  const box=$("#hList");
+  if(!HEADS.length){box.innerHTML=`<li class="muted">Collecting. The first headlines arrive after the monthly news job runs.</li>`;$("#hMonth").style.display=$("#hTopic").style.display="none";return;}
+  const MO=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const T=Object.fromEntries((NEWS?NEWS.series:[]).filter(s=>s.group==="gdelt").map(s=>[s.key,[s.key==="all"?"General AML/CFT":s.label,s.colour]]));
+  const months=[...new Set(HEADS.map(h=>h.month))].sort().reverse();
+  $("#hMonth").innerHTML=months.map(m=>`<option value="${m}">${MO[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join("");
+  const fill=()=>{const m=$("#hMonth").value, ts=[...new Set(HEADS.filter(h=>h.month===m).map(h=>h.topic))], keep=$("#hTopic").value;
+    $("#hTopic").innerHTML=`<option value="">All topics</option>`+ts.map(t=>`<option value="${t}"${t===keep?" selected":""}>${esc((T[t]||[t])[0])}</option>`).join("");};
+  let all=false;
+  const show=()=>{const m=$("#hMonth").value,t=$("#hTopic").value, F=HEADS.filter(h=>h.month===m&&(!t||h.topic===t)), L=all?F:F.slice(0,10);
+    box.innerHTML=L.map(h=>{const [n,c]=T[h.topic]||[h.topic,"#B4BAC6"], ok=/^https?:\/\//.test(h.url);
+      return `<li><span class="tpill" style="border-left-color:${c}">${esc(n)}</span>${ok?`<a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(h.title)}</a>`:esc(h.title)}<div class="small">${esc(h.outlet)}${h.country?" · "+esc(h.country):""}${h.date?" · "+esc(h.date):""}</div></li>`;}).join("")||`<li class="muted">No headlines for this topic in that month.</li>`;
+    if(F.length>10)box.innerHTML+=`<li style="border-top:0;padding-top:4px"><button class="btn ghost" id="hMore">${all?"Show fewer":"Show all "+F.length}</button></li>`;
+    const mb=$("#hMore"); if(mb) mb.onclick=()=>{all=!all;show();};};
+  $("#hMonth").onchange=()=>{all=false;fill();show();}; $("#hTopic").onchange=()=>{all=false;show();}; fill(); show();
+})();
 const enf=new Set(DATA.flatMap(d=>d.enforcer_country.split("/")));
 const n1A=DATA.filter(d=>d.source_tier==="1A").length, n1Bel=DATA.filter(d=>/1B/.test(d.notes)).length, typed=DATA.filter(d=>d.amount!=="").length;
 $("#meta").innerHTML=`<div><b>${DATA.length}</b>enforcement actions${VIEW==="v1"?` (${DATA.filter(inScope).length} in scope)`:""}</div><div><b>${REG.length}</b>regulatory items</div><div><b>${EV.length}</b>geopolitical events</div><div><b>${Math.min(...yrs)}–${Math.max(...yrs)}</b>coverage</div><div><b>${enf.size}</b>enforcing jurisdictions</div><div><b>${n1A}/${DATA.length}</b>official-source rows</div><div><b>${DATA.filter(d=>fv(d,"scope_status")==="census"&&(VIEW!=="v1"||inScope(d))).length}</b>census rows (FCA, HKMA, MAS)</div><div><b>v${VERSION}</b>${VSTATUS?VSTATUS+" · ":"released "}${RELEASED}</div>`;

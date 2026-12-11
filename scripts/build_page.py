@@ -101,6 +101,47 @@ def main():
                "agreement": json.loads((V1 / "stats" / "agreement_summary.json").read_text()),
                "issues_open": sum(1 for i in issues if i.get("status", "open") == "open"), "issues_total": len(issues)}
 
+    # news and search trends (context only, never part of the actions data). Three sources, each optional:
+    #   GDELT global news 2017- (scripts/news_trend.py, monthly job), Guardian + NYT 2000- (scripts/news_longrun.py,
+    #   monthly job, needs keys), Google Trends 2004- (scripts/google_trends.py, CSV dropped in by hand each quarter)
+    import google_trends  # noqa: E402
+    nseries, nrun = [], []
+    if (DATA / "news_trend.csv").exists() and (DATA / "news_trend_meta.json").exists():
+        meta = json.loads((DATA / "news_trend_meta.json").read_text(encoding="utf-8"))
+        nrun.append(meta.get("last_run_utc", ""))
+        pts = {}
+        for r in rows("news_trend.csv"):
+            pts.setdefault(r["series"], []).append([r["month"], int(r["matching_articles"]), int(r["monitored_articles"])])
+        nseries += [{"key": s["key"], "label": s["label"], "colour": s["colour"], "group": "gdelt", "kind": "share", "res": "m",
+                     "points": sorted(pts.get(s["key"], []))} for s in meta["series"]]
+    if (DATA / "news_longrun.csv").exists():
+        lr, by = rows("news_longrun.csv"), {}
+        for r in lr:
+            by.setdefault(r["source"], {})[r["year"]] = r
+        last = max(int(r["year"]) for r in lr)
+        need = {str(y) for y in range(2000, last + 1)}
+        srcs = sorted(s for s, ys in by.items() if need <= set(ys))  # an outlet is used only if it covers every year
+        for s in sorted(set(by) - set(srcs)):
+            print(f"news_longrun: {s} left out (missing years; run the news job with 'full' ticked)")
+        if srcs:
+            lmeta = json.loads((DATA / "news_longrun_meta.json").read_text()) if (DATA / "news_longrun_meta.json").exists() else {}
+            nrun.append(lmeta.get("last_run_utc", ""))
+            names = {"guardian": "Guardian", "nyt": "NYT"}
+            pts = [[y, sum(int(by[s][y]["matching_articles"]) for s in srcs), sum(int(by[s][y]["all_articles"]) for s in srcs),
+                    min(int(by[s][y]["complete"]) for s in srcs)] for y in sorted(need)]
+            nseries.append({"key": "longrun", "label": "UK and US news (" + " + ".join(names.get(s, s) for s in srcs) + ")", "colour": "#7A6038",
+                            "group": "longrun", "kind": "share", "res": "y", "points": pts, "through": lmeta.get("through", "")})
+    gt = google_trends.build()
+    if gt:
+        tcol = ["#C08A2B", "#8C6BB1", "#5E8C6A", "#B5546A", "#4E7FA8"]
+        nseries += [{"key": f"gt{i}", "label": "Google searches: " + t["label"], "colour": tcol[i % len(tcol)], "group": "trends",
+                     "kind": "rel", "res": "m", "points": t["points"]} for i, t in enumerate(gt)]
+    for x in nseries:
+        if x["res"] == "m" and x["points"]:
+            x["through"] = x["points"][-1][0]
+    news = {"run": max([d for d in nrun if d], default=""), "series": [x for x in nseries if x["points"]]} if nseries else None
+    heads = rows("news_headlines.csv") if (DATA / "news_headlines.csv").exists() else []
+
     ver = rows("fcged_verification.csv")
     reg = rows("fcged_regwatch.csv")
     mp = json.loads((SITE / "map.json").read_text())
@@ -118,7 +159,7 @@ def main():
     j = lambda o: json.dumps(o, ensure_ascii=False)
     rep = {"__VERSION__": rel["version"], "__VSTATUS__": rel.get("status", ""), "__DATE__": rel["release_date"], "__DATA__": j(actions), "__REG__": j(reg),
            "__MAP__": json.dumps(mp, separators=(",", ":")), "__ISO__": json.dumps(iso), "__CTXD__": json.dumps(ctx, ensure_ascii=False, separators=(",", ":")),
-           "__EV__": j(events), "__FATF__": j(fatf), "__SCOPE__": j(scope), "__VER__": j(ver), "__PAPER__": extra, "__V1S__": j(v1s),
+           "__EV__": j(events), "__FATF__": j(fatf), "__SCOPE__": j(scope), "__VER__": j(ver), "__PAPER__": extra, "__V1S__": j(v1s), "__NEWS__": json.dumps(news, ensure_ascii=False, separators=(",", ":")), "__HEADS__": json.dumps(heads, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"),
            "__W__": str(mp["W"]), "__H__": str(mp["H"])}
     for k, v in rep.items():
         s = s.replace(k, v)

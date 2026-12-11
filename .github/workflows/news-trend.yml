@@ -1,0 +1,48 @@
+# On the 2nd of each month: refreshes the news lines (GDELT global news; Guardian + NYT long-run line if their keys
+# are saved as secrets), collects last month's AML/CFT headlines, and republishes the site. Context only: it never touches the actions table.
+# First time, and after adding a key: run it by hand from the Actions tab with "full" ticked (about 25 minutes).
+name: Monthly news trend
+on:
+  schedule:
+    - cron: "43 2 2 * *"   # 02:43 UTC on the 2nd = 10:43 Singapore time
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Rebuild all history (first run, after adding a key, or after changing a search term)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch news trend
+        continue-on-error: true
+        run: python scripts/news_trend.py ${{ inputs.full && '--full' || '' }}
+      - name: Fetch UK and US long-run line (skipped without keys)
+        continue-on-error: true
+        env:
+          GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
+          NYT_API_KEY: ${{ secrets.NYT_API_KEY }}
+        run: python scripts/news_longrun.py ${{ inputs.full && '--full' || '' }}
+      - name: Fetch last month's headlines
+        continue-on-error: true
+        run: python scripts/news_headlines.py
+      - name: Commit and rebuild
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "fcged-bot"
+          git config user.email "fcged-bot@users.noreply.github.com"
+          git add data/news_trend.csv data/news_trend_meta.json
+          git add data/news_longrun.csv data/news_longrun_meta.json data/news_headlines.csv 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "news trend: refresh $(date +%Y-%m-%d)"
+            git push
+            gh workflow run build-and-deploy.yml
+          fi

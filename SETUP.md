@@ -53,6 +53,17 @@ Corrections to facts (date, amount, subject, source link, typology, notes) are m
 
 While `release.json` has `"status": "preliminary"`, the release gate warns that a DOI would be minted for a preliminary version: delete that line once the author check of the 40-action sample is done. Then bump `version` and `release_date` in `release.json`, add a changelog line in `site/template.html`, sign off any new or changed rows, then Actions → "Publish release" → Run workflow. If the run fails, its summary lists every blocking item. Zenodo creates the new version DOI from the release.
 
+## News and search trends (News trends tab, and a summary under Start here > Coverage at a glance)
+
+Context only: none of it enters the actions table. Three lines, each optional:
+
+- **Global news (GDELT, 2017 on).** Free, no key. First time: Actions → "Monthly news trend" → Run workflow, tick **full**. Then it runs by itself on the 2nd of each month.
+- **UK and US news (Guardian + NYT, 2000 on).** Two free keys: open-platform.theguardian.com/access (developer key) and developer.nytimes.com (create an app, enable Article Search). Save them in Settings → Secrets and variables → Actions → New repository secret, named `GUARDIAN_API_KEY` and `NYT_API_KEY`. Then run "Monthly news trend" once with **full** ticked (about 25 minutes). Run it with **full** again whenever you add or change a key.
+- **Headlines of the month (News trends tab).** Free, no key. The same monthly job saves last month's most relevant English-language AML/CFT headlines worldwide (title, link, outlet, country, date; no article text). The first run also fills the two months before.
+- **Worldwide Google searches (2004 on).** By hand, in the quarterly session (2 minutes): trends.google.com → Explore → type "money laundering" and pick the one marked **Topic** → Worldwide, 2004 – present, All categories, Web Search (add up to 4 more topics if you like) → Interest over time → download. Put the file in `data/google_trends/` (replace the old one), commit, push. The site rebuilds by itself.
+
+The search terms are fixed and published with the data; changing one changes the whole line, so run with **full** afterwards and note it in the changelog.
+
 ## If something breaks
 
 Actions tab → the red run → open the failed step: the build names the row and the problem. The build refuses placeholders ("see source", "to confirm"), links outside `data/official_domains.txt`, non-official source tiers, partial dates without a "Date precision" note and other content errors; fix the row and commit again. A monitor line under "could not be reached" means that site blocked the robot that day; check that page by hand.
