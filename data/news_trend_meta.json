@@ -1,0 +1,51 @@
+{
+  "source": "GDELT Project, DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc), mode timelinevolraw",
+  "measure": "per_10k = matching articles / all articles GDELT monitored that month x 10,000",
+  "coverage": "Online news worldwide, all languages GDELT translates; complete calendar months only",
+  "caveat": "Media attention, not crime levels, and not FCGED enforcement data. One large story can create a spike.",
+  "last_run_utc": "2026-12-11",
+  "series": [
+    {
+      "key": "all",
+      "label": "All AML/CFT",
+      "query": "(\"money laundering\" OR \"terrorist financing\" OR \"terrorism financing\")",
+      "colour": "#16233B"
+    },
+    {
+      "key": "sanctions_evasion",
+      "label": "Sanctions evasion",
+      "query": "(\"sanctions evasion\" OR \"evading sanctions\" OR \"evade sanctions\" OR \"sanctions busting\")",
+      "colour": "#2a78d6"
+    },
+    {
+      "key": "kleptocracy_grand_corruption",
+      "label": "Kleptocracy & grand corruption",
+      "query": "\"money laundering\" (kleptocracy OR embezzlement OR bribery)",
+      "colour": "#eb6834"
+    },
+    {
+      "key": "transnational_organised_crime",
+      "label": "Transnational organised crime",
+      "query": "\"money laundering\" (cartel OR \"organized crime\" OR \"organised crime\" OR \"scam center\" OR \"scam centre\")",
+      "colour": "#e87ba4"
+    },
+    {
+      "key": "tax_secrecy_offshore",
+      "label": "Offshore tax & secrecy",
+      "query": "(\"tax evasion\" OR \"tax haven\" OR \"offshore account\")",
+      "colour": "#6250d6"
+    },
+    {
+      "key": "cyber_crypto_state",
+      "label": "Crypto & cyber",
+      "query": "\"money laundering\" (crypto OR cryptocurrency OR bitcoin OR ransomware)",
+      "colour": "#1baf7a"
+    },
+    {
+      "key": "terrorism_conflict",
+      "label": "Terrorist financing",
+      "query": "(\"terrorist financing\" OR \"terrorism financing\" OR \"financing of terrorism\")",
+      "colour": "#a23b72"
+    }
+  ]
+}

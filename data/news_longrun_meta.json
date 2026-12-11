@@ -1,0 +1,11 @@
+{
+  "label": "UK news (The Guardian)",
+  "query": "\"money laundering\"",
+  "sources": {
+    "guardian": "The Guardian Open Platform, Content API (content.guardianapis.com/search)"
+  },
+  "measure": "matching articles / all articles published that year x 10,000",
+  "caveat": "One UK outlet, not global coverage. Media attention, not crime levels; not FCGED data.",
+  "last_run_utc": "2026-12-11",
+  "through": "2026-11"
+}
