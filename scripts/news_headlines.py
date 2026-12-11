@@ -29,16 +29,17 @@ def fetch(query, start, end):
         "query": f"{query} sourcelang:english", "mode": "artlist", "format": "json", "maxrecords": 75, "sort": "hybridrel",
         "startdatetime": start.strftime("%Y%m%d000000"), "enddatetime": end.strftime("%Y%m%d235959")})
     req = urllib.request.Request(url, headers={"User-Agent": "FCGED news-headlines (github.com/zhixiongharry/fcged)"})
-    for attempt in range(4):
+    for attempt, wait in enumerate((20, 0)):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=45) as r:
                 body = r.read().decode("utf-8", "replace")
             if not body.lstrip().startswith("{"):
                 raise ValueError(body.strip()[:160])
             return json.loads(body).get("articles", []) or []
         except Exception as e:  # noqa: BLE001
-            print(f"  retry {attempt + 1} ({type(e).__name__}: {str(e)[:100]})")
-            time.sleep(PAUSE * (2 ** (attempt + 1)))
+            print(f"  try {attempt + 1} failed ({type(e).__name__}: {str(e)[:120]})", flush=True)
+            if wait:
+                time.sleep(wait)
     return None
 
 
@@ -66,15 +67,20 @@ def main():
         months.append((y, m))
         y, m = (y, m - 1) if m > 1 else (y - 1, 12)
     order = [s for s in SERIES if s[0] != "all"] + [s for s in SERIES if s[0] == "all"]  # specific topics claim a story first
-    new = {}
+    new, t0, calls, fails = {}, time.time(), 0, 0
     for y, m in months:
         start, end = month_bounds(y, m)
         key = f"{y}-{m:02d}"
         seen, picked, failed = set(), [], 0
         for tkey, _label, query, _ in order:
+            if time.time() - t0 > 12 * 60 or (calls >= 3 and fails == calls):
+                failed += 1  # time limit, or GDELT not answering at all
+                continue
             arts = fetch(query, start, end)
+            calls += 1
             time.sleep(PAUSE)
             if arts is None:
+                fails += 1
                 failed += 1
                 continue
             for a in arts[:15 if tkey != "all" else 40]:
@@ -86,7 +92,7 @@ def main():
                 picked.append({"month": key, "date": f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) == 8 else "", "topic": tkey,
                                "title": t[:240], "url": u, "outlet": a.get("domain", ""), "country": a.get("sourcecountry", "")})
         if failed == len(order):
-            print(f"news_headlines: {key} failed; previous headlines kept")
+            print(f"news_headlines: {key} failed; previous headlines kept", flush=True)
             continue
         # keep every topic represented, then fill with the general query, up to PER_MONTH
         by_topic = {}
@@ -96,7 +102,7 @@ def main():
         rest = [x for x in picked if x["topic"] == "all"] + [x for x in picked if x["topic"] != "all" and x not in out]
         out += rest[: max(0, PER_MONTH - len(out))]
         new[key] = sorted(out, key=lambda r: r["date"], reverse=True)
-        print(f"news_headlines: {key}: {len(new[key])} headlines")
+        print(f"news_headlines: {key}: {len(new[key])} headlines", flush=True)
     rows = [r for r in old if r["month"] not in new] + [r for v in new.values() for r in v]
     keep = sorted({r["month"] for r in rows}, reverse=True)[:KEEP_MONTHS]
     rows = sorted([r for r in rows if r["month"] in keep], key=lambda r: (r["month"], r["date"]), reverse=True)

@@ -24,6 +24,7 @@ META_PATH = ROOT / "data" / "news_trend_meta.json"
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 START_YEAR = 2017  # earliest month the GDELT DOC timeline covers
 PAUSE = 6  # seconds between calls; GDELT asks for no more than one request every 5 seconds
+DEADLINE = 20 * 60  # stop fetching after 20 minutes and keep what was fetched; the next run fills the rest
 
 # Fixed, published search terms. Changing one changes the whole series: run --full afterwards and note it in the changelog.
 # Channel names and colours match the "Actions by documented channel" chart.
@@ -40,17 +41,17 @@ FIELDS = ["month", "series", "matching_articles", "monitored_articles", "per_10k
 
 
 def call(query, start, end):
-    """One timelinevolraw call. Returns {YYYY-MM: [matching, monitored]} or None after 4 failed tries."""
+    """One timelinevolraw call. Returns {YYYY-MM: [matching, monitored]} or None after 3 failed tries."""
     url = API + "?" + urllib.parse.urlencode({
         "query": query, "mode": "timelinevolraw", "format": "json",
         "startdatetime": start.strftime("%Y%m%d000000"), "enddatetime": end.strftime("%Y%m%d235959")})
     req = urllib.request.Request(url, headers={"User-Agent": "FCGED news-trend (github.com/zhixiongharry/fcged)"})
-    for attempt in range(4):
+    for attempt, wait in enumerate((15, 45, 0)):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=45) as r:
                 body = r.read().decode("utf-8", "replace")
             if not body.lstrip().startswith("{"):
-                raise ValueError("not JSON: " + body.strip()[:160])  # GDELT answers bad queries with a 200 and a text message
+                raise ValueError("not JSON: " + body.strip()[:160])  # GDELT answers bad queries and rate limits with a 200 and a text message
             d = json.loads(body)
             out = {}
             for p in (d.get("timeline") or [{}])[0].get("data", []):
@@ -63,9 +64,9 @@ def call(query, start, end):
                 acc[1] += int(p.get("norm") or 0)
             return out
         except Exception as e:  # noqa: BLE001
-            wait = PAUSE * (2 ** attempt)
-            print(f"  retry {attempt + 1} in {wait}s ({type(e).__name__}: {str(e)[:120]})")
-            time.sleep(wait)
+            print(f"  try {attempt + 1} failed ({type(e).__name__}: {str(e)[:140]})", flush=True)
+            if wait:
+                time.sleep(wait)
     return None
 
 
@@ -92,33 +93,7 @@ def windows(full, today):
     return out
 
 
-def main():
-    full = "--full" in sys.argv or not CSV_PATH.exists()
-    today = datetime.now(timezone.utc).date()
-    old = {}
-    if CSV_PATH.exists():
-        with open(CSV_PATH, encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                old[(r["month"], r["series"])] = r
-    keep = {k for k, *_ in SERIES}
-    rows = {k: v for k, v in old.items() if k[1] in keep}
-    wins, got, failed = windows(full, today), 0, []
-    print(f"news_trend: {'full rebuild' if full else 'refresh'}, {len(wins)} window(s) x {len(SERIES)} series")
-    for key, name, query, _ in SERIES:
-        for ws, we in wins:
-            res = call(query, ws, we)
-            time.sleep(PAUSE)
-            if res is None:
-                failed.append(f"{key} {ws}..{we}")
-                continue
-            for m, (v, n) in res.items():
-                if n <= 0 or not (ws.strftime("%Y-%m") <= m <= we.strftime("%Y-%m")):
-                    continue
-                rows[(m, key)] = {"month": m, "series": key, "matching_articles": v, "monitored_articles": n,
-                                  "per_10k": round(v / n * 10000, 3)}
-                got += 1
-    if not rows:
-        sys.exit("news_trend: nothing fetched and no previous data; file not written")
+def save(rows):
     with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
@@ -131,7 +106,64 @@ def main():
         "last_run_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "series": [{"key": k, "label": n, "query": q, "colour": c} for k, n, q, c in SERIES],
     }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"news_trend: {got} month values fetched, {len(rows)} stored" + (f"; {len(failed)} window(s) failed, old values kept: {failed}" if failed else ""))
+
+
+def main():
+    full = "--full" in sys.argv or not CSV_PATH.exists()
+    today = datetime.now(timezone.utc).date()
+    old = {}
+    if CSV_PATH.exists():
+        with open(CSV_PATH, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                old[(r["month"], r["series"])] = r
+    keep = {k for k, *_ in SERIES}
+    rows = {k: v for k, v in old.items() if k[1] in keep}
+    wins, got, failed, t0 = windows(full, today), 0, [], time.time()
+    print(f"news_trend: {'full rebuild' if full else 'refresh'}, {len(SERIES)} series", flush=True)
+    for key, name, query, _ in SERIES:
+        if time.time() - t0 > DEADLINE:
+            failed.append(f"{key}: skipped, time limit reached")
+            continue
+        # one call for the whole period first; GDELT aggregates long spans itself. Year by year only if that fails.
+        attempts = [(wins[0][0], wins[-1][1])] if len(wins) > 1 else []
+        res_all, n = {}, 0
+        for ws, we in attempts or wins:
+            res = call(query, ws, we)
+            time.sleep(PAUSE)
+            if res:
+                res_all.update(res)
+                break
+        if not res_all and attempts:
+            misses = 0
+            for ws, we in wins:
+                if time.time() - t0 > DEADLINE or misses >= 2:
+                    break  # two years in a row failed too: GDELT is down, not just the long request
+                res = call(query, ws, we)
+                time.sleep(PAUSE)
+                if res:
+                    res_all.update(res)
+                    misses = 0
+                else:
+                    misses += 1
+        lo, hi = wins[0][0].strftime("%Y-%m"), wins[-1][1].strftime("%Y-%m")
+        for m, (v, nn) in res_all.items():
+            if nn > 0 and lo <= m <= hi:
+                rows[(m, key)] = {"month": m, "series": key, "matching_articles": v, "monitored_articles": nn,
+                                  "per_10k": round(v / nn * 10000, 3)}
+                n += 1
+        got += n
+        print(f"  {key}: {n} months", flush=True)
+        if not n:
+            failed.append(key)
+            if len(failed) >= 2 and got == 0:
+                print("news_trend: GDELT is not answering; stopping early. The next run will try again.", flush=True)
+                break
+        if rows:
+            save(rows)  # saved after every series, so a cancelled run keeps what it fetched
+    if not rows:
+        sys.exit("news_trend: nothing fetched and no previous data; file not written")
+    save(rows)
+    print(f"news_trend: {got} month values fetched, {len(rows)} stored" + (f"; not fetched (old values kept): {failed}" if failed else ""), flush=True)
 
 
 if __name__ == "__main__":

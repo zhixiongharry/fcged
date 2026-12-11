@@ -85,7 +85,7 @@ def main():
                 break
             got[str(y)] = {"year": str(y), "source": src, "matching_articles": m, "all_articles": a,
                            "complete": 1 if last_day.endswith("12-31") else 0}
-            print(f"  {src} {y}: {m} of {a}")
+            print(f"  {src} {y}: {m} of {a}", flush=True)
         if got is None:
             dropped.append(src)
             for k in [k for k in rows if k[1] == src and full]:

@@ -1,6 +1,6 @@
 # On the 2nd of each month: refreshes the news lines (GDELT global news; Guardian long-run line if its key
 # is saved as a secret), collects last month's AML/CFT headlines, and republishes the site. Context only: it never touches the actions table.
-# First time, and after adding a key: run it by hand from the Actions tab with "full" ticked (about 25 minutes).
+# First time, and after adding a key: run it by hand from the Actions tab with "full" ticked (usually 5 to 20 minutes).
 name: Monthly news trend
 on:
   schedule:
@@ -24,22 +24,26 @@ jobs:
         with: { python-version: "3.12" }
       - name: Fetch news trend
         continue-on-error: true
-        run: python scripts/news_trend.py ${{ inputs.full && '--full' || '' }}
+        timeout-minutes: 25
+        run: python -u scripts/news_trend.py ${{ inputs.full && '--full' || '' }}
       - name: Fetch UK long-run line (skipped without the key)
         continue-on-error: true
         env:
           GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
-        run: python scripts/news_longrun.py ${{ inputs.full && '--full' || '' }}
+        timeout-minutes: 15
+        run: python -u scripts/news_longrun.py ${{ inputs.full && '--full' || '' }}
       - name: Fetch last month's headlines
         continue-on-error: true
-        run: python scripts/news_headlines.py
+        timeout-minutes: 15
+        run: python -u scripts/news_headlines.py
       - name: Commit and rebuild
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           git config user.name "fcged-bot"
           git config user.email "fcged-bot@users.noreply.github.com"
-          git add data/news_trend.csv data/news_trend_meta.json
-          git add data/news_longrun.csv data/news_longrun_meta.json data/news_headlines.csv 2>/dev/null || true
+          for f in data/news_trend.csv data/news_trend_meta.json data/news_longrun.csv data/news_longrun_meta.json data/news_headlines.csv; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "news trend: refresh $(date +%Y-%m-%d)"
             git push
