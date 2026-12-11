@@ -53,18 +53,28 @@ Corrections to facts (date, amount, subject, source link, typology, notes) are m
 
 While `release.json` has `"status": "preliminary"`, the release gate warns that a DOI would be minted for a preliminary version: delete that line once the author check of the 40-action sample is done. Then bump `version` and `release_date` in `release.json`, add a changelog line in `site/template.html`, sign off any new or changed rows, then Actions → "Publish release" → Run workflow. If the run fails, its summary lists every blocking item. Zenodo creates the new version DOI from the release.
 
-## News and search trends (News trends tab, and a summary under Start here > Coverage at a glance)
+## News trends (News trends tab, and a summary under Start here > Coverage at a glance)
 
-Context only: none of it enters the actions table. Three lines, each optional:
+Context only: none of it enters the actions table. Each part is optional:
 
 - **Global news (GDELT, 2017 on).** Free, no key. First time: Actions → "Monthly news trend" → Run workflow, tick **full**. Then it runs by itself on the 2nd of each month.
 - **UK news (The Guardian, 2000 on).** One free key from open-platform.theguardian.com/access (developer key). Save it in Settings → Secrets and variables → Actions → New repository secret, named `GUARDIAN_API_KEY`. Then run "Monthly news trend" once with **full** ticked (about 10 minutes). Run it with **full** again whenever you change the key. (The New York Times closed its developer APIs to new sign-ups in December 2026, so it is not used.)
 - **Headlines of the month (News trends tab).** Free, no key. The same monthly job saves last month's most relevant English-language AML/CFT headlines worldwide (title, link, outlet, country, date; no article text). The first run also fills the two months before.
-- **Worldwide Google searches (2004 on).** By hand, in the quarterly session (2 minutes): trends.google.com → Explore → type "money laundering" and pick the one marked **Topic** → Worldwide, 2004 – present, All categories, Web Search (add up to 4 more topics if you like) → Interest over time → download. Put the file in `data/google_trends/` (replace the old one), commit, push. The site rebuilds by itself.
 
 - **Reported suspicious activity (News trends tab).** Official yearly totals of suspicious transaction reports from Singapore (STRO), Hong Kong (JFIU) and the UK (UKFIU), in `data/fiu_reports.csv`, one row per year with its source link. Once a year, when each unit publishes its new figure, add a row (year, unit, reports, period, status `official`, source title, link), commit and push. Rows marked `to_confirm` came from a report citing the official document: check them against the original and change the status to `official`.
 
 The search terms are fixed and published with the data; changing one changes the whole line, so run with **full** afterwards and note it in the changelog.
+
+## Google Dataset Search (one time, about 10 minutes)
+
+Every build adds schema.org Dataset markup, a description and a sitemap to the explorer page, so Google can list FCGED in Dataset Search (datasetsearch.research.google.com). Counts, dates, version and DOI update by themselves.
+
+1. **Check the markup.** Open search.google.com/test/rich-results, paste `https://zhixiongharry.github.io/fcged/` and run it. It should find one "Dataset" item with no critical errors (warnings about `contactType` can be ignored).
+2. **Tell Google the site exists.** Open search.google.com/search-console → Add property → **URL prefix** → `https://zhixiongharry.github.io/fcged/`. Choose the **HTML tag** method and copy only the code inside `content="..."`. Add it to `release.json` as `"google_site_verification": "PASTE-CODE"`, commit and push, wait for the site to rebuild, then click Verify.
+3. **Submit the sitemap.** In Search Console → Sitemaps, enter `sitemap.xml` and submit. Then URL Inspection → paste the site address → Request indexing.
+4. **Optional, recommended:** create a free ORCID iD at orcid.org and add it to `release.json` as `"orcid": "0000-0000-0000-0000"`. Google and academics use it to link the dataset to you.
+
+Listing can take days to weeks. When the DOI exists, put it in `release.json` as before: the markup then adds it automatically.
 
 ## If something breaks
 

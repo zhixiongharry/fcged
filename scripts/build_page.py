@@ -3,7 +3,7 @@
 The CSVs are the source of truth. Edit a row, push, and the GitHub Action rebuilds and redeploys the page.
 Run locally:  python scripts/build_page.py
 """
-import csv, json, re, sys
+import csv, html, json, re, sys
 from datetime import date
 from pathlib import Path
 
@@ -33,6 +33,68 @@ def rows(name):
 def dt(s):
     p = s.split("-")
     return date(int(p[0]), int(p[1]) if len(p) > 1 else 1, int(p[2]) if len(p) > 2 else 1)
+
+
+SITE_URL = "https://zhixiongharry.github.io/fcged/"
+REPO_RAW = "https://raw.githubusercontent.com/zhixiongharry/fcged/main/"
+
+
+def dataset_jsonld(rel, actions, census, events, reg, ctx):
+    """schema.org Dataset markup so Google Dataset Search can index FCGED. Rebuilt on every build, so counts stay current.
+    Rules: developers.google.com/search/docs/appearance/structured-data/dataset"""
+    years = sorted(a["action_date"][:4] for a in actions if a.get("action_date"))
+    by = {}
+    for a in census:
+        by[a["enforcer_agency"]] = by.get(a["enforcer_agency"], 0) + 1
+    desc = (f"The Financial Crime & Geopolitics Enforcement Database (FCGED) is an open, action-level dataset of "
+            f"anti-money laundering, sanctions, tax-evasion and financial-crime enforcement actions ({len(actions)} actions, "
+            f"{years[0]}-{years[-1]}). Every action is sourced to an official regulator or court document and coded in three layers: "
+            f"what the authority established, the underlying crime and failed controls, and the cross-border channel the source "
+            f"documents (for example sanctions evasion, kleptocracy, offshore tax secrecy, transnational organised crime or "
+            f"crypto-enabled laundering). Census coverage of every qualifying published action for the UK Financial Conduct "
+            f"Authority ({by.get('FCA', 0)}), the Hong Kong Monetary Authority ({by.get('HKMA', 0)}) and the Monetary Authority of "
+            f"Singapore ({by.get('MAS', 0)}); other rows are selected cases. Linked tables: {len(events)} dated geopolitical events "
+            f"(sanctions, export controls, FATF listings), {len(reg)} regulatory changes, country context for {len(ctx)} countries "
+            f"(inequality, governance, FATF status), and official yearly suspicious transaction report totals for Singapore, "
+            f"Hong Kong and the UK. Coding is AI-assisted under a written codebook and checked by blind double coding"
+            + (" (validation in progress)." if "validation" in rel.get("status", "") else "."))
+    csv = lambda name, file, url, what: {"@type": "DataDownload", "name": name, "description": what, "encodingFormat": "text/csv", "contentUrl": url}
+    d = {
+        "@context": "https://schema.org/", "@type": "Dataset",
+        "name": "Financial Crime & Geopolitics Enforcement Database (FCGED)", "alternateName": "FCGED",
+        "description": desc, "url": SITE_URL, "version": rel["version"],
+        "datePublished": rel["release_date"], "dateModified": date.today().isoformat(),
+        "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {"@type": "Person", "name": "Zhi Xiong Harry Teo", "givenName": "Zhi Xiong Harry", "familyName": "Teo",
+                    "url": "https://sites.google.com/view/teozhixiongharry"},
+        "keywords": ["anti-money laundering", "AML", "counter-terrorist financing", "CFT", "sanctions", "sanctions evasion",
+                     "financial crime", "enforcement actions", "regulatory enforcement", "geopolitics", "kleptocracy",
+                     "tax evasion", "suspicious transaction reports", "FATF", "Singapore", "Hong Kong", "United Kingdom"],
+        "temporalCoverage": f"{years[0]}/{years[-1]}",
+        "spatialCoverage": {"@type": "Place", "name": "Worldwide; census coverage for the United Kingdom, Hong Kong and Singapore"},
+        "variableMeasured": ["enforcement action date", "enforcing authority", "subject", "action type", "amount (2024 US dollars)",
+                             "what the authority established", "control failure areas", "cross-border channel", "evidence grade",
+                             "counterpart jurisdictions", "geopolitical event links"],
+        "measurementTechnique": "Manual collection from official enforcement notices, coded under a written codebook; blind double coding for validation",
+        "distribution": [
+            csv("Enforcement actions", "fcged_actions.csv", SITE_URL + "data/fcged_actions.csv", "One row per enforcement action with its official source"),
+            csv("Enforcement actions, v1.0 coding", "fcged_actions_v1.csv", REPO_RAW + "data/v1.0-proposed/fcged_actions_v1.csv", "Three-layer v1.0 coding of every action"),
+            csv("Geopolitical events", "fcged_geoevents.csv", SITE_URL + "data/fcged_geoevents.csv", "Dated sanctions, export-control and FATF listing events"),
+            csv("Regulatory Watch", "fcged_regwatch.csv", SITE_URL + "data/fcged_regwatch.csv", "Regulatory and standard-setting changes"),
+            csv("Country context", "fcged_country_context.csv", SITE_URL + "data/fcged_country_context.csv", "Inequality, governance and FATF status by country"),
+            csv("Suspicious transaction reports", "fiu_reports.csv", SITE_URL + "data/fiu_reports.csv", "Official yearly STR/SAR totals for Singapore, Hong Kong and the UK"),
+        ],
+        "sameAs": "https://github.com/zhixiongharry/fcged",
+    }
+    if rel.get("orcid"):
+        d["creator"]["sameAs"] = "https://orcid.org/" + rel["orcid"].split("orcid.org/")[-1]
+    if rel.get("doi"):
+        d["identifier"] = "https://doi.org/" + rel["doi"]
+        d["includedInDataCatalog"] = {"@type": "DataCatalog", "name": "Zenodo", "url": "https://zenodo.org"}
+    if rel.get("paper_url"):
+        d["citation"] = rel["paper_url"]
+    assert 50 <= len(desc) <= 5000, "Dataset description must be 50-5000 characters"
+    return d
 
 
 def main():
@@ -101,10 +163,9 @@ def main():
                "agreement": json.loads((V1 / "stats" / "agreement_summary.json").read_text()),
                "issues_open": sum(1 for i in issues if i.get("status", "open") == "open"), "issues_total": len(issues)}
 
-    # news and search trends (context only, never part of the actions data). Three sources, each optional:
+    # news trends (context only, never part of the actions data). Two sources, each optional:
     #   GDELT global news 2017- (scripts/news_trend.py, monthly job), Guardian 2000- (scripts/news_longrun.py,
-    #   monthly job, needs keys), Google Trends 2004- (scripts/google_trends.py, CSV dropped in by hand each quarter)
-    import google_trends  # noqa: E402
+    #   monthly job, needs a key)
     nseries, nrun = [], []
     if (DATA / "news_trend.csv").exists() and (DATA / "news_trend_meta.json").exists():
         meta = json.loads((DATA / "news_trend_meta.json").read_text(encoding="utf-8"))
@@ -131,11 +192,6 @@ def main():
                     min(int(by[s][y]["complete"]) for s in srcs)] for y in sorted(need)]
             nseries.append({"key": "longrun", "label": "UK news (" + " + ".join(names.get(s, s) for s in srcs) + ")", "colour": "#7A6038",
                             "group": "longrun", "kind": "share", "res": "y", "points": pts, "through": lmeta.get("through", "")})
-    gt = google_trends.build()
-    if gt:
-        tcol = ["#C08A2B", "#8C6BB1", "#5E8C6A", "#B5546A", "#4E7FA8"]
-        nseries += [{"key": f"gt{i}", "label": "Google searches: " + t["label"], "colour": tcol[i % len(tcol)], "group": "trends",
-                     "kind": "rel", "res": "m", "points": t["points"]} for i, t in enumerate(gt)]
     for x in nseries:
         if x["res"] == "m" and x["points"]:
             x["through"] = x["points"][-1][0]
@@ -162,6 +218,14 @@ def main():
            "__MAP__": json.dumps(mp, separators=(",", ":")), "__ISO__": json.dumps(iso), "__CTXD__": json.dumps(ctx, ensure_ascii=False, separators=(",", ":")),
            "__EV__": j(events), "__FATF__": j(fatf), "__SCOPE__": j(scope), "__VER__": j(ver), "__PAPER__": extra, "__V1S__": j(v1s), "__NEWS__": json.dumps(news, ensure_ascii=False, separators=(",", ":")), "__FIU__": json.dumps(fiu, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "__HEADS__": json.dumps(heads, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"),
            "__W__": str(mp["W"]), "__H__": str(mp["H"])}
+    ld = dataset_jsonld(rel, actions, census, events, reg, ctx)
+    head = (f'<meta name="description" content="{html.escape(ld["description"][:300].rsplit(" ", 1)[0])}…">\n'
+            f'<link rel="canonical" href="{SITE_URL}">\n'
+            + (f'<meta name="google-site-verification" content="{rel["google_site_verification"]}">\n' if rel.get("google_site_verification") else "")
+            + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/") + "</script>")
+    rep["__HEADMETA__"] = head
+    (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      f'<url><loc>{SITE_URL}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n</urlset>\n', encoding="utf-8")
     for k, v in rep.items():
         s = s.replace(k, v)
     left = re.findall(r"__[A-Z]+__", s)

@@ -35,6 +35,7 @@ jobs:
           cp data/*.csv data/*.json _site/data/
           cp review/signoff.csv _site/data/ 2>/dev/null || true
           cp CITATION.cff _site/
+          cp site/sitemap.xml _site/   # for Google Search Console
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
   deploy:

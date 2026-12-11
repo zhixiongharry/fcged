@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Financial Crime & Geopolitics Enforcement Database (FCGED)</title>
+__HEADMETA__
 <style>
   :root{--paper:#F4F5F7;--panel:#fff;--ink:#0E1726;--ink2:#3B4760;--ink3:#6B7489;--hair:#E2E5EA;--brass:#9A7B4F;--brassDeep:#7A6038;--navy:#16233B;
     --sanctions:#2a78d6;--klepto:#eb6834;--cyber:#1baf7a;--tbml:#eda100;--conflict:#e87ba4;--capital:#008300;--tax:#6250d6}
@@ -170,7 +171,7 @@
       <div class="card"><h3>Actions by year</h3><div class="muted">Year the action was announced</div><div id="cYear" style="margin-top:12px"></div></div>
     </div>
     <div class="card" id="newsCard">
-      <h3 style="margin:0 0 2px">AML/CFT in the news and in searches</h3>
+      <h3 style="margin:0 0 2px">AML/CFT in the news</h3>
       <div class="muted">How much attention money laundering gets each year. Every line is set to 100 in 2017 so they can be compared. Attention, not crime levels.</div>
       <div class="ntiles" id="nTiles"></div>
       <div class="nleg" id="nLeg"></div>
@@ -261,7 +262,7 @@
   <section id="news" class="hidden">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-start">
-        <div><h3 style="margin:0 0 2px">AML/CFT in the news and in searches</h3><div class="muted">How much attention money laundering gets. Every line is set to 100 in 2017 so they can be compared. Attention, not crime levels. Updated every month.</div></div>
+        <div><h3 style="margin:0 0 2px">AML/CFT in the news</h3><div class="muted">How much attention money laundering gets. Every line is set to 100 in 2017 so they can be compared. Attention, not crime levels. Updated every month.</div></div>
         <div class="seg" id="tPer"><button data-v="y" class="on">By year</button><button data-v="m">By month</button></div>
       </div>
       <div class="ntiles" id="tTiles"></div>
@@ -668,12 +669,12 @@ const HEADS=__HEADS__;
 function trendChart(P,monthlyOk){
   const box=$("#"+P+"Chart"), S=NEWS?NEWS.series.filter(s=>s.points.length):[];
   if(!S.length){$("#"+P+"Leg").innerHTML=$("#"+P+"Tiles").innerHTML="";box.innerHTML=`<div class="muted" style="padding:14px 0">Collecting. The monthly news job fills this chart on its first run.</div>`;return;}
-  const G=[["gdelt","Global news","#16233B","GDELT, 2017 on","data/news_trend.csv"],["longrun","UK news","#9A7B4F","The Guardian, 2000 on","data/news_longrun.csv"],["trends","Google searches","#2a78d6","Google Trends, worldwide, 2004 on","data/google_trends.csv"]]
+  const G=[["gdelt","Global news","#16233B","GDELT, 2017 on","data/news_trend.csv"],["longrun","UK news","#9A7B4F","The Guardian, 2000 on","data/news_longrun.csv"]]
     .map(([g,name,col,src,csv])=>({g,name,col,src,csv,opts:S.filter(s=>s.group===g)})).filter(x=>x.opts.length);
   G.forEach(x=>{x.sel=(x.opts.find(s=>s.key==="all")||x.opts[0]).key;x.on=true;});
   let per="y";
   const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], mLab=m=>MO[+m.slice(5)-1]+" "+m.slice(0,4);
-  const cur=x=>x.opts.find(s=>s.key===x.sel), short=s=>s.label.replace(/^Google searches: /,"").replace(/^UK news.*/,"Money laundering");
+  const cur=x=>x.opts.find(s=>s.key===x.sel), short=s=>s.label.replace(/^UK news.*/,"Money laundering");
   const usable=x=>!(per==="m"&&cur(x).res==="y");
   function yearly(s){if(s.res==="y")return s.points.map(([y,v,n,c])=>[y,v/n*1e4,!c]);
     const g={};s.points.forEach(p=>{const y=p[0].slice(0,4),a=g[y]||(g[y]=[0,0,0]);a[0]+=p[1];a[1]+=s.kind==="rel"?1:p[2];a[2]++;});
@@ -704,7 +705,7 @@ function trendChart(P,monthlyOk){
       const l=v[v.length-1];g+=`<circle cx="${px(xi[l[0]])}" cy="${py(l[1])}" r="3.2" fill="${l[2]?"#fff":x.col}" stroke="${x.col}" stroke-width="1.6"/>`;});
     const cw=pw/Math.max(1,X.length-1);
     X.forEach((x,i)=>g+=`<rect class="nhit" data-x="${x}" x="${px(i)-cw/2}" y="${T}" width="${cw}" height="${ph}" fill="transparent"/>`);
-    box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Line chart of attention to money laundering in news and searches, 2017 = 100">${g}</svg>`;
+    box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Line chart of news attention to money laundering, 2017 = 100">${g}</svg>`;
     box.querySelectorAll(".nhit").forEach(el=>bindTip(el,()=>{const k=el.dataset.x;return (per==="m"?mLab(k):k)+": "+D.map(({x,v})=>{const p=v.find(q=>q[0]===k);return p?`${x.name} ${Math.round(p[1])}${p[2]?" (to "+endLab(cur(x))+")":""}`:null;}).filter(Boolean).join(" · ");}));
     const latest=S.filter(s=>s.through).map(s=>s.through).sort().pop();
     $("#"+P+"Note").innerHTML="Sources: "+G.map(x=>`${x.name}: ${x.src} (<a href="${x.csv}">CSV</a>)`).join(" · ")+` · <a href="data/news_trend_meta.json">search terms</a>.`+
