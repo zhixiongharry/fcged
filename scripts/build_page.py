@@ -102,7 +102,7 @@ def main():
                "issues_open": sum(1 for i in issues if i.get("status", "open") == "open"), "issues_total": len(issues)}
 
     # news and search trends (context only, never part of the actions data). Three sources, each optional:
-    #   GDELT global news 2017- (scripts/news_trend.py, monthly job), Guardian + NYT 2000- (scripts/news_longrun.py,
+    #   GDELT global news 2017- (scripts/news_trend.py, monthly job), Guardian 2000- (scripts/news_longrun.py,
     #   monthly job, needs keys), Google Trends 2004- (scripts/google_trends.py, CSV dropped in by hand each quarter)
     import google_trends  # noqa: E402
     nseries, nrun = [], []
@@ -120,16 +120,16 @@ def main():
             by.setdefault(r["source"], {})[r["year"]] = r
         last = max(int(r["year"]) for r in lr)
         need = {str(y) for y in range(2000, last + 1)}
-        srcs = sorted(s for s, ys in by.items() if need <= set(ys))  # an outlet is used only if it covers every year
+        srcs = sorted(s for s, ys in by.items() if need <= set(ys) and s == "guardian")  # an outlet is used only if it covers every year
         for s in sorted(set(by) - set(srcs)):
-            print(f"news_longrun: {s} left out (missing years; run the news job with 'full' ticked)")
+            print(f"news_longrun: {s} left out (not a current source, or missing years: run the news job with 'full' ticked)")
         if srcs:
             lmeta = json.loads((DATA / "news_longrun_meta.json").read_text()) if (DATA / "news_longrun_meta.json").exists() else {}
             nrun.append(lmeta.get("last_run_utc", ""))
-            names = {"guardian": "Guardian", "nyt": "NYT"}
+            names = {"guardian": "The Guardian"}
             pts = [[y, sum(int(by[s][y]["matching_articles"]) for s in srcs), sum(int(by[s][y]["all_articles"]) for s in srcs),
                     min(int(by[s][y]["complete"]) for s in srcs)] for y in sorted(need)]
-            nseries.append({"key": "longrun", "label": "UK and US news (" + " + ".join(names.get(s, s) for s in srcs) + ")", "colour": "#7A6038",
+            nseries.append({"key": "longrun", "label": "UK news (" + " + ".join(names.get(s, s) for s in srcs) + ")", "colour": "#7A6038",
                             "group": "longrun", "kind": "share", "res": "y", "points": pts, "through": lmeta.get("through", "")})
     gt = google_trends.build()
     if gt:
@@ -141,6 +141,7 @@ def main():
             x["through"] = x["points"][-1][0]
     news = {"run": max([d for d in nrun if d], default=""), "series": [x for x in nseries if x["points"]]} if nseries else None
     heads = rows("news_headlines.csv") if (DATA / "news_headlines.csv").exists() else []
+    fiu = [dict(r, reports=int(r["reports"]), year=int(r["year"])) for r in rows("fiu_reports.csv")] if (DATA / "fiu_reports.csv").exists() else []  # official STR/SAR totals, updated by hand once a year
 
     ver = rows("fcged_verification.csv")
     reg = rows("fcged_regwatch.csv")
@@ -159,7 +160,7 @@ def main():
     j = lambda o: json.dumps(o, ensure_ascii=False)
     rep = {"__VERSION__": rel["version"], "__VSTATUS__": rel.get("status", ""), "__DATE__": rel["release_date"], "__DATA__": j(actions), "__REG__": j(reg),
            "__MAP__": json.dumps(mp, separators=(",", ":")), "__ISO__": json.dumps(iso), "__CTXD__": json.dumps(ctx, ensure_ascii=False, separators=(",", ":")),
-           "__EV__": j(events), "__FATF__": j(fatf), "__SCOPE__": j(scope), "__VER__": j(ver), "__PAPER__": extra, "__V1S__": j(v1s), "__NEWS__": json.dumps(news, ensure_ascii=False, separators=(",", ":")), "__HEADS__": json.dumps(heads, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"),
+           "__EV__": j(events), "__FATF__": j(fatf), "__SCOPE__": j(scope), "__VER__": j(ver), "__PAPER__": extra, "__V1S__": j(v1s), "__NEWS__": json.dumps(news, ensure_ascii=False, separators=(",", ":")), "__FIU__": json.dumps(fiu, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), "__HEADS__": json.dumps(heads, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"),
            "__W__": str(mp["W"]), "__H__": str(mp["H"])}
     for k, v in rep.items():
         s = s.replace(k, v)

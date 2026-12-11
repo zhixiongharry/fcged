@@ -1,5 +1,5 @@
-# On the 2nd of each month: refreshes the news lines (GDELT global news; Guardian + NYT long-run line if their keys
-# are saved as secrets), collects last month's AML/CFT headlines, and republishes the site. Context only: it never touches the actions table.
+# On the 2nd of each month: refreshes the news lines (GDELT global news; Guardian long-run line if its key
+# is saved as a secret), collects last month's AML/CFT headlines, and republishes the site. Context only: it never touches the actions table.
 # First time, and after adding a key: run it by hand from the Actions tab with "full" ticked (about 25 minutes).
 name: Monthly news trend
 on:
@@ -25,11 +25,10 @@ jobs:
       - name: Fetch news trend
         continue-on-error: true
         run: python scripts/news_trend.py ${{ inputs.full && '--full' || '' }}
-      - name: Fetch UK and US long-run line (skipped without keys)
+      - name: Fetch UK long-run line (skipped without the key)
         continue-on-error: true
         env:
           GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
-          NYT_API_KEY: ${{ secrets.NYT_API_KEY }}
         run: python scripts/news_longrun.py ${{ inputs.full && '--full' || '' }}
       - name: Fetch last month's headlines
         continue-on-error: true

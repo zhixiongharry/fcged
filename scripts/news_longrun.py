@@ -1,20 +1,17 @@
-"""Long-run news line, 2000 onwards: share of Guardian and New York Times articles that mention "money laundering", per year.
+"""Long-run news line, 2000 onwards: share of Guardian articles that mention "money laundering", per year.
 
-Why: GDELT (scripts/news_trend.py) is global but only starts in 2017. These two archives reach back to 2000, so the
-chart can show the longer arc. They are two outlets (UK and US), not the whole world, and the chart says so.
+Why: GDELT (scripts/news_trend.py) is global but only starts in 2017. The Guardian's archive reaches back to 1999,
+so the chart can show the longer arc. It is one UK outlet, not the whole world, and the chart says so.
 From 2017 both lines run side by side, which shows whether they move together.
+(The New York Times was planned as a second outlet, but it closed its developer APIs to new sign-ups in December 2026.)
 
-    share per year = (Guardian matches + NYT matches) / (all Guardian articles + all NYT articles) x 10,000
+    share per year = Guardian articles mentioning the phrase / all Guardian articles that year x 10,000
 
-A source is used only if it returns every year; otherwise it is left out entirely, so the mix of outlets never
-changes from one year to the next. CONTEXT, not FCGED data.
-
-Needs two free keys, stored as GitHub secrets (Settings > Secrets and variables > Actions):
+CONTEXT, not FCGED data. Needs one free key, stored as a GitHub secret (Settings > Secrets and variables > Actions):
     GUARDIAN_API_KEY   from open-platform.theguardian.com/access
-    NYT_API_KEY        from developer.nytimes.com (enable the Article Search API)
-With neither key the script does nothing; with one key the line uses that outlet only.
+Without the key the script does nothing.
 
-Run locally:  GUARDIAN_API_KEY=... NYT_API_KEY=... python scripts/news_longrun.py [--full]
+Run locally:  GUARDIAN_API_KEY=... python scripts/news_longrun.py [--full]
 Default refreshes the last two years; --full (or no existing file) rebuilds 2000 onwards.
 """
 import csv, json, os, sys, time, urllib.parse, urllib.request
@@ -59,22 +56,10 @@ def guardian(key, year, last_day, query):
         return None
 
 
-def nyt(key, year, last_day, query):
-    p = {"begin_date": f"{year}0101", "end_date": last_day.replace("-", ""), "api-key": key}
-    if query:
-        p["q"] = query
-    d = get_json("https://api.nytimes.com/svc/search/v2/articlesearch.json?" + urllib.parse.urlencode(p), 13)  # NYT allows 10 calls a minute; stay well under
-    try:
-        r = d["response"]
-        return int((r.get("meta") or r.get("metadata") or {})["hits"])
-    except (TypeError, KeyError, ValueError):
-        return None
-
-
 def main():
-    keys = {"guardian": os.environ.get("GUARDIAN_API_KEY", "").strip(), "nyt": os.environ.get("NYT_API_KEY", "").strip()}
+    keys = {"guardian": os.environ.get("GUARDIAN_API_KEY", "").strip()}
     if not any(keys.values()):
-        print("news_longrun: no GUARDIAN_API_KEY or NYT_API_KEY set; nothing to do")
+        print("news_longrun: no GUARDIAN_API_KEY set; nothing to do")
         return
     now = datetime.now(timezone.utc).date()
     last_full_month_end = datetime.fromordinal(now.replace(day=1).toordinal() - 1).date()
@@ -85,8 +70,8 @@ def main():
         with open(CSV_PATH, encoding="utf-8") as f:
             old = {(r["year"], r["source"]): r for r in csv.DictReader(f)}
     years = range(START_YEAR if full else end_year - 1, end_year + 1)
-    fetch = {"guardian": guardian, "nyt": nyt}
-    rows, used, dropped = dict(old), [], []
+    fetch = {"guardian": guardian}
+    rows, used, dropped = {k: v for k, v in old.items() if k[1] in fetch}, [], []
     for src, fn in fetch.items():
         if not keys[src]:
             continue
@@ -115,12 +100,11 @@ def main():
         w.writeheader()
         w.writerows(sorted(rows.values(), key=lambda r: (r["source"], r["year"])))
     META_PATH.write_text(json.dumps({
-        "label": "UK and US news (Guardian + NYT)",
+        "label": "UK news (The Guardian)",
         "query": PHRASE,
-        "sources": {"guardian": "The Guardian Open Platform, Content API (content.guardianapis.com/search)",
-                    "nyt": "The New York Times Article Search API (api.nytimes.com/svc/search/v2/articlesearch.json)"},
-        "measure": "matching articles / all articles published that year x 10,000, both outlets pooled",
-        "caveat": "Two English-language outlets, not global coverage. Media attention, not crime levels; not FCGED data.",
+        "sources": {"guardian": "The Guardian Open Platform, Content API (content.guardianapis.com/search)"},
+        "measure": "matching articles / all articles published that year x 10,000",
+        "caveat": "One UK outlet, not global coverage. Media attention, not crime levels; not FCGED data.",
         "last_run_utc": now.isoformat(),
         "through": last_full_month_end.isoformat()[:7],
     }, indent=2) + "\n", encoding="utf-8")
