@@ -1,0 +1,53 @@
+# Every Monday: reads the MAS, HKMA and FCA enforcement pages, adds new AML/CFT actions against firms
+# (facts read from the official release and checked against it), and republishes the site.
+# Rows it cannot read with certainty are listed in a GitHub issue instead. It never changes existing rows.
+# "Run workflow" with preview ticked shows what it would add, without changing anything.
+name: Auto-capture new actions
+on:
+  schedule:
+    - cron: "47 2 * * 1"   # 02:47 UTC every Monday = 10:47 Singapore time
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: "Preview only (change nothing, post the result as an issue)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: data-write
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Read official pages
+        env:
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview }}
+        run: |
+          if [ "$PREVIEW" = "true" ]; then python scripts/autocapture.py --preview; else python scripts/autocapture.py; fi
+          python scripts/validate.py
+      - name: Save and republish
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.preview) }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "fcged-bot"
+          git config user.email "fcged-bot@users.noreply.github.com"
+          git add data/fcged_actions.csv state/autocapture.json
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "auto-capture: new actions $(date -u +%Y-%m-%d) [skip ci]"
+          git push
+          gh workflow run build-and-deploy.yml
+          gh workflow run capture-evidence.yml
+      - name: Report as an issue
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ -s autocapture_report.md ]; then
+            gh issue create --title "Auto-capture $(date -u +%Y-%m-%d)" --body-file autocapture_report.md
+          fi

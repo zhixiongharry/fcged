@@ -12,7 +12,8 @@ An action-level dataset of AML, sanctions, tax-evasion and financial-crime enfor
 | Check FCA, HKMA, MAS, CBUAE, AUSTRAC, OFAC and FATF pages for new items | 1st of each month | Yes, opens a GitHub issue to review |
 | Refresh World Bank Gini and governance scores | Quarterly | Yes, commits and republishes |
 | Find each row's date, amount and subject word for word in its official source; archive the source | When the actions file changes, and monthly | Yes, updates `data/fcged_evidence.csv` and `review/signoff.csv` |
-| Add a new enforcement row | After you verify the official source | **No, by design** |
+| Add new AML/CFT actions by MAS, HKMA and the FCA against firms | Every Monday | Yes: facts read from the official release and checked against it; tagged *auto-captured* and kept out of the statistics until coded. Anything it cannot read with certainty goes to a GitHub issue |
+| Add any other enforcement row | After you verify the official source | No (by hand) |
 | Sign-off of each row | After each evidence run | Yes, where date, amount and subject are all found in the source; the rest need a reviewer (SETUP.md) |
 | New DOI version on Zenodo | When "Publish release" passes the release gate | Yes, after the one-time Zenodo link |
 

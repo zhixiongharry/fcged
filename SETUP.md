@@ -37,6 +37,10 @@ A sign-off stays valid only while the signed values are unchanged. If anyone edi
 
 Rows with `Pending verification` in any field also block a release: resolve them from the official source first.
 
+## Auto-capture (every Monday, nothing to do)
+
+The **Auto-capture new actions** workflow reads the MAS, HKMA and FCA enforcement pages and adds each new AML/CFT action against a firm dated after the census cut-off (21 Nov 2026). A row is added only when the date, firm, amount, breach period and failures are all read from the official release, the evidence matcher finds the same values on the page, and the row passes every content rule. Joint releases are split by firm, all or nothing. Added rows show an *auto-captured* tag and are left out of every statistic until coded in the quarterly session. Releases it cannot read with certainty (several firms with one penalty, a PDF, an individual) are listed in an issue "Auto-capture YYYY-MM-DD" to add by hand. To see what it would add without changing anything: Actions → Auto-capture new actions → Run workflow (preview is ticked by default).
+
 ## Each quarter (30 to 60 minutes)
 
 On 6 January, April, July and October, the **Quarterly summary** workflow opens one issue, "FCGED quarterly summary YYYY-Qn": a bottom line, a status table and a short to-do list with a time estimate. Read it; if it says "Nothing to do this quarter", close it. Add new actions in one batch and push once. Exception: add a major action (large fine, sanctions case) as soon as the monthly monitor flags it. Otherwise it points to exactly what needs you:

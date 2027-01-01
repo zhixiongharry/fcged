@@ -72,6 +72,12 @@ def candidates(html, base, pattern):
 def main():
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     seeding = not state
+    # releases already in the database, or already handled by the weekly auto-capture, are not flagged again
+    import csv
+    in_db = {r["primary_source_url"].rstrip("/") for r in csv.DictReader(open(ROOT / "data" / "fcged_actions.csv", encoding="utf-8"))}
+    ac = ROOT / "state" / "autocapture.json"
+    if ac.exists():
+        in_db |= {u.rstrip("/") for u in json.loads(ac.read_text()).get("processed", {})}
     new, failed = {}, []
     for name, url, pat in WATCH:
         try:
@@ -80,7 +86,7 @@ def main():
             failed.append((name, url, str(e)[:150]))
             continue
         known = set(state.get(name, []))
-        fresh = [i for i in items if i["url"] not in known]
+        fresh = [i for i in items if i["url"] not in known and i["url"].rstrip("/") not in in_db]
         if fresh and known:
             new[name] = fresh
         state[name] = sorted(known | {i["url"] for i in items})

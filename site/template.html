@@ -53,7 +53,7 @@ __HEADMETA__
   .muted{color:var(--ink3);font-size:12px}
   .hidden{display:none}
   body.v06 .v1only{display:none} body.v1 .v06only{display:none} body.nov1 .verSeg,body.nov1 #v1Wrap{display:none}
-  .tier.oos{background:#FBEBEB;color:#a33} .tier.prop{background:#EFEDFF;color:#4b3db3}
+  .tier.oos{background:#FBEBEB;color:#a33} .tier.prop{background:#EFEDFF;color:#4b3db3} .tier.auto{background:#E3F2FD;color:#0b57a4}
   .v1banner{background:#EFEDFF;border:1px solid #d9d4fb;border-radius:8px;padding:8px 12px;margin:-2px 0 10px;font-size:12.5px;color:#2d2470}
   .grade{display:inline-block;font-size:10.5px;font-weight:650;border:1px solid var(--hair);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--ink2)}
   .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
@@ -474,7 +474,8 @@ const COLS1=[["action_date","Date"],["enforcer_country","Enforcer"],["subject","
 let COLS=COLS06;
 const XN={HKG:"Hong Kong",SGP:"Singapore",MAC:"Macao",VGB:"British Virgin Islands",CYM:"Cayman Islands",GIB:"Gibraltar",JEY:"Jersey",GGY:"Guernsey",IMN:"Isle of Man",BMU:"Bermuda",LIE:"Liechtenstein",MCO:"Monaco",SYC:"Seychelles",BHR:"Bahrain",MLT:"Malta",LUX:"Luxembourg",PSE:"Palestine"};
 const isoNames=s=>isoList(s).map(x=>NAME[num(x)]||XN[x]||x).join(", ");
-function cellsV1(d){return `<td style="white-space:nowrap">${esc(fv(d,"action_date"))}</td><td>${esc(d.enforcer_country)}</td><td><b>${esc(d.subject)}</b>${inScope(d)?"":' <span class="tier oos">out of scope</span>'}<div class="small">${esc(d.subject_type)}</div></td><td>${esc(d.action_type)}</td>
+const isAuto=d=>/^Auto-captured/.test(d.notes||"");
+function cellsV1(d){return `<td style="white-space:nowrap">${esc(fv(d,"action_date"))}</td><td>${esc(d.enforcer_country)}</td><td><b>${esc(d.subject)}</b>${inScope(d)?"":' <span class="tier oos">out of scope</span>'}${isAuto(d)?' <span class="tier auto" title="Facts read automatically from the official release; v1.0 coding pending">auto-captured</span>':""}<div class="small">${esc(d.subject_type)}</div></td><td>${esc(d.action_type)}</td>
       <td class="num">${amt(d)}<div class="small">${esc(shortType(d.amount_type))}</div></td><td>${esc(CST[d.underlying_conduct_status]||d.underlying_conduct_status||"—")}</td>
       <td><span class="mech" style="background:${mCol(mKey(d))}"></span>${esc(mName(mKey(d)))}${GR[d.mechanism_evidence]?`<span class="grade">${GR[d.mechanism_evidence]}</span>`:""}</td><td>${esc(isoNames(d.counterpart_jurisdictions))||'<span class="muted">none documented</span>'}</td><td class="small">${d.case_id&&d.case_id!=="NA"?esc(d.case_id.replace("CASE-","")):"—"}</td>`;}
 function detailV1(d){
@@ -488,7 +489,8 @@ function detailV1(d){
       else if(k==="geo_mechanism_primary"||k==="geo_mechanism_secondary") out=V1M[v]?esc(V1M[v][0])+` <code>${esc(v)}</code>`:out;
       else if(k==="underlying_conduct_status") out=CST[v]?esc(CST[v])+` <code>${esc(v)}</code>`:out;
       return `<b>${k}</b><span>${out}</span>`;}).join("");
-  return `<div class="kv">${a}<b style="grid-column:1/-1;margin-top:8px;color:#4b3db3">Proposed v1.0 coding</b>${b}</div>`;}
+  const note=isAuto(d)?`<div class="muted" style="margin-bottom:8px"><span class="tier auto">auto-captured</span> Date, firm, amount, breach period and failures were read automatically from the official release and checked against it. The v1.0 coding below is pending and this row is not yet counted in any statistic.</div>`:"";
+  return `${note}<div class="kv">${a}<b style="grid-column:1/-1;margin-top:8px;color:#4b3db3">Proposed v1.0 coding</b>${b}</div>`;}
 function render(){
   COLS=VIEW==="v1"?COLS1:COLS06;
   const rows=filtered();

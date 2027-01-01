@@ -9,7 +9,9 @@ ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data" / "v1.0-proposed"
 OUT = D / "stats"
 OUT.mkdir(exist_ok=True)
-A = list(csv.DictReader(open(D / "fcged_actions_v1.csv", encoding="utf-8")))
+ALL = list(csv.DictReader(open(D / "fcged_actions_v1.csv", encoding="utf-8")))
+# Rows added by auto-capture (or by hand) that are not yet coded stay out of every statistic until coded.
+A = [a for a in ALL if a.get("coding_source") != "not_coded"]
 EV = list(csv.DictReader(open(ROOT / "data" / "fcged_geoevents.csv", encoding="utf-8")))
 inscope = [a for a in A if a["inclusion_check"] != "out_of_scope"]
 census = [a for a in inscope if a["scope_status"] == "census"]
