@@ -1,0 +1,136 @@
+{
+ "processed": {
+  "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-imposes-composition-penalties-on-3-financial-institutions-for-amlcft-breaches": {
+   "on": "2027-01-01",
+   "result": "added FCGED-0153, FCGED-0154, FCGED-0155"
+  },
+  "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-imposes-composition-penalties-against-six-major-payment-institutions": {
+   "on": "2027-01-01",
+   "result": "added FCGED-0156, FCGED-0157, FCGED-0158, FCGED-0159, FCGED-0160, FCGED-0161"
+  },
+  "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-issues-prohibition-order-against-mr-chan-chuen-tong": {
+   "on": "2027-01-01",
+   "result": "skipped: not an AML/CFT action"
+  },
+  "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/joint-statement-by-mas-and-spf": {
+   "on": "2027-01-01",
+   "result": "skipped: not an AML/CFT action"
+  },
+  "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-revokes-the-cmsl-of-carlton-and-issues-a-po-against-its-director": {
+   "on": "2027-01-01",
+   "result": "skipped: not an AML/CFT action"
+  },
+  "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-issues-prohibition-orders-against-4-individuals-for-offences-under-the-sfa": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-10-29, before the census cut-off"
+  },
+  "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-revokes-major-payment-institution-license-of-sir-money-changer-pte-ltd-smc": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-10-14, before the census cut-off"
+  },
+  "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-issues-prohibition-orders-against-ms-goh-hui-bin-and-mr-vijendren-so-tanapal": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-09-25, before the census cut-off"
+  },
+  "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-issues-prohibition-orders-against-mr-huang-wenhui-and-ms-han-yixuan-almeta": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-08-31, before the census cut-off"
+  },
+  "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/mas-issues-prohibition-order-against-low-jia-mei-camie": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-08-12, before the census cut-off"
+  },
+  "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2021/11/20211119-5": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2021-11-19, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Equifax Limited|2026-12-17": {
+   "on": "2027-01-01",
+   "result": "skipped: not an AML/CFT action"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Jason Agbodza|2026-11-19": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-11-19, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Aaron Chalmers|2026-11-19": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-11-19, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Robin Crispin William Odey|2026-09-30": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-09-30, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Richard Brian Fenech|2026-09-17": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-09-17, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Heather Imogen Dunne|2026-09-17": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-09-17, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Jeffrey St. Patrick Dawkins|2026-09-16": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-09-16, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Kadir Yusuf Kanizi|2026-09-16": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-09-16, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Denisz Andras Nagy|2026-08-25": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-08-25, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Sanjay Maraj|2026-08-25": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-08-25, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Demetrios Christos Hadjigeorgiou|2026-08-17": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-08-17, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Paul Vincent Taylor|2026-08-12": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-08-12, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Esmeralda Toni|2026-08-12": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-08-12, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Frank Breuer|2026-05-12": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-05-12, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Dinosaur Merchant Bank Limited|2026-03-24": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-03-24, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#John Wood Group PLC|2026-03-03": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-03-03, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Richard John Howson|2026-02-16": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-02-16, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Bhavesh Hirani|2026-01-27": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-01-27, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Dipesh Kerai|2026-01-27": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-01-27, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Darren Anthony Reynolds|2026-01-12": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-01-12, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Richard Adam|2026-01-07": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-01-07, before the census cut-off"
+  },
+  "https://www.fca.org.uk/news/news-stories/2026-fines#Zafar Khan|2026-01-07": {
+   "on": "2027-01-01",
+   "result": "skipped: dated 2026-01-07, before the census cut-off"
+  }
+ }
+}
