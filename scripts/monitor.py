@@ -19,7 +19,6 @@ YEAR = date.today().year
 # name, url, regex a link's text or URL must match to count as a candidate
 WATCH = [
     ("UK FCA: fines this year", f"https://www.fca.org.uk/news/news-stories/{YEAR}-fines", r"(?i)final.?notice|fine|penalt|\.pdf"),
-    ("UK FCA: press releases", "https://www.fca.org.uk/news/search-results?np_category=press%20releases", r"(?i)fine|penalt|money laundering|financial crime|sanction"),
     ("HKMA: AML/CFT disciplinary actions", "https://www.hkma.gov.hk/eng/key-functions/banking/anti-money-laundering-and-counter-financing-of-terrorism/disciplinary-actions/", r"(?i)press-release|disciplinary|penalt"),
     ("MAS: enforcement actions", "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions", r"(?i)enforcement-actions/20\d\d/|penalt|composition|revok|aml"),
     ("CBUAE: enforcement", "https://www.centralbank.ae/en/our-operations/enforcement/", r"(?i)sanction|revok|penalt|\.pdf"),
@@ -72,7 +71,7 @@ def candidates(html, base, pattern):
 def main():
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     seeding = not state
-    # releases already in the database, or already handled by the weekly auto-capture, are not flagged again
+    # releases already in the database, or already handled by the daily auto-capture, are not flagged again
     import csv
     in_db = {r["primary_source_url"].rstrip("/") for r in csv.DictReader(open(ROOT / "data" / "fcged_actions.csv", encoding="utf-8"))}
     ac = ROOT / "state" / "autocapture.json"

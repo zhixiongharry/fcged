@@ -1,11 +1,11 @@
-# Every Monday: reads the MAS, HKMA and FCA enforcement pages, adds new AML/CFT actions against firms
+# Every evening (Singapore time): reads the MAS, HKMA and FCA enforcement pages, adds new AML/CFT actions against firms
 # (facts read from the official release and checked against it), and republishes the site.
 # Rows it cannot read with certainty are listed in a GitHub issue instead. It never changes existing rows.
 # "Run workflow" with preview ticked shows what it would add, without changing anything.
 name: Auto-capture new actions
 on:
   schedule:
-    - cron: "47 2 * * 1"   # 02:47 UTC every Monday = 10:47 Singapore time
+    - cron: "47 11 * * *"   # 11:47 UTC = 19:47 Singapore time, after MAS and HKMA publish
   workflow_dispatch:
     inputs:
       preview:
@@ -41,10 +41,14 @@ jobs:
           git config user.email "fcged-bot@users.noreply.github.com"
           git add data/fcged_actions.csv state/autocapture.json
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
-          git commit -m "auto-capture: new actions $(date -u +%Y-%m-%d) [skip ci]"
+          NEW=$(git diff --cached --name-only | grep -c '^data/fcged_actions.csv$' || true)
+          git commit -m "auto-capture: $([ "$NEW" = "1" ] && echo 'new actions' || echo 'releases checked') $(date -u +%Y-%m-%d) [skip ci]"
+          git pull --rebase
           git push
-          gh workflow run build-and-deploy.yml
-          gh workflow run capture-evidence.yml
+          if [ "$NEW" = "1" ]; then
+            gh workflow run build-and-deploy.yml
+            gh workflow run capture-evidence.yml
+          fi
       - name: Report as an issue
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

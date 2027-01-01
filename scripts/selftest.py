@@ -98,6 +98,53 @@ expect("census outside FCA/HKMA/MAS caught", bool(bad(enforcer_agency="SFC")), T
 expect("not stated allowed", bad(conduct_period="Not stated in source"), [])
 expect("pending blocks release only", validate.check([dict(base, conduct_period="Pending verification")], today)[1] != [], True)
 
+# --- auto-capture: wording taken from past MAS, HKMA and FCA releases
+import autocapture as ac  # noqa: E402
+from evidence_lib import normalise  # noqa: E402
+NAV = "Regulation\nAnti-Money Laundering\nLists of Designated Individuals and Entities\n"
+def mas(day, body):
+    return normalise(NAV + f"Enforcement Actions\nPublished Date: {day}\nTitle\nSingapore, {day}… {body}\n***\nFooter")
+THREE = mas("30 December 2026", "The Monetary Authority of Singapore (MAS) has imposed composition penalties amounting to S$5.5 million in total on CIMB Bank Berhad, Singapore Branch (CIMBS), a bank; CGS International Securities Singapore Pte. Ltd. (CGSI), a broker-dealer; and Raffles Family Office Pte. Ltd. (RFOPL), a fund management company, for breaches of MAS' Anti-Money Laundering and Countering the Financing of Terrorism (AML/CFT) requirements. MAS has also issued a reprimand to RFOPL's Chief Executive Officer (CEO), Mr Lee, for failing to ensure compliance.\nCIMBS\n2 A composition penalty of S$2.2 million was imposed on CIMBS for AML/CFT breaches from November 2019 to March 2023. The breaches included CIMBS' failures to: (a) review large transactions; and (b) perform timely CDD reviews.\nCGSI\n3 A composition penalty of S$1.9 million was imposed on CGSI for AML/CFT breaches from March 2016 to April 2026. The breaches included CGSI's failures to: (a) detect suspicious or unusual transactions.\nRFOPL\n4 A composition penalty of S$1.4 million was imposed on RFOPL for AML/CFT breaches from March 2019 to November 2025. The breaches included RFOPL's failures to: (a) verify the source of wealth of higher-risk customers.")
+SIX_F = [("Fast and Safe Remittance Pte Ltd", "Fast and Safe", "430,000", "March 2020", "August 2023"),
+         ("Bez Impex Pte Ltd (trading as JC Global)", "Bez", "350,000", "May 2021", "May 2023"),
+         ("Atlantic Partners Asia (SG) Pte. Ltd.", "APASG", "190,000", "April 2022", "August 2023"),
+         ("ATT Remit Pte Ltd", "ATT", "140,000", "November 2020", "August 2023"),
+         ("OFX Singapore Pte. Limited", "OFX", "120,000", "July 2020", "August 2023"),
+         ("Payoutt Frontier Pte. Ltd.", "Payoutt", "90,000", "February 2023", "August 2023")]
+def six(total="1,320,000"):
+    return mas("23 December 2026", f"The Monetary Authority of Singapore (MAS) has imposed composition penalties amounting to S${total} in total on six Major Payment Institutions (MPIs), which are licensed to provide cross-border money transfer services, for breaches of MAS' Anti-Money Laundering and Countering the Financing of Terrorism (AML/CFT) requirements.\n" +
+        "\n".join(f"{f} ({a})\n{n} A composition penalty of S${x} was imposed on {a} for breaches which took place between {b} to {c}. The breaches uncovered during MAS' examination included:\nfailure to screen customers of {a} for ML/TF risk" for n, (f, a, x, b, c) in enumerate(SIX_F, 3)))
+U = "https://www.mas.gov.sg/regulation/enforcement/enforcement-actions/2026/x"
+short = lambda rows: [(r["subject"], r["amount"], r["conduct_period"]) for r in rows]
+expect("MAS three firms", short(ac.parse("MAS", U, THREE)[0]), [
+    ("CIMB Bank Berhad, Singapore Branch", "2.2", "Nov 2019-Mar 2023"),
+    ("CGS International Securities Singapore Pte. Ltd.", "1.9", "Mar 2016-Apr 2026"),
+    ("Raffles Family Office Pte. Ltd.", "1.4", "Mar 2019-Nov 2025")])
+expect("MAS CEO reprimand on one firm only", [r["action_type"] for r in ac.parse("MAS", U, THREE)[0]],
+       ["Composition penalty", "Composition penalty", "Composition penalty + reprimand (CEO)"])
+expect("MAS six firms", [(a, b) for a, b, _ in short(ac.parse("MAS", U, six())[0])],
+       [(f, ac.millions(x)) for f, _, x, _, _ in SIX_F])
+expect("MAS six firms: own failures only", all(r["short"] in r["typology"] and "composition" not in r["typology"].lower()
+       and "(" not in r["typology"] for r in ac.parse("MAS", U, six())[0]), True)
+expect("MAS total must add up", "add up" in ac.parse("MAS", U, six("1,400,000"))[1], True)
+expect("MAS menu link is not AML", ac.parse("MAS", U, mas("2 December 2026", "The Monetary Authority of Singapore (MAS) has imposed a composition penalty of S$93,750 on Singlife Financial Advisers Pte. Ltd. (SFA) for disclosure failures."))[1], "not an AML/CFT action")
+expect("MAS single firm, name with dots", short(ac.parse("MAS", U, mas("2 December 2026", "The Monetary Authority of Singapore (MAS) has imposed a composition penalty of S$300,000 on Padang Trust Singapore Pte. Ltd. (Padang Trust), a licensed trust company, for breaches of MAS' AML/CFT requirements."))[0]),
+       [("Padang Trust Singapore Pte. Ltd.", "0.3", "")])
+H = "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261215-4/"
+expect("HKMA AMLO", [(r["subject"], r["amount"], r["action_type"]) for r in ac.parse("HKMA", H, normalise("Hong Kong Monetary Authority - The Monetary Authority takes disciplinary action against Commerzbank AG, Hong Kong Branch for contraventions of the Anti-Money Laundering and Counter-Terrorist Financing Ordinance\nStored Value Facilities\nThe Monetary Authority (MA) has imposed a pecuniary penalty of HK$6,000,000 against CBHK for contraventions of the AMLO."))[0]],
+       [("Commerzbank AG, Hong Kong Branch", "6", "Pecuniary penalty (AMLO s.21)")])
+expect("HKMA several banks go to a person", ac.parse("HKMA", H, normalise("The Monetary Authority takes disciplinary action against three banks for contraventions of the AMLO\nThe Monetary Authority (MA) has completed proceedings. The MA has imposed pecuniary penalties of HK$4,000,000 on BCOM(HK) and HK$3,700,000 on BCOM Hong Kong Branch."))[0], [])
+F = ("<table><tr><th>Firm</th><th>Date</th><th>Amount</th><th>Reason</th></tr>" + "".join(
+    f"<tr><td><a href='/publication/final-notices/{i}.pdf'>{n}</a></td><td>{d}</td><td>{a}</td><td>{r}</td></tr>" for i, (n, d, a, r) in enumerate([
+    ("Starling Bank Limited", "02/12/2026", "£28,959,426", "The FCA has fined Starling Bank Limited for financial crime failings related to its sanctions screening."),
+    ("Equifax Limited", "17/12/2026", "£781,000", "Breach of PRIN 2 relating to a triparty agreement."),
+    ("Sanjay Maraj", "18/12/2026", "£122,000", "Failings in financial crime controls."),
+    ("Old Bank Plc", "01/03/2026", "£1,000,000", "Anti-money laundering failings.")])) + "</table>")
+FI = ac.fca_items(F, "https://www.fca.org.uk/news/news-stories/2026-fines")
+expect("FCA table: only the AML fine on a firm", [(r["subject"], r["amount"], r["action_date"]) for x in FI for r in x[2]],
+       [("Starling Bank Limited", "28.959426", "2026-12-02")])
+expect("FCA table: link to the final notice", FI[0][0], "https://www.fca.org.uk/publication/final-notices/0.pdf")
+
 if FAILS:
     print("SELFTEST FAILED")
     print("\n".join("  " + f for f in FAILS))

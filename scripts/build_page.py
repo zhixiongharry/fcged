@@ -197,6 +197,8 @@ def main():
             x["through"] = x["points"][-1][0]
     news = {"run": max([d for d in nrun if d], default=""), "series": [x for x in nseries if x["points"]]} if nseries else None
     heads = rows("news_headlines.csv") if (DATA / "news_headlines.csv").exists() else []
+    recent = sorted({h["month"] for h in heads}, reverse=True)[:6]   # the page shows six months; the CSV keeps 24
+    heads = [h for h in heads if h["month"] in recent]
     fiu = [dict(r, reports=int(r["reports"]), year=int(r["year"])) for r in rows("fiu_reports.csv")] if (DATA / "fiu_reports.csv").exists() else []  # official STR/SAR totals, updated by hand once a year
 
     ver = rows("fcged_verification.csv")

@@ -1,0 +1,34 @@
+# Every evening (Singapore time): adds new AML/CFT headlines to the News trends tab and republishes the site.
+# Singapore and Hong Kong have their own searches. Context only: it never touches the actions table.
+name: Daily news headlines
+on:
+  schedule:
+    - cron: "17 12 * * *"   # 12:17 UTC = 20:17 Singapore time
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: data-write
+  cancel-in-progress: false
+jobs:
+  headlines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch new headlines
+        run: python -u scripts/news_headlines.py
+      - name: Save and republish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "fcged-bot"
+          git config user.email "fcged-bot@users.noreply.github.com"
+          git add data/news_headlines.csv
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "news: headlines $(date -u +%Y-%m-%d) [skip ci]"
+          git pull --rebase
+          git push
+          gh workflow run build-and-deploy.yml

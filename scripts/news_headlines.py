@@ -1,11 +1,14 @@
-"""Monthly AML/CFT headlines for the News trends tab: the most relevant English-language stories of each month,
-worldwide, from GDELT (free, no key). Stores headline, link, outlet, country and date only; no article text.
+"""Daily AML/CFT headlines for the News trends tab, from GDELT (free, no key). Stores headline, link, outlet,
+country and date only; no article text.
 
 CONTEXT, not FCGED data: headlines are never used to create or change enforcement rows.
 
-Each run fetches the last complete month (and, on the first run, the two before it: GDELT's article list only
-reaches back about three months). Each topic query is run separately, so every headline is tagged with the
-channel that found it; a story found by several queries keeps the most specific one.
+Each run looks at the last three days, adds the stories it has not saved yet and keeps everything saved before, so the
+list grows day by day. Singapore and Hong Kong have searches of their own; without them worldwide stories crowd local
+ones out. If last month has no headlines yet, that month is filled first (GDELT's list reaches back about three months).
+Each topic query is run separately, so every headline is tagged with the search that found it; the same story from
+several outlets is kept once. The number of stories per month is measured by news_trend.py, not by this list, which is
+a selection.
 
 Run locally:  python scripts/news_headlines.py [--backfill]
 Writes data/news_headlines.csv (keeps the latest 24 months).
@@ -21,6 +24,12 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "data" / "news_headlines.csv"
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 PAUSE, PER_MONTH, KEEP_MONTHS = 6, 25, 24
+DAYS = 3                                          # overlap, so a failed day is caught up
+PER_DAY = {"sg_hk": 6, "all": 3, "other": 1}      # most new stories one run adds, per topic
+# Headlines only; not a trend line. The last two also catch local stories that do not name the regulator.
+LOCAL = [("sg_hk", '("money laundering" OR "anti-money laundering") ("Monetary Authority of Singapore" OR "Hong Kong Monetary Authority")'),
+         ("sg_hk", '("money laundering" OR "anti-money laundering") sourcecountry:singapore'),
+         ("sg_hk", '("money laundering" OR "anti-money laundering") sourcecountry:hongkong')]
 FIELDS = ["month", "date", "topic", "title", "url", "outlet", "country"]
 
 
@@ -53,61 +62,101 @@ def norm(t):
     return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
 
 
+def same_story(title, others):
+    """True if a title repeats one already kept (same wording, or three quarters of the words in common)."""
+    a = set(norm(title).split())
+    return any(len(a & b) >= 0.75 * min(len(a), len(b)) for b in others if min(len(a), len(b)) >= 4) or a in others
+
+
+def topics():
+    specific = [(k, q) for k, _n, q, _c in SERIES if k != "all"]
+    return LOCAL + specific + [(k, q) for k, _n, q, _c in SERIES if k == "all"]   # specific searches claim a story first
+
+
+def collect(start, end, budget, state):
+    """All stories found between two dates, as rows without duplicates, or None if every search failed."""
+    rows, seen, failed, T = [], [], 0, topics()
+    for key, query in T:
+        if time.time() - state["t0"] > budget or (state["calls"] >= 3 and state["fails"] == state["calls"]):
+            failed += 1   # time limit, or GDELT not answering at all
+            continue
+        arts = fetch(query, start, end)
+        state["calls"] += 1
+        time.sleep(PAUSE)
+        if arts is None:
+            state["fails"] += 1
+            failed += 1
+            continue
+        for a in arts[:40 if key in ("all", "sg_hk") else 15]:
+            t, u = " ".join((a.get("title") or "").split()), (a.get("url") or "").strip()
+            d = re.sub(r"\D", "", a.get("seendate", ""))[:8]
+            if not t or not u.startswith("http") or len(d) != 8 or same_story(t, seen):
+                continue
+            seen.append(set(norm(t).split()))
+            rows.append({"month": f"{d[:4]}-{d[4:6]}", "date": f"{d[:4]}-{d[4:6]}-{d[6:8]}", "topic": key, "title": t[:240],
+                         "url": u, "outlet": a.get("domain", ""), "country": a.get("sourcecountry", "")})
+    return None if failed == len(T) else rows
+
+
+def pick_month(rows, key):
+    """A month in one go: local stories, every topic represented, then the general search, up to PER_MONTH."""
+    rows = [r for r in rows if r["month"] == key]
+    by = {}
+    for r in rows:
+        by.setdefault(r["topic"], []).append(r)
+    out = by.get("sg_hk", [])[:10] + [x for k, v in by.items() if k not in ("all", "sg_hk") for x in v[:3]]
+    return out + [r for r in rows if r not in out][:max(0, PER_MONTH - len(out))]
+
+
+def add_days(rows, old):
+    """The new stories of the last few days, a limited number per topic."""
+    have, urls, left = [set(norm(r["title"]).split()) for r in old], {r["url"] for r in old}, {}
+    out = []
+    for r in rows:
+        k = r["topic"]
+        left.setdefault(k, PER_DAY.get(k, PER_DAY["other"]))
+        if left[k] and r["url"] not in urls and not same_story(r["title"], have):
+            left[k] -= 1
+            have.append(set(norm(r["title"]).split()))
+            out.append(r)
+    return out
+
+
 def main():
     today = datetime.now(timezone.utc).date()
-    ly, lm = (today.year, today.month - 1) if today.month > 1 else (today.year - 1, 12)
     old = []
     if CSV_PATH.exists():
         with open(CSV_PATH, encoding="utf-8") as f:
             old = list(csv.DictReader(f))
-    n_back = 3 if ("--backfill" in sys.argv or not old) else 1
-    months = []
-    y, m = ly, lm
-    for _ in range(n_back):
-        months.append((y, m))
+    state, rows, got = {"t0": time.time(), "calls": 0, "fails": 0}, list(old), False
+    found = collect(date.fromordinal(today.toordinal() - DAYS), today, 6 * 60, state)
+    if found is not None:
+        new = add_days(found, rows)
+        rows, got = rows + new, True
+        print(f"news_headlines: {len(new)} new stories, {sum(r['topic'] == 'sg_hk' for r in new)} from Singapore or Hong Kong", flush=True)
+    y, m = today.year, today.month
+    for _ in range(3 if ("--backfill" in sys.argv or not old) else 1):
         y, m = (y, m - 1) if m > 1 else (y - 1, 12)
-    order = [s for s in SERIES if s[0] != "all"] + [s for s in SERIES if s[0] == "all"]  # specific topics claim a story first
-    new, t0, calls, fails = {}, time.time(), 0, 0
-    for y, m in months:
-        start, end = month_bounds(y, m)
         key = f"{y}-{m:02d}"
-        seen, picked, failed = set(), [], 0
-        for tkey, _label, query, _ in order:
-            if time.time() - t0 > 12 * 60 or (calls >= 3 and fails == calls):
-                failed += 1  # time limit, or GDELT not answering at all
-                continue
-            arts = fetch(query, start, end)
-            calls += 1
-            time.sleep(PAUSE)
-            if arts is None:
-                fails += 1
-                failed += 1
-                continue
-            for a in arts[:15 if tkey != "all" else 40]:
-                t, u = (a.get("title") or "").strip(), (a.get("url") or "").strip()
-                if not t or not u.startswith("http") or norm(t) in seen:
-                    continue
-                seen.add(norm(t))
-                d = re.sub(r"\D", "", a.get("seendate", ""))[:8]
-                picked.append({"month": key, "date": f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) == 8 else "", "topic": tkey,
-                               "title": t[:240], "url": u, "outlet": a.get("domain", ""), "country": a.get("sourcecountry", "")})
-        if failed == len(order):
-            print(f"news_headlines: {key} failed; previous headlines kept", flush=True)
+        if "--backfill" not in sys.argv and any(r["month"] == key for r in old):
             continue
-        # keep every topic represented, then fill with the general query, up to PER_MONTH
-        by_topic = {}
-        for p in picked:
-            by_topic.setdefault(p["topic"], []).append(p)
-        out = [x for k, v in by_topic.items() if k != "all" for x in v[:3]]
-        rest = [x for x in picked if x["topic"] == "all"] + [x for x in picked if x["topic"] != "all" and x not in out]
-        out += rest[: max(0, PER_MONTH - len(out))]
-        new[key] = sorted(out, key=lambda r: r["date"], reverse=True)
-        print(f"news_headlines: {key}: {len(new[key])} headlines", flush=True)
-    rows = [r for r in old if r["month"] not in new] + [r for v in new.values() for r in v]
+        found = collect(*month_bounds(y, m), 14 * 60, state)
+        if found is None:
+            print(f"news_headlines: {key} failed; it is tried again tomorrow", flush=True)
+            # keep the month empty so the next run fills it whole
+            rows = [r for r in rows if r["month"] != key or r in old]
+            continue
+        have = [r for r in rows if r["month"] == key]
+        titles = [set(norm(r["title"]).split()) for r in have]
+        extra = [r for r in pick_month(found, key) if not same_story(r["title"], titles)]
+        rows, got = rows + extra, True
+        print(f"news_headlines: {key} filled, {len(extra)} headlines", flush=True)
+    if not got:
+        sys.exit("news_headlines: nothing fetched; file not changed")
     keep = sorted({r["month"] for r in rows}, reverse=True)[:KEEP_MONTHS]
-    rows = sorted([r for r in rows if r["month"] in keep], key=lambda r: (r["month"], r["date"]), reverse=True)
-    if not rows:
-        sys.exit("news_headlines: nothing fetched; file not written")
+    rows = [r for r in rows if r["month"] in keep]
+    rows.sort(key=lambda r: r["topic"] == "sg_hk", reverse=True)          # local stories first within a day
+    rows.sort(key=lambda r: (r["month"], r["date"]), reverse=True)
     with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()

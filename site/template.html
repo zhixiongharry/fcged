@@ -262,7 +262,7 @@ __HEADMETA__
   <section id="news" class="hidden">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-start">
-        <div><h3 style="margin:0 0 2px">AML/CFT in the news</h3><div class="muted">How much attention money laundering gets. Every line is set to 100 in 2017 so they can be compared. Attention, not crime levels. Updated every month.</div></div>
+        <div><h3 style="margin:0 0 2px">AML/CFT in the news</h3><div class="muted">How much attention money laundering gets. Every line is set to 100 in 2017 so they can be compared. Attention, not crime levels. One new point each month, once the month is complete.</div></div>
         <div class="seg" id="tPer"><button data-v="y" class="on">By year</button><button data-v="m">By month</button></div>
       </div>
       <div class="ntiles" id="tTiles"></div>
@@ -281,10 +281,10 @@ __HEADMETA__
     </div>
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center">
-        <h3 style="margin:0">Headlines of the month</h3>
+        <h3 style="margin:0">AML/CFT headlines</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="hMonth" aria-label="Month"></select><select id="hTopic" aria-label="Topic"></select></div>
       </div>
-      <div class="muted" style="margin-top:4px">The most relevant English-language AML/CFT stories worldwide each month, found by the same searches as the chart (GDELT). Links open the original outlet. Context only: headlines never become FCGED rows.</div>
+      <div class="muted" style="margin-top:4px">English-language AML/CFT stories, added every day: Singapore and Hong Kong first, then a selection from the rest of the world (GDELT). Links open the original outlet. This is a selection, so use the chart above for volumes. Context only: headlines never become FCGED rows.</div>
       <ul class="hlist" id="hList"></ul>
     </div>
   </section>
@@ -370,7 +370,7 @@ __HEADMETA__
         <li><b>v0.2.1 (2026-11-14)</b>: added a global wealth &amp; inequality context panel (UBS, World Inequality Lab, World Bank, UN, AER) and a stated working hypothesis with its limits.</li>
         <li><b>v0.1 (2026-11-14)</b>: seed release; 37 actions.</li>
       </ul></div>
-    <div class="card"><h3>Update cycle</h3>Official sources are monitored <b>monthly</b> and new actions are added <b>quarterly</b>, with significant actions added on publication. Citable versioned releases are issued every 6 to 12 months. To report an error or a missing action, <a href="https://github.com/zhixiongharry/fcged/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a> with the row ID and a source link. Corrections are logged in this changelog.</div>
+    <div class="card"><h3>Update cycle</h3>MAS, HKMA and FCA enforcement pages are read <b>daily</b>: new AML/CFT actions against firms appear tagged <i>auto-captured</i> and are coded <b>quarterly</b>, when they enter the statistics. Other official sources are monitored <b>monthly</b>. Citable versioned releases are issued every 6 to 12 months. To report an error or a missing action, <a href="https://github.com/zhixiongharry/fcged/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a> with the row ID and a source link. Corrections are logged in this changelog.</div>
     <div class="card"><h3>Roadmap</h3>
       <ul style="margin:0;padding-left:18px">
         <li>Extend the census to OFAC civil penalties, FinCEN and the SFC (AML actions), 2015 onward</li>
@@ -759,9 +759,10 @@ const FIU=__FIU__;
 })();
 (function(){
   const box=$("#hList");
-  if(!HEADS.length){box.innerHTML=`<li class="muted">Collecting. The first headlines arrive after the monthly news job runs.</li>`;$("#hMonth").style.display=$("#hTopic").style.display="none";return;}
+  if(!HEADS.length){box.innerHTML=`<li class="muted">Collecting. The first headlines arrive after the daily news job runs.</li>`;$("#hMonth").style.display=$("#hTopic").style.display="none";return;}
   const MO=["January","February","March","April","May","June","July","August","September","October","November","December"];
   const T=Object.fromEntries((NEWS?NEWS.series:[]).filter(s=>s.group==="gdelt").map(s=>[s.key,[s.key==="all"?"General AML/CFT":s.label,s.colour]]));
+  T.sg_hk=["Singapore & Hong Kong","#c0392b"];
   const months=[...new Set(HEADS.map(h=>h.month))].sort().reverse();
   $("#hMonth").innerHTML=months.map(m=>`<option value="${m}">${MO[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join("");
   const fill=()=>{const m=$("#hMonth").value, ts=[...new Set(HEADS.filter(h=>h.month===m).map(h=>h.topic))], keep=$("#hTopic").value;

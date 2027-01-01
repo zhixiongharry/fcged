@@ -37,7 +37,7 @@ A sign-off stays valid only while the signed values are unchanged. If anyone edi
 
 Rows with `Pending verification` in any field also block a release: resolve them from the official source first.
 
-## Auto-capture (every Monday, nothing to do)
+## Auto-capture (every evening, nothing to do)
 
 The **Auto-capture new actions** workflow reads the MAS, HKMA and FCA enforcement pages and adds each new AML/CFT action against a firm dated after the census cut-off (21 Nov 2026). A row is added only when the date, firm, amount, breach period and failures are all read from the official release, the evidence matcher finds the same values on the page, and the row passes every content rule. Joint releases are split by firm, all or nothing. Added rows show an *auto-captured* tag and are left out of every statistic until coded in the quarterly session. Releases it cannot read with certainty (several firms with one penalty, a PDF, an individual) are listed in an issue "Auto-capture YYYY-MM-DD" to add by hand. To see what it would add without changing anything: Actions → Auto-capture new actions → Run workflow (preview is ticked by default).
 
@@ -63,7 +63,7 @@ Context only: none of it enters the actions table. Each part is optional:
 
 - **Global news (GDELT, 2017 on).** Free, no key. First time: Actions → "Monthly news trend" → Run workflow, tick **full**. Then it runs by itself on the 2nd of each month.
 - **UK news (The Guardian, 2000 on).** One free key from open-platform.theguardian.com/access (developer key). Save it in Settings → Secrets and variables → Actions → New repository secret, named `GUARDIAN_API_KEY`. Then run "Monthly news trend" once with **full** ticked (about 10 minutes). Run it with **full** again whenever you change the key. (The New York Times closed its developer APIs to new sign-ups in December 2026, so it is not used.)
-- **Headlines of the month (News trends tab).** Free, no key. The same monthly job saves last month's most relevant English-language AML/CFT headlines worldwide (title, link, outlet, country, date; no article text). The first run also fills the two months before.
+- **AML/CFT headlines (News trends tab).** Free, no key. The **Daily news headlines** job runs every evening and adds the new English-language stories of the last three days (title, link, outlet, country, date; no article text). Singapore and Hong Kong have searches of their own. The site shows the latest six months; `data/news_headlines.csv` keeps 24.
 
 - **Reported suspicious activity (News trends tab).** Official yearly totals of suspicious transaction reports from Singapore (STRO), Hong Kong (JFIU) and the UK (UKFIU), in `data/fiu_reports.csv`, one row per year with its source link. Once a year, when each unit publishes its new figure, add a row (year, unit, reports, period, status `official`, source title, link), commit and push. Rows marked `to_confirm` came from a report citing the official document: check them against the original and change the status to `official`.
 
