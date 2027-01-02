@@ -3,7 +3,7 @@
   "measure": "per_10k = matching articles / all articles GDELT monitored that month x 10,000",
   "coverage": "Online news worldwide, all languages GDELT translates; complete calendar months only",
   "caveat": "Media attention, not crime levels, and not FCGED enforcement data. One large story can create a spike.",
-  "last_run_utc": "2026-12-11",
+  "last_run_utc": "2027-01-02",
   "series": [
     {
       "key": "all",

@@ -35,6 +35,12 @@ month,series,matching_articles,monitored_articles,per_10k
 2020-10,all,13934,6815559,20.444
 2020-11,all,14457,6894201,20.97
 2020-12,all,22896,11153377,20.528
+2026-10,all,3882,1437480,27.006
+2026-11,all,1683,643574,26.151
+2026-12,all,2044,839293,24.354
+2026-10,cyber_crypto_state,136,1437480,0.946
+2026-11,cyber_crypto_state,139,643574,2.16
+2026-12,cyber_crypto_state,114,839293,1.358
 2017-01,kleptocracy_grand_corruption,4435,22824027,1.943
 2017-02,kleptocracy_grand_corruption,5600,21353650,2.623
 2017-03,kleptocracy_grand_corruption,4717,22943283,2.056
@@ -154,6 +160,7 @@ month,series,matching_articles,monitored_articles,per_10k
 2026-09,kleptocracy_grand_corruption,409,2643131,1.547
 2026-10,kleptocracy_grand_corruption,285,1437480,1.983
 2026-11,kleptocracy_grand_corruption,90,643574,1.398
+2026-12,kleptocracy_grand_corruption,167,839293,1.99
 2017-01,sanctions_evasion,102,22824027,0.045
 2017-02,sanctions_evasion,366,21353650,0.171
 2017-03,sanctions_evasion,733,22943283,0.319
@@ -178,3 +185,12 @@ month,series,matching_articles,monitored_articles,per_10k
 2019-10,sanctions_evasion,1148,13849201,0.829
 2019-11,sanctions_evasion,916,13289917,0.689
 2019-12,sanctions_evasion,546,12699770,0.43
+2026-10,tax_secrecy_offshore,1107,1437480,7.701
+2026-11,tax_secrecy_offshore,551,643574,8.562
+2026-12,tax_secrecy_offshore,765,839293,9.115
+2026-10,terrorism_conflict,340,1437480,2.365
+2026-11,terrorism_conflict,102,643574,1.585
+2026-12,terrorism_conflict,219,839293,2.609
+2026-10,transnational_organised_crime,320,1437480,2.226
+2026-11,transnational_organised_crime,223,643574,3.465
+2026-12,transnational_organised_crime,288,839293,3.431
